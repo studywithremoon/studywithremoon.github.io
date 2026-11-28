@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المنيا العقارية | شقق وعقارات للبيع والإيجار</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f5f6f8;color:#1f2733;direction:rtl}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e6ec}
+.logo{font-size:20px;font-weight:800;color:#1d5fd1}
+.wa-top{background:#25D366;color:#08210f;font-weight:700;padding:9px 18px;border-radius:25px;font-size:14px}
+.hero{background:linear-gradient(135deg,#1d5fd1,#123a85);color:#fff;padding:70px 20px;text-align:center}
+.hero h1{font-size:36px;margin-bottom:10px}
+.hero p{font-size:17px;opacity:.92;max-width:520px;margin:0 auto}
+section{padding:50px 20px;max-width:1000px;margin:0 auto}
+h2.sec{font-size:26px;color:#1d5fd1;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#66788d;margin-bottom:26px;font-size:15px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.tab{background:#fff;border:1px solid #d6dde6;color:#44536a;padding:9px 22px;border-radius:25px;cursor:pointer;font-size:15px;font-family:inherit}
+.tab.on{background:#1d5fd1;color:#fff;font-weight:700;border-color:#1d5fd1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.prop{background:#fff;border:1px solid #e2e6ec;border-radius:16px;overflow:hidden}
+.ph{height:150px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
+.body{padding:16px}
+.body h3{font-size:17px;margin-bottom:6px}
+.body p{font-size:14px;color:#66788d;margin-bottom:10px;line-height:1.6}
+.price{color:#1d5fd1;font-weight:800;font-size:18px}
+.inq{display:inline-block;margin-top:10px;background:#25D366;color:#08210f;font-weight:700;padding:8px 20px;border-radius:22px;font-size:14px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e6ec;border-radius:14px;padding:20px;text-align:center}
+.card h3{color:#1d5fd1;margin-bottom:8px;font-size:16px}.card p{color:#44536a;font-size:14px;line-height:1.8}
+footer{text-align:center;padding:28px 20px;color:#8a97a8;font-size:13px;border-top:1px solid #e2e6ec}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">المنيا العقارية</div>
+  <a class="wa-top" href="https://wa.me/201223352462?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%AF%D9%88%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%B9%D9%82%D8%A7%D8%B1">كلمنا واتساب</a>
+</header>
+<div class="hero">
+  <h1>لاقي شقتك أو عقارك</h1>
+  <p>شقق وفلل ومحلات للبيع والإيجار في أحسن مناطق المنيا. صور حقيقية وأسعار واضحة ومعاينة بميعاد.</p>
+</div>
+<section>
+  <h2 class="sec">العقارات المتاحة</h2>
+  <p class="sub">اختار النوع واضغط «استفسر» على اللي يعجبك</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section>
+  <h2 class="sec">ليه تشتري من خلالنا؟</h2>
+  <p class="sub"></p>
+  <div class="why">
+    <div class="card"><h3>عقود موثقة</h3><p>كل البيوع بعقود مسجلة ومراجعة قانونية كاملة</p></div>
+    <div class="card"><h3>معاينة بميعاد</h3><p>بنجهز المعاينة في اليوم اللي يناسبك من غير انتظار</p></div>
+    <div class="card"><h3>تقسيط مريح</h3><p>أنظمة سداد على سنة لثلاث سنين حسب العقار</p></div>
+  </div>
+</section>
+<footer>المنيا العقارية © ٢٠٢٦ — موقع تجريبي، الاسم والعقارات والألوان بيتغيروا حسب طلب العميل</footer>
+<script>
+const PROPS={"شقق":[["شقة ١٢٠م بشارع عدنان","٣ أوض و٢ حمام — الدور الرابع — تشطيب سوبر لوكس",750000,"#1d5fd1"],["شقة ١٥٠م بمنطقة الكنيسة","٣ أوض وريسبشن — إيجار شهري",4500,"#2a7de1"],["شقة ٩٠م بشارع طه حسين","أوضتين وصالة — تشطيب نص تشطيب",420000,"#4a90e2"]],
+"فلل":[["فيلا ٣٠٠م بقرية النخيل","٥ أوض وجنينة خاصة — بيع",3200000,"#0f3f8c"],["فيلا دوبلكس ٢٥٠م","٤ أوض — تقسيط على سنتين",2400000,"#1a56b8"]],
+"محلات":[["محل ٤٥م بشارع الجمهورية","واجهة على الشارع الرئيسي — بيع",950000,"#375d9e"],["محل ٣٠م بجوار الجامعة","إيجار شهري — مناسب كافيه أو مكتبة",6000,"#2a6fd1"]]};
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+Object.keys(PROPS).forEach((k,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=k;b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');render(k)};tabs.appendChild(b)});
+function render(k){grid.innerHTML='';PROPS[k].forEach(([n,d,p,c])=>{const el=document.createElement('div');el.className='prop';
+const rent=n.includes('إيجار')||d.includes('إيجار');
+el.innerHTML='<div class="ph" style="background:linear-gradient(135deg,'+c+',#123a85)">'+n+'</div><div class="body"><h3>'+n+'</h3><p>'+d+'</p><span class="price">'+p.toLocaleString('ar-EG')+' ج'+(rent?' / شهر':'')+'</span><br><a class="inq" target="_blank" href="https://wa.me/201223352462?text='+encodeURIComponent('السلام عليكم، بستفسر عن: '+n+' ('+p.toLocaleString('ar-EG')+' ج)')+'">استفسر واتساب</a></div>';
+grid.appendChild(el)})}
+render('شقق');
+</script>
+</body>
+</html>
