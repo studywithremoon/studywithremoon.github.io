@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سما — تجربة 3D</title>
 <meta name="description" content="نموذج تجريبي لموقع ثلاثي الأبعاد يشتغل على الموبايل: سحاب بيتحرك، كاميرا بتمشي مع السكرول، وتدرجات ألوان غنية.">
@@ -347,7 +349,7 @@
 
 <div class="veil" id="veil"><div class="spin"></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js" integrity="sha384-FnJUTmxFMWfpLQrvHL2uy8VKoMnr2zmljCJ4RkoHfE+wBRHzYs1tJwGY+wzMezvD" crossorigin="anonymous"></script>
 <script>
 (function(){
   var isSmall = window.matchMedia('(max-width: 780px)').matches;
