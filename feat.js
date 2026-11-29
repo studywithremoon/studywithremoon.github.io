@@ -320,3 +320,29 @@ var fabs=document.querySelector('.fabs');
 if(fabs){var up=document.createElement('button');up.type='button';up.textContent='↑';up.setAttribute('aria-label','فوق لأول الصفحة');
 up.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};fabs.appendChild(up)}
 }catch(e){}})();
+
+/* premium pass: splash (once per session) + last-updated stamp */
+(function(){
+try{
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var st=document.createElement('style');
+st.textContent='#sd-splash{position:fixed;inset:0;z-index:999;background:radial-gradient(120% 140% at 100% 0%,#38bdf8 0%,#0f766e 45%,#0b2a4a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .45s ease}'+
+'#sd-splash .lg{width:84px;height:84px;border-radius:50%;background:#fff;color:#0f766e;font:700 44px Georgia,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 34px rgba(0,0,0,.3);animation:sdpop .5s ease both}'+
+'#sd-splash .t{margin-top:16px;font-size:21px;font-weight:700}'+
+'#sd-splash .s{margin-top:4px;font-size:13px;opacity:.8}'+
+'#sd-splash.off{opacity:0;pointer-events:none}'+
+'@keyframes sdpop{from{transform:scale(.65);opacity:0}to{transform:none;opacity:1}}'+
+'.sd-upd{display:block;margin-top:6px;font-size:12px;opacity:.75}';
+document.head.appendChild(st);
+if(!rm){try{if(!sessionStorage.getItem('sd-splash-seen')){
+sessionStorage.setItem('sd-splash-seen','1');
+var sp=document.createElement('div');sp.id='sd-splash';
+sp.innerHTML='<div class="lg">R</div><div class="t">مواد الفرقة الثانية</div><div class="s">إعداد ✨ Remoon Esam ✨</div>';
+document.body.appendChild(sp);
+var hide=function(){sp.classList.add('off');setTimeout(function(){sp.remove()},600)};
+window.addEventListener('load',function(){setTimeout(hide,500)});
+setTimeout(hide,2600);
+}}catch(e){}}
+var f=document.querySelector('footer');
+if(f&&!f.querySelector('.sd-upd')){var u=document.createElement('span');u.className='sd-upd';u.textContent='آخر تحديث: ٢٩ نوفمبر ٢٠٢٦';f.appendChild(u)}
+}catch(e){}})();
