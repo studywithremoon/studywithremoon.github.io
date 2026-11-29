@@ -127,10 +127,13 @@ function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';setTi
 async function rpc(action,id,row){
   const r=await fetch(API+'/rpc/manage_property',{method:'POST',headers:H,body:JSON.stringify({p_code:CODE,p_action:action,p_id:id||null,p_row:row||{}})});
   if(!r.ok)throw new Error('rpc '+r.status);
-  return r.json();
+  const d=await r.json();
+  if(d&&d.ok===false)throw new Error(d.error||'error');
+  return d;
 }
 async function loadRows(){
-  ROWS=await rpc('list');
+  const d=await rpc('list');
+  ROWS=(d&&Array.isArray(d.rows))?d.rows:(Array.isArray(d)?d:[]);
   $('cnt').textContent=ROWS.length+' عقار';
   const w=$('rows');w.innerHTML='';
   if(!ROWS.length){w.innerHTML='<div class="empty">مفيش عقارات لسه — دوس «أضف عقار»</div>';return}
@@ -151,7 +154,11 @@ async function login(){
     sessionStorage.setItem('panel_code',CODE);
     $('loginBox').style.display='none';$('panel').style.display='block';
     await loadRows();
-  }catch(e){$('loginErr').style.display='block'}
+  }catch(e){
+    const le=$('loginErr');
+    le.textContent=(e.message==='locked')?'محاولات كتير. استنى ربع ساعة وجرّب تاني':'الكود غلط، حاول تاني';
+    le.style.display='block';
+  }
 }
 $('loginBtn').onclick=login;
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
