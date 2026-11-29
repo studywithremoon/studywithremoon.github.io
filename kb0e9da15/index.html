@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عيادة لؤلؤة لطب الأسنان</title>
+<meta name="description" content="موقع تجريبي لعيادة أسنان بتصميم ثلاثي الأبعاد: أسنان عايمة، خدمات واضحة، وحجز موعد بسهولة.">
+<meta name="theme-color" content="#d9f3ff">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c2a4d;--muted:#4b6585;--teal:#16b8c8;--blue:#2f7bff;--mint:#7ee8d0;--glass:rgba(255,255,255,.58);--line:rgba(255,255,255,.85)}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:#d9f3ff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#8fd8ff 0%,#c9f0ff 35%,#e9fbf6 65%,#ffe9d6 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+body.no3d #gl{display:none}
+.nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--teal),var(--blue));font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:700;font-size:15px;color:#fff;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 10px 26px rgba(47,123,255,.35)}
+.btn.sm{padding:8px 16px;font-size:13.5px}
+.btn.ghost{color:var(--ink);background:var(--glass);border:1px solid var(--line);box-shadow:none}
+main{position:relative;z-index:5}
+section{padding:0 20px;max-width:980px;margin:0 auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:90px 20px 8svh}
+.kicker{align-self:flex-start;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:14px;color:var(--blue)}
+h1{margin:0 0 12px;font-weight:900;font-size:clamp(34px,9.5vw,62px);line-height:1.2}
+h1 span{background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 0 22px;font-size:clamp(16px,4.2vw,19px);line-height:1.85;color:var(--muted);max-width:520px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:flex;gap:10px;margin-top:24px}
+.stat{flex:1;text-align:center;padding:12px 6px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stat b{display:block;font-size:22px;color:var(--blue)}
+.stat small{font-size:12px;color:var(--muted)}
+h2{font-size:clamp(26px,7vw,38px);font-weight:900;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 22px;line-height:1.8}
+.block{padding:72px 0 0}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:repeat(2,1fr)}}
+.card{border-radius:26px;padding:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(40,100,160,.14)}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:12px;color:#fff}
+.i1{background:linear-gradient(135deg,#16b8c8,#2f7bff)}.i2{background:linear-gradient(135deg,#7ee8d0,#16b8c8)}.i3{background:linear-gradient(135deg,#ffb86b,#ff6f91)}.i4{background:linear-gradient(135deg,#a58bff,#2f7bff)}.i5{background:linear-gradient(135deg,#6be3ff,#4f8cff)}.i6{background:linear-gradient(135deg,#ff9bb0,#ffb86b)}
+.card h3{margin:0 0 4px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.75}
+.doc{display:flex;gap:16px;align-items:center}
+.avatar{flex:none;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfe9ff 55%,#7cc4ff);display:grid;place-items:center;font-size:40px;border:3px solid #fff;box-shadow:0 10px 24px rgba(47,123,255,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.8);color:var(--blue)}
+.step{display:flex;gap:14px;padding:16px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.step i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--teal),var(--blue))}
+.step b{display:block}.step span{color:var(--muted);font-size:14.5px;line-height:1.7}
+.hours{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(12,42,77,.15);font-size:15px}
+.hours:last-child{border:0}
+.cta{margin-top:72px;padding:32px 22px;text-align:center;border-radius:30px;color:#fff;background:linear-gradient(135deg,#16b8c8,#2f7bff 60%,#7a5cff);box-shadow:0 24px 60px rgba(47,123,255,.35)}
+.cta p{margin:0 0 18px;line-height:1.8;opacity:.92}
+.cta .btn{background:#fff;color:var(--blue);box-shadow:none}
+footer{position:relative;z-index:5;text-align:center;padding:44px 22px 56px;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+body.no3d #bg{background:radial-gradient(100% 70% at 70% 15%,#fff 0%,#c9f0ff 40%,#8fd8ff 100%)}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl"></canvas>
+<div class="nav"><div class="logo"><b>✦</b>لؤلؤة لطب الأسنان</div><a class="btn sm" href="#book">احجز موعد</a></div>
+<main>
+<section class="hero">
+  <span class="kicker">عيادة أسنان متكاملة</span>
+  <h1>ابتسامتك تستاهل<br><span>أحسن عناية</span></h1>
+  <p class="lead">أطباء استشاريين، أجهزة حديثة، وتعقيم كامل. من الكشف للتجميل والزراعة، بنشرحلك الخطة والتكلفة قبل ما نبدأ.</p>
+  <div class="row"><a class="btn" href="#book">احجز كشف</a><a class="btn ghost" href="#services">الخدمات</a></div>
+  <div class="stats"><div class="stat"><b>+15</b><small>سنة خبرة</small></div><div class="stat"><b>+8k</b><small>مريض مبتسم</small></div><div class="stat"><b>0</b><small>ألم تقريبًا</small></div></div>
+</section>
+
+<section class="block" id="services">
+  <h2 class="reveal">خدماتنا</h2>
+  <p class="sub reveal">كل اللي محتاجه لأسنان سليمة وشكل حلو في مكان واحد.</p>
+  <div class="grid c3">
+    <div class="card reveal"><div class="ic i1">✨</div><h3>تبييض الأسنان</h3><p>جلسة واحدة بجهاز الليزر ونتيجة أفتح بدرجات من غير حساسية.</p></div>
+    <div class="card reveal"><div class="ic i2">🦷</div><h3>زراعة الأسنان</h3><p>زرعات عالمية بتخطيط ثلاثي الأبعاد لدقة أعلى وشفاء أسرع.</p></div>
+    <div class="card reveal"><div class="ic i3">😁</div><h3>تقويم الأسنان</h3><p>تقويم معدني أو شفاف حسب حالتك وميزانيتك.</p></div>
+    <div class="card reveal"><div class="ic i4">💎</div><h3>ابتسامة هوليود</h3><p>فينير وعدسات بتصميم يناسب ملامح وشك.</p></div>
+    <div class="card reveal"><div class="ic i5">🪥</div><h3>تنظيف وحشو</h3><p>تنظيف جير وحشو تجميلي بلون السن الطبيعي.</p></div>
+    <div class="card reveal"><div class="ic i6">🧸</div><h3>أسنان الأطفال</h3><p>غرفة مخصصة وطريقة لطيفة تخلي الطفل يحب الدكتور.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="grid c2">
+    <div class="card reveal"><div class="doc"><div class="avatar">👩‍⚕️</div><div><h3>فريق استشاريين</h3><p>أطباء متخصصين في الزراعة والتقويم والتجميل تحت سقف واحد.</p></div></div><div class="chips"><span class="chip">زراعة</span><span class="chip">تقويم</span><span class="chip">تجميل</span><span class="chip">أطفال</span></div></div>
+    <div class="card reveal"><h3>مواعيد العمل</h3><div class="hours"><span>السبت - الخميس</span><b>١٠ ص - ١٠ م</b></div><div class="hours"><span>الجمعة</span><b>٤ م - ١٠ م</b></div><div class="hours"><span>الطوارئ</span><b>على مدار اليوم</b></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2 class="reveal">إزاي بتحجز؟</h2>
+  <p class="sub reveal">٣ خطوات وبتبقى قدام الدكتور.</p>
+  <div class="grid c3">
+    <div class="step reveal"><i>1</i><div><b>اختار الخدمة</b><span>وحدد اليوم المناسب ليك.</span></div></div>
+    <div class="step reveal"><i>2</i><div><b>تأكيد الموعد</b><span>بنرد عليك برسالة تأكيد سريعة.</span></div></div>
+    <div class="step reveal"><i>3</i><div><b>تعالى واتبسم</b><span>كشف وخطة علاج واضحة بالسعر.</span></div></div>
+  </div>
+  <div class="cta reveal" id="book"><h2>جاهز لابتسامة جديدة؟</h2><p>احجز كشفك الأول واعرف خطة علاجك وتكلفتها قبل ما تبدأ.</p><a class="btn" href="#book">احجز موعدك</a></div>
+</section>
+</main>
+<footer>هذا موقع تجريبي (نموذج) لعرض الفكرة فقط، والعيادة والبيانات خيالية.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  try{
+    if(!window.THREE) throw 0;
+    var canvas=document.getElementById('gl');
+    var small=Math.min(innerWidth,innerHeight)<700;
+    var R=new THREE.WebGLRenderer({canvas:canvas,antialias:!small,alpha:true,powerPreference:'high-performance'});
+    R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
+    var scene=new THREE.Scene();
+    var cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,0,small?15:11);
+    scene.add(new THREE.HemisphereLight(0xffffff,0xbfd9f2,.9));
+    var d1=new THREE.DirectionalLight(0xffffff,1.6);d1.position.set(-3,4,5);scene.add(d1);
+    var d2=new THREE.DirectionalLight(0x8fd8ff,.9);d2.position.set(4,-2,3);scene.add(d2);
+    var rim=new THREE.DirectionalLight(0xffc8a0,.8);rim.position.set(2,3,-4);scene.add(rim);
+    // tooth geometry: lathe profile + cusp bumps + two roots
+    function toothGeo(){
+      var pts=[[0,1.0],[.38,.98],[.62,.86],[.78,.62],[.82,.3],[.76,0],[.62,-.28],[.5,-.5],[.42,-.62]];
+      var P=pts.map(function(p){return new THREE.Vector2(p[0],p[1])});
+      var g=new THREE.LatheGeometry(P,small?28:40);
+      var pos=g.attributes.position;
+      for(var i=0;i<pos.count;i++){
+        var x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+        var a=Math.atan2(z,x),r=Math.sqrt(x*x+z*z);
+        if(y>.55){y+=.07*Math.cos(2*a)*Math.max(0,(y-.55)/.45)}
+        if(y<-.2){var s=Math.max(0,(-.2-y)/.4);var sp=Math.sin(a);x*=1+.0;z*=1; x+= (x>0?.2:-.2)*s*.0;}
+        pos.setXYZ(i,x,y,z);
+      }
+      g.computeVertexNormals();return g;
+    }
+    var body=new THREE.SphereGeometry(1,small?28:40,small?20:28),cusp=new THREE.SphereGeometry(.34,16,12);
+    var rootGeo=new THREE.CylinderGeometry(.24,.06,1.15,14);rootGeo.translate(0,-.55,0);
+    var mat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,metalness:0,clearcoat:.8,clearcoatRoughness:.15,emissive:0xdfeeff,emissiveIntensity:.1});
+    var rootMat=new THREE.MeshPhysicalMaterial({color:0xf2e3c8,roughness:.45,clearcoat:.3});
+    function makeTooth(){
+      var g=new THREE.Group();
+      var c=new THREE.Mesh(body,mat);c.scale.set(1.05,.78,.9);g.add(c);
+      [[-.42,.5,-.35],[.42,.5,-.35],[-.42,.5,.35],[.42,.5,.35]].forEach(function(p){var m=new THREE.Mesh(cusp,mat);m.position.set(p[0],p[1],p[2]);g.add(m)});
+      var r1=new THREE.Mesh(rootGeo,rootMat);r1.position.set(-.38,-.45,0);r1.rotation.z=.18;g.add(r1);
+      var r2=new THREE.Mesh(rootGeo,rootMat);r2.position.set(.38,-.45,0);r2.rotation.z=-.18;g.add(r2);
+      return g;
+    }
+    var teeth=[],n=small?11:16;
+    for(var i=0;i<n;i++){
+      var t=makeTooth();var s=.5+Math.random()*.5;if(i===0)s=1.25;
+      t.scale.setScalar(s);
+      var ang=i/n*Math.PI*2,rad=2.2+Math.random()*2.4;
+      var px=Math.cos(ang)*rad*(small?.55:1.15),py=(Math.random()-.5)*(small?9:6);
+      t.position.set(i===0?(small?1.6:3.2):px,i===0?(small?3.4:.3):py,-1+Math.random()*-3.5+(i===0?3:0));
+      t.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
+      t.userData={sp:new THREE.Vector3((Math.random()-.5)*.6,(Math.random()-.5)*.6,(Math.random()-.5)*.4),ph:Math.random()*6,by:t.position.y,bx:t.position.x,par:.4+Math.random()*1.4};
+      scene.add(t);teeth.push(t);
+    }
+    // sparkles
+    var sg=new THREE.BufferGeometry(),sn=small?40:90,sp=new Float32Array(sn*3);
+    for(var i=0;i<sn;i++){sp[i*3]=(Math.random()-.5)*14;sp[i*3+1]=(Math.random()-.5)*12;sp[i*3+2]=(Math.random()-.5)*6}
+    sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+    var spts=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.06,transparent:true,opacity:.9,depthWrite:false}));scene.add(spts);
+    // clouds
+    function cloudTex(){var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');var g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.5,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+    var ct=cloudTex(),puffs=[],cn=small?20:34;
+    for(var i=0;i<cn;i++){var m=new THREE.SpriteMaterial({map:ct,transparent:true,opacity:.5+Math.random()*.4,depthWrite:false,color:i%4===0?0xfff0e0:0xffffff});var q=new THREE.Sprite(m);var sc=2+Math.random()*3.5;q.scale.set(sc*1.9,sc,1);q.position.set((Math.random()-.5)*22,(Math.random()-.5)*14,-5-Math.random()*6);q.userData.v=.1+Math.random()*.25;scene.add(q);puffs.push(q)}
+    var bg=document.getElementById('bg');
+    var sc0=0,tsc=0;
+    function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;tsc=h>0?scrollY/h:0}
+    addEventListener('scroll',onScroll,{passive:true});onScroll();
+    function resize(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+    addEventListener('resize',resize);resize();
+    var t0=performance.now(),vis=true;document.addEventListener('visibilitychange',function(){vis=!document.hidden});
+    function frame(){requestAnimationFrame(frame);if(!vis)return;
+      var t=(performance.now()-t0)/1000;sc0+=(tsc-sc0)*.07;
+      teeth.forEach(function(o,i){var u=o.userData;
+        o.rotation.x+=u.sp.x*.012;o.rotation.y+=u.sp.y*.012+.004;o.rotation.z+=u.sp.z*.012;
+        o.position.y=u.by+Math.sin(t*.6+u.ph)*.25+sc0*u.par*5;
+        o.position.x=u.bx+Math.cos(t*.4+u.ph)*.15;});
+      spts.rotation.y=t*.02;spts.position.y=sc0*3;
+      puffs.forEach(function(q){q.position.x+=q.userData.v*.016;q.position.y+=sc0*.0;if(q.position.x>12)q.position.x=-12});
+      cam.position.y=-sc0*2.2;cam.lookAt(0,-sc0*2.2,0);
+      bg.style.filter='hue-rotate('+Math.round(sc0*-18)+'deg)';
+      R.render(scene,cam)}
+    frame();
+  }catch(e){document.body.classList.add('no3d')}
+})();
+</script>
+</body>
+</html>
