@@ -16,11 +16,13 @@ User-agent: Bytespider
 Disallow: /
 User-agent: *
 Allow: /
+
 Sitemap: https://studywithremoon.github.io/sitemap.xml
-Sitemap: https://studywithremoon.github.io/ra-k7f3q9/sitemap.xml
+Sitemap: https://studywithremoon.github.io/term1/sitemap.xml
+
 Sitemap: https://studywithremoon.github.io/codewithremoon/sitemap.xml
+Sitemap: https://studywithremoon.github.io/rafeeq/sitemap.xml
+Sitemap: https://studywithremoon.github.io/ra-k7f3q9/sitemap.xml
 Sitemap: https://studywithremoon.github.io/demo-restaurant/sitemap.xml
 Sitemap: https://studywithremoon.github.io/demo-barber/sitemap.xml
-Sitemap: https://studywithremoon.github.io/demo-realestate/sitemap.xml
-Sitemap: https://studywithremoon.github.io/x7ba5c0db/sitemap.xml
-Sitemap: https://studywithremoon.github.io/term1/sitemap.xml
+Sitemap: https://studywithremoon.github.io/demo-clinic/sitemap.xml
