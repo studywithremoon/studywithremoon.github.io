@@ -150,6 +150,7 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 .big{font-size:1.9rem}
 .up{margin-top:14px;text-align:center}.up .pill{display:block}.up small{font-size:.8rem}
 .ft{flex:none;direction:ltr;text-align:center;font-family:Cairo,sans-serif;font-size:.64rem;letter-spacing:.04em;color:#ffffff;opacity:.45;line-height:1.5;margin-top:10px}.ft small{display:block;font-size:.58rem;opacity:.8}
+.hang{width:9.5%!important;transform-origin:50% -14px!important;filter:drop-shadow(0 0 5px #ffd98a66) drop-shadow(0 3px 4px #0008)!important}.hang:before{top:-14px!important;height:14px!important}.hang.pr{filter:drop-shadow(0 0 6px #ffd98a99) drop-shadow(0 0 14px #ffd98a44)!important}@keyframes br{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.07) saturate(1.06)}}#tb{animation:br 8s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -170,8 +171,8 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 <script src="config.js"></script><script src="sb.js"></script><script src="hero.js"></script><script src="orn1.js"></script><script src="orn2.js"></script>
 <script>
 const C=TREE_CONFIG,SBc=window.SB,$=i=>document.getElementById(i),ORN=window.ORN;
-const FREE=[['ball','كرة ذهبية'],['flake','كرة الثلج'],['bell','جرس'],['star','نجمة'],['gift','هدية'],['heart','قلب'],['drop','قطرة'],['candy','عصاية'],['tree','شجرة'],['moon','هلال'],['gem','ألماس'],['snow','ندفة']];
-const PRO=[['sapphire','ياقوت أزرق'],['emerald','زمرد'],['ruby','قلب ياقوت'],['lantern','فانوس'],['wreath','كرة الماس'],['crystal','نجمة كريستال'],['crown2','شجرة زمرد'],['comet','جرس كريستال']];
+const FREE=[['ball','كرة ذهبية'],['flake','كرة الثلج'],['bell','جرس'],['star','نجمة'],['gift','هدية'],['heart','قلب'],['drop','قطرة'],['candy','عصاية'],['tree','شجرة'],['gem','ألماس'],['snow','ندفة']];
+const PRO=[['sapphire','ياقوت أزرق'],['emerald','زمرد'],['ruby','قلب ياقوت'],['wreath','كرة الماس'],['crystal','نجمة كريستال'],['crown2','شجرة زمرد'],['comet','جرس كريستال']];
 const PRICE=id=>(C.PRO_PRICES&&C.PRO_PRICES[id])||100;
 const isPro=id=>PRO.some(p=>p[0]==id);
 const NAME=id=>([...FREE,...PRO].find(p=>p[0]==id)||[0,''])[1];
@@ -260,7 +261,7 @@ async function download(){if(!T)return;const W=1080,H=1500,c=document.createElem
  let g=x.createRadialGradient(W/2,H*.5,60,W/2,H*.5,H*.8);g.addColorStop(0,'#0f3a2a');g.addColorStop(1,'#04120d');x.fillStyle=g;x.fillRect(0,0,W,H);
  g=x.createRadialGradient(W/2,H*.52,10,W/2,H*.52,620);g.addColorStop(0,'rgba(255,207,112,.30)');g.addColorStop(1,'rgba(255,207,112,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
  const th=1000,tw=th*760/1014,tx=(W-tw)/2,ty=290;const h=await loadImg(window.HERO_SRC);x.drawImage(h,tx,ty,tw,th);
- for(let i=0;i<G.length;i++){const s=SLOTS[i%SLOTS.length],d=Math.floor(i/SLOTS.length),im=await loadImg(ORN[G[i].ornament]||ORN.ball),w=tw*.13,hh=w*im.height/im.width;x.drawImage(im,tx+tw*(s[0]-6+d*2)/100,ty+th*(s[1]+d*2.5)/100,w,hh)}
+ for(let i=0;i<G.length;i++){const s=SLOTS[i%SLOTS.length],d=Math.floor(i/SLOTS.length),im=await loadImg(ORN[G[i].ornament]||ORN.ball),w=tw*.085,hh=w*im.height/im.width;x.drawImage(im,tx+tw*(s[0]-6+d*2)/100,ty+th*(s[1]+d*2.5)/100,w,hh)}
  x.textAlign='center';x.direction='rtl';x.fillStyle='#fff';x.font='700 76px Amiri,Cairo,serif';x.fillText(((T.emoji?T.emoji+' ':'')+(T.title||'')).trim(),W/2,170);x.fillStyle='#e9cf93';x.font='400 38px Cairo,sans-serif';x.fillText(G.length+' هدية على الشجرة',W/2,240);x.font='400 30px Cairo,sans-serif';x.fillStyle='#ffffffaa';x.direction='ltr';x.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-50);
  c.toBlob(async b=>{const f=new File([b],'christmas-tree.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='christmas-tree.png';document.body.appendChild(a);a.click();a.remove()})}
 /* music */
