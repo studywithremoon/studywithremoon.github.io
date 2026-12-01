@@ -12,7 +12,7 @@ button{width:100%;margin-top:16px;border:0;border-radius:999px;padding:15px;font
 <div id="main">
 <label>كود الشجرة أو لينكها</label><input id="tr" placeholder="مثلاً: MQW92RNX" dir="ltr" autocapitalize="characters">
 <label>الزينة</label><select id="orn"><option value="sapphire">ياقوت أزرق (20)</option><option value="emerald">زمرد (30)</option><option value="ruby">قلب ياقوت (40)</option><option value="lantern">فانوس (50)</option><option value="wreath">كرة الماس (70)</option><option value="crystal">نجمة كريستال (70)</option><option value="crown2">شجرة زمرد (100)</option><option value="comet">جرس كريستال (100)</option></select>
-<button id="go">فعّل</button></div><div id="msg"></div><div id="reqs"></div><div id="log"></div></div><div style="width:100%;max-width:440px"><footer class="ft"><span>© 2026 Remoon Esam. All rights reserved.</span><small>Designed &amp; developed by Remoon Esam</small></footer></div>
+<button id="go">فعّل</button></div><div id="msg"></div><div id="reqs"></div><div id="log"></div></div><div style="width:100%;max-width:440px"><footer class="ft"><span>© 2026 Remoon Esam. All rights reserved.</span><small dir="rtl">تصميم وتطوير: ريمون عصام</small></footer></div>
 <script src="sb.js"></script><script>
 const S=window.SB,$=i=>document.getElementById(i);
 const rpc=(n,b)=>fetch(S.url+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:S.key,Authorization:'Bearer '+S.key,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
