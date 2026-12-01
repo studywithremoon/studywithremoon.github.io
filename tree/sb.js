@@ -1,0 +1,1 @@
+window.SB={url:"https://wspcdmreegxsmnjpjjbs.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzcGNkbXJlZWd4c21uanBqamJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjA4MDIsImV4cCI6MjExMTM5NjgwMn0.I-8b0yJdH84CFDPXkuV4WWXy1XWqZZCUd5479obTcjo"};
