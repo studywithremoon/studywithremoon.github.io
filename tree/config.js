@@ -3,9 +3,8 @@ window.TREE_CONFIG = {
   WHATSAPP_NUMBER: "201223352462",   // واتساب لاستلام سكرين التحويل (بدون + أو صفر)
   INSTAPAY_NUMBER: "01223352462",    // رقم انستا باي اللي بيتحوّل عليه
   CURRENCY: "جنيه",
+  NOTIFY_EMAIL: "remooesam8@gmail.com",   // إشعار طلبات التفعيل (FormSubmit، بدون مفاتيح)
   CONTACT_MSG: "عايز شجرة خاصة",
   /* أسعار الزينة المميزة (PRO) بالجنيه */
-  PRO_PRICES: { sapphire: 10, emerald: 20, ruby: 30, lantern: 30, crystal: 40, wreath: 40, crown: 50, comet: 50 },
-  /* مفتاحك: افتح الموقع بـ ?unlock=المفتاح عشان تعمل شجرة بزينة PRO للمشتري */
-  UNLOCK_KEY: "remoon-pro-2026"
+  PRO_PRICES: { sapphire: 20, emerald: 30, ruby: 40, lantern: 50, wreath: 70, crystal: 70, crown2: 100, comet: 100 }
 };
