@@ -6,5 +6,5 @@ window.TREE_CONFIG = {
   NOTIFY_EMAIL: "remooesam8@gmail.com",   // إشعار طلبات التفعيل (FormSubmit، بدون مفاتيح)
   CONTACT_MSG: "عايز شجرة خاصة",
   /* أسعار الزينة المميزة (PRO) بالجنيه */
-  PRO_PRICES: { sapphire: 20, emerald: 30, ruby: 40, lantern: 50, wreath: 70, crystal: 70, crown2: 100, comet: 100 }
+  PRO_PRICES: { sapphire: 20, emerald: 30, ruby: 40, wreath: 50, crystal: 70, crown2: 100, comet: 100 }
 };
