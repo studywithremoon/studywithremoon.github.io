@@ -1,13 +1,6 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#04120d">
-<title>شجرة رسالة</title>
-<meta name="description" content="اكتب رسالة، اختار زينة، وابعت شجرتك برابط.">
-<meta property="og:title" content="رسالة على شجرة"><meta property="og:description" content="وصلتك رسالة. افتحها."><meta property="og:image" content="hero.js">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04120d"><title>شجرة الهدايا</title>
+<meta property="og:title" content="سيب لي هدية على شجرتي"><meta property="og:description" content="شجرة كريسماس بهدايا من أصحابك">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#e9cf93;--cream:#f5eddc;--ink:#f6efe2;--bg0:#04120d;--bg1:#0f3a2a;--sheet:#0d2a21;--tile:#ffffff0d}
@@ -134,191 +127,127 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (max-height:640px){.big{font-size:2.1rem}.titlebox{min-height:70px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}.tile.pro:before{display:none}}
+
+.hang{width:15%!important;transform-origin:50% -20px!important;display:block!important}
+.hang:before{top:-20px!important;height:20px!important}
+.hang img{width:100%;height:auto;display:block}
+.hang.pr{filter:drop-shadow(0 0 10px #ffd98acc) drop-shadow(0 0 22px #ffd98a66)}
+.two{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.two .pill{margin:0!important;padding:13px 4px;font-size:.85rem;border-radius:18px;white-space:nowrap}
+.tile img.o{width:68%;height:auto;display:block;filter:drop-shadow(0 4px 6px #0008)}
+.tile.pro img.o{width:64%;position:relative;filter:drop-shadow(0 0 8px #ffd98aee) drop-shadow(0 0 18px #ffd98a88)}
+.tile.spark:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#fff 0,transparent 8%),radial-gradient(circle at 72% 24%,#ffe9a8 0,transparent 7%),radial-gradient(circle at 60% 74%,#fff 0,transparent 8%),radial-gradient(circle at 22% 68%,#ffe9a8 0,transparent 6%);animation:spk .9s ease-out both;pointer-events:none}
+@keyframes spk{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+.pg{grid-template-columns:repeat(4,1fr)}
+.emo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.emo button{width:44px;height:44px;font-size:1.4rem;border-radius:14px;border:1px solid #ffffff22;background:#ffffff0d;cursor:pointer;padding:0}.emo button.sel{border-color:var(--gold);background:#e9cf9330}
+.lrow{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid #ffffff14}.lrow img{width:42px;height:42px;object-fit:contain;flex:none}.lrow b{display:block;color:var(--gold);font-family:Amiri,serif;font-size:1.1rem}.lrow span{font-size:.92rem;opacity:.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.thx{text-align:center;padding:10px 0}.thx img{width:96px;filter:drop-shadow(0 0 16px #ffd98a)}.thx h3{font-family:Amiri,serif;color:var(--gold);font-size:1.5rem;margin:8px 0}.thx p{opacity:.8;line-height:1.8}
+.sfoot .pill+.pill{margin-top:8px}
+.big{font-size:2.1rem}.titlebox{min-height:86px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gG" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f0c866"/><stop offset="1" stop-color="#a9791f"/></linearGradient>
-<linearGradient id="gC" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#efe3cb"/><stop offset="1" stop-color="#b9a47c"/></linearGradient>
-<radialGradient id="gR" cx=".35" cy=".3"><stop offset="0" stop-color="#ffb0bf"/><stop offset=".45" stop-color="#d11e48"/><stop offset="1" stop-color="#5e0a1f"/></radialGradient>
-<radialGradient id="gS" cx=".35" cy=".3"><stop offset="0" stop-color="#bcdcff"/><stop offset=".45" stop-color="#2f6fd6"/><stop offset="1" stop-color="#0c2560"/></radialGradient>
-<radialGradient id="gE" cx=".35" cy=".3"><stop offset="0" stop-color="#b6f7d0"/><stop offset=".45" stop-color="#1fa267"/><stop offset="1" stop-color="#07422b"/></radialGradient>
-<linearGradient id="gI" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c4e8ff"/><stop offset="1" stop-color="#6aa9e0"/></linearGradient>
-</defs></svg>
-<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="fx"></canvas>
 <div class="app">
- <div class="top">
-  <button class="circ" id="bShare" type="button" aria-label="مشاركة"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg></button>
-  <span class="brand">شجرة رسالة</span>
-  <a class="circ" id="contact" target="_blank" rel="noopener" aria-label="تواصل"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
- </div>
- <div class="hero">
-  <div class="bloom"></div>
-  <div class="treebox" id="tb">
-   <img class="soft" data-h="1" alt="" aria-hidden="true">
-   <img data-h="1" alt="شجرة كريسماس مزينة">
-   <img class="twk" data-h="1" alt="" aria-hidden="true">
-   <div class="hang" id="hang"></div>
+  <div class="top">
+    <button class="circ" id="bMusic" aria-label="موسيقى"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    <div class="brand">شجرة الهدايا</div>
+    <button class="circ" id="bHome" aria-label="شجرتي"><svg viewBox="0 0 24 24"><path d="M12 3l7 9h-4l5 7H4l5-7H5z"/></svg></button>
   </div>
- </div>
- <div class="titlebox" id="tbx"></div>
- <div class="cta" id="cta"></div>
+  <div class="hero"><div class="bloom"></div><div class="treebox" id="tb"><img class="soft" data-h alt=""><img data-h alt="شجرة"></div></div>
+  <div class="titlebox"><div class="small" id="tSmall"></div><h1 class="big" id="tBig"></h1><p class="sub" id="tSub"></p></div>
+  <div class="cta stack" id="cta"></div>
 </div>
-
 <div class="back" id="back"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true">
- <div class="grab"></div>
- <div class="sh"><button class="circ" id="shB" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="tt"><h2 id="shT"></h2><p id="shS"></p></div><button class="circ" id="shX" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="sbody" id="sb"></div>
- <div class="sfoot" id="sf"></div>
-</div>
-<script src="config.js"></script>
-<script src="hero.js"></script>
-<script>document.querySelectorAll("img[data-h]").forEach(function(i){i.src=window.HERO_SRC})</script>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="sh"><button class="circ" id="sClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt"><h2 id="sTitle"></h2><p id="sSub"></p></div><span style="width:40px"></span></div><div class="sbody" id="sBody"></div><div class="sfoot" id="sFoot"></div></div>
+<script src="config.js"></script><script src="sb.js"></script><script src="hero.js"></script><script src="orn1.js"></script><script src="orn2.js"></script>
 <script>
-(function(){
-var $=function(i){return document.getElementById(i)},C=window.TREE_CONFIG;
-var UNLOCK=new URLSearchParams(location.search).get("unlock")===C.UNLOCK_KEY;
-/* ---------- ornaments (own drawings) ---------- */
-var CAP='<rect x="20.5" y="2" width="7" height="6" rx="1.6" fill="url(#gG)"/>';
-var SH='<ellipse cx="17" cy="21" rx="4.5" ry="7" transform="rotate(25 17 21)" fill="#fff" opacity=".38"/>';
-var O={
- ball:{n:"كرة ذهبية",s:CAP+'<circle cx="24" cy="27" r="17" fill="url(#gG)"/><path d="M8 27Q24 36 40 27" fill="none" stroke="#8a5f12" stroke-opacity=".5" stroke-width="1.5"/>'+SH},
- pearl:{n:"كرة لؤلؤ",s:CAP+'<circle cx="24" cy="27" r="17" fill="url(#gC)"/><path d="M7.5 24Q24 33 40.5 24" fill="none" stroke="#e0b44f" stroke-width="3"/>'+SH},
- star:{n:"نجمة",s:'<path d="M24 3l6 13 14 1.6-10.4 9.6 3 14L24 33.5 11.4 41.2l3-14L4 17.6 18 16z" fill="url(#gG)"/><path d="M24 8l3.6 8" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none"/>'},
- bell:{n:"جرس",s:'<circle cx="24" cy="6" r="3" fill="none" stroke="url(#gG)" stroke-width="2"/><path d="M24 8c-8 0-11 8-11 17 0 5-3 7-4 9h30c-1-2-4-4-4-9 0-9-3-17-11-17z" fill="url(#gG)"/><circle cx="24" cy="38" r="3.4" fill="url(#gG)"/><path d="M17 16c-2 4-2.5 9-2.5 12" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>'},
- gift:{n:"هدية",s:'<rect x="7" y="19" width="34" height="23" rx="3" fill="url(#gC)"/><rect x="21" y="19" width="6" height="23" fill="url(#gG)"/><rect x="7" y="26" width="34" height="5" fill="url(#gG)"/><path d="M24 19c-9-12-17-3-8 0zM24 19c9-12 17-3 8 0z" fill="none" stroke="url(#gG)" stroke-width="3" stroke-linejoin="round"/>'},
- flake:{n:"ندفة",s:'<g stroke="url(#gC)" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M24 10l-4-4M24 10l4-4M24 38l-4 4M24 38l4 4"/></g><circle cx="24" cy="24" r="3" fill="url(#gG)"/>'},
- heart:{n:"قلب",s:'<path d="M24 41C7 29 5 17 12.5 12.5c5-3 9 0 11.5 4.5 2.5-4.500 6.500-7.500 11.500-4.500C43 17 41 29 24 41z" fill="url(#gG)"/><path d="M13 16c-2 2-2.500 5-1 8" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>'},
- drop:{n:"قطرة",s:CAP+'<path d="M24 9c7 10 14 16 14 24a14 14 0 0 1-28 0c0-8 7-14 14-24z" fill="url(#gC)"/><path d="M16 30c0 5 3 8 6 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/>'},
- candy:{n:"عصاية",s:'<path d="M32 43V17a9 9 0 0 0-18 0" fill="none" stroke="url(#gC)" stroke-width="7" stroke-linecap="round"/><path d="M32 43V17a9 9 0 0 0-18 0" fill="none" stroke="#d9a93f" stroke-width="7" stroke-dasharray="3 6"/>'},
- tree:{n:"شجرة",s:'<path d="M24 9l9 12h-5l8 11h-7l9 11H10l9-11h-7l8-11h-5z" fill="url(#gG)"/><path d="M24 2l1.8 4 4.200.5-3.100 2.800.9 4.200-3.800-2.200-3.800 2.200.9-4.200L18 6.500l4.200-.5z" fill="url(#gC)"/>'},
- moon:{n:"هلال",s:'<path d="M32 5a19 19 0 1 0 11 29A15 15 0 0 1 32 5z" fill="url(#gC)"/><circle cx="37" cy="12" r="2.400" fill="url(#gG)"/>'},
- gem:{n:"ماسة",s:'<path d="M12 8h24l9 12-21 24L3 20z" fill="url(#gC)"/><path d="M3 20h42M12 8l6 12 6 24 6-24 6-12M18 20l6-12 6 12" fill="none" stroke="#b9a47c" stroke-width="1.2"/>'},
- ruby:{n:"ياقوت",pro:1,s:'<path d="M24 41C7 29 5 17 12.5 12.5c5-3 9 0 11.5 4.5 2.5-4.500 6.500-7.500 11.500-4.500C43 17 41 29 24 41z" fill="url(#gR)" stroke="url(#gG)" stroke-width="2"/><path d="M13 16c-2 2-2.500 5-1 8" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>'},
- sapphire:{n:"زفير",pro:1,s:CAP+'<circle cx="24" cy="27" r="17" fill="url(#gS)"/><path d="M8 27Q24 36 40 27" fill="none" stroke="url(#gG)" stroke-width="2.4"/>'+SH},
- emerald:{n:"زمرد",pro:1,s:CAP+'<path d="M24 9c7 10 14 16 14 24a14 14 0 0 1-28 0c0-8 7-14 14-24z" fill="url(#gE)" stroke="url(#gG)" stroke-width="1.6"/><path d="M16 30c0 5 3 8 6 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".6"/>'},
- crown:{n:"تاج",pro:1,s:'<path d="M6 36L4 14l11 9 9-15 9 15 11-9-2 22z" fill="url(#gG)"/><rect x="6" y="36" width="36" height="6" rx="2" fill="url(#gG)"/><circle cx="24" cy="30" r="3" fill="url(#gR)"/><circle cx="14" cy="31" r="2" fill="url(#gS)"/><circle cx="34" cy="31" r="2" fill="url(#gE)"/>'},
- crystal:{n:"كريستال",pro:1,s:'<g stroke="url(#gI)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 3v42M5 14l38 20M5 34l38-20"/><path d="M24 11l-4-4M24 11l4-4M24 37l-4 4M24 37l4 4"/></g><path d="M24 17l7 7-7 7-7-7z" fill="url(#gI)"/>'},
- wreath:{n:"إكليل",pro:1,s:'<circle cx="24" cy="25" r="15" fill="none" stroke="url(#gE)" stroke-width="9"/><circle cx="24" cy="25" r="15" fill="none" stroke="url(#gG)" stroke-width="1.5" stroke-dasharray="2 5"/><path d="M24 8c-8-6-14 2-6 3zM24 8c8-6 14 2 6 3z" fill="url(#gR)"/><circle cx="24" cy="8.5" r="2.5" fill="url(#gG)"/>'},
- lantern:{n:"فانوس",pro:1,s:'<path d="M18 8h12M24 3v5" stroke="url(#gG)" stroke-width="2.4" stroke-linecap="round"/><path d="M16 12h16l4 8v16l-4 6H16l-4-6V20z" fill="#3a2606" stroke="url(#gG)" stroke-width="2.4"/><path d="M24 18c4 5 5 9 0 14-5-5-4-9 0-14z" fill="#ffd98a"/><path d="M12 24h24M12 34h24" stroke="url(#gG)" stroke-width="1.4"/>'},
- comet:{n:"مذنّب",pro:1,s:'<path d="M42 6L12 30" stroke="url(#gG)" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M42 14L18 34" stroke="url(#gG)" stroke-width="1.3" stroke-linecap="round" opacity=".4"/><path d="M16 22l4 8.500 9 1.200-6.500 6.200 1.800 9L16 42.500 8 47l1.800-9L3.300 31.700l9-1.200z" fill="url(#gG)" transform="translate(6 -6) scale(.95)"/>'}
-};
-var FREE=["ball","pearl","star","bell","gift","flake","heart","drop","candy","tree","moon","gem"];
-var PRO=["sapphire","emerald","ruby","lantern","crystal","wreath","crown","comet"];
-function osvg(id){return '<svg class="o" viewBox="0 0 48 48" aria-hidden="true">'+(O[id]?O[id].s:O.ball.s)+'</svg>'}
-var READY={
- "عائلة":["كل سنة وإنتو طيبين يا أحلى عيلة. ربنا يديم علينا لمّتنا ويجمعنا دايمًا على خير.","وجودكم في حياتي أحلى هدية. كل سنة وإنتم سندي وفرحتي."],
- "أصدقاء":["كل سنة وإنت طيب يا صاحبي. ربنا يجعلها سنة حلوة عليك وعلى كل اللي بتحبهم.","من أحلى حاجات السنة دي إني عرفتك. كل سنة وإنت أخ وصاحب."],
- "حب":["كل سنة وإنتي حبيبتي. وجودك جنبي بيخلي كل الأيام أحلى.","في كل سنة بحبك أكتر. شكرًا إنك في حياتي."],
- "إعجاب سري":["في حد بيفكر فيكي كتير ومش عارف يقول. كل سنة وإنتي طيبة.","من بعيد لبعيد، ابتسامتك أحلى حاجة بشوفها. كل سنة وإنت طيب."]
-};
-var ALL=[].concat.apply([],Object.keys(READY).map(function(k){return READY[k]}));
-/* ---------- codec ---------- */
-function enc(o){var b=new TextEncoder().encode(JSON.stringify(o)),s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function dec(h){try{h=h.replace(/-/g,"+").replace(/_/g,"/");while(h.length%4)h+="=";var s=atob(h),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);var o=JSON.parse(new TextDecoder().decode(b));return(o&&typeof o==="object")?o:null}catch(e){return null}}
-function clip(v,n){return String(v==null?"":v).slice(0,n)}
-function base(){return location.href.split("#")[0]}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function copyText(t,done){function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb()}
-var wa=function(t){return "https://wa.me/?text="+encodeURIComponent(t)};
-var waMe=function(t){return "https://wa.me/"+C.WHATSAPP_NUMBER+"?text="+encodeURIComponent(t)};
-$("contact").href=waMe(C.CONTACT_MSG);
-/* ---------- sheet ---------- */
-var sh=$("sheet"),bk=$("back"),backFn=null;
-function open(title,sub,body,foot,back){$("shT").textContent=title;$("shS").textContent=sub||"";$("sb").innerHTML=body;$("sf").innerHTML=foot||"";backFn=back||null;$("shB").style.visibility=back?"visible":"hidden";bk.classList.add("on");sh.classList.add("on");$("sb").scrollTop=0}
-function close(){sh.classList.remove("on");bk.classList.remove("on")}
-bk.addEventListener("click",close);$("shX").addEventListener("click",close);$("shB").addEventListener("click",function(){backFn&&backFn()});
-/* ---------- flow: pick ornament -> write -> send ---------- */
-var S={to:"",m:"",f:"",o:"ball",hide:false};
-function stepPick(){
- var g='<p class="hint">اختار زينة تتعلّق على شجرتك</p><div class="grid" id="g">'+FREE.map(function(id){return '<button class="tile'+(S.o===id?" sel":"")+'" data-id="'+id+'" type="button" aria-label="'+O[id].n+'">'+osvg(id)+'</button>'}).join("")+'</div>'+
- '<div class="proh"><span class="badge">PRO</span><h3>زينة مميزة</h3></div><p class="hint" style="margin-bottom:12px">زينة متوهجة تظهر بوضوح على الشجرة</p><div class="grid" id="gp">'+PRO.map(function(id){return '<button class="tile pro" data-id="'+id+'" type="button" aria-label="'+O[id].n+'"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'+osvg(id)+'<span class="pr">'+C.PRO_PRICES[id]+' '+C.CURRENCY+'</span></button>'}).join("")+'</div>';
- open("اختار زينة","كل شجرة بزينة مختلفة",g,'<button class="pill" id="n2" type="button">التالي</button>',null);
- $("g").addEventListener("click",function(e){var t=e.target.closest(".tile");if(!t)return;S.o=t.dataset.id;[].forEach.call($("g").children,function(x){x.classList.toggle("sel",x===t)});showOn(S.o)});
- $("gp").addEventListener("click",function(e){var t=e.target.closest(".tile");if(!t)return;var id=t.dataset.id;
-  if(UNLOCK){S.o=id;[].forEach.call($("g").children,function(x){x.classList.remove("sel")});showOn(id)}else stepPay(id)});
- $("n2").addEventListener("click",stepWrite);showOn(S.o);
-}
-function stepPay(id){
- var pr=C.PRO_PRICES[id],nm=O[id].n;
- open("زينة "+nm,"تفعيل الزينة المميزة",
- '<div class="pbig"><div class="glow">'+osvg(id)+'</div></div><div class="price">'+pr+' <small>'+C.CURRENCY+'</small></div>'+
- '<ul class="steps"><li><b>١</b><span>اختار الزينة (<strong>'+nm+'</strong>)</span></li><li><b>٢</b><span>حوّل <strong style="color:#ffdf8f">'+pr+' '+C.CURRENCY+'</strong> على انستا باي للرقم ده:</span></li></ul>'+
- '<div class="numbox"><div><div class="l">انستا باي</div><div class="n" id="inum">'+esc(C.INSTAPAY_NUMBER)+'</div></div><button id="cpn" type="button">نسخ الرقم</button></div><div class="ok" id="okp" role="status"></div>'+
- '<ul class="steps"><li><b>٣</b><span>ابعت سكرين التحويل على واتساب، وهنبعتلك الشجرة جاهزة بالزينة.</span></li></ul>',
- '<a class="pill wa" id="pwa" target="_blank" rel="noopener">ابعت السكرين على واتساب</a><button class="pill ghost" id="pb" type="button">رجوع</button>',stepPick);
- $("pwa").href=waMe("عايز زينة PRO: "+nm+" ("+pr+" "+C.CURRENCY+"). حوّلت على انستا باي وده السكرين.");
- $("cpn").addEventListener("click",function(){copyText(C.INSTAPAY_NUMBER,function(){$("okp").textContent="تم نسخ الرقم"})});
- $("pb").addEventListener("click",stepPick);
-}
-function stepWrite(){
- open("اكتب رسالتك","علّق أمنياتك على الشجرة",
- '<div class="paper"><div class="medal">'+osvg(S.o)+'</div>'+
- '<div class="frow"><label for="fTo">إلى:</label></div><input class="fld" id="fTo" maxlength="40" placeholder="اسم اللي هتبعتله" autocomplete="off" value="'+esc(S.to)+'">'+
- '<div class="frow"><label for="fFrom">من:</label><label class="tg"><span>إخفاء اسمي</span><input type="checkbox" id="fHide"'+(S.hide?" checked":"")+'><i></i></label></div><input class="fld" id="fFrom" maxlength="40" placeholder="أدخل اسمك..." autocomplete="off" value="'+esc(S.f)+'">'+
- '<textarea class="fld" id="fMsg" maxlength="500" placeholder="اكتب أمنياتك للكريسماس...">'+esc(S.m)+'</textarea><div class="cnt"><span id="c">'+S.m.length+'</span>/500</div>'+
- '<div class="rl">رسائل جاهزة</div><div class="rc" id="rc"><button class="dice" data-k="*" type="button" aria-label="رسالة عشوائية"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="15" r=".8"/><circle cx="12" cy="12" r=".8"/></svg></button>'+Object.keys(READY).map(function(k){return '<button data-k="'+k+'" type="button">'+k+'</button>'}).join("")+'</div></div>',
- '<button class="pill" id="n3" type="button">إرسال هدية</button>',stepPick);
- var hide=$("fHide");function sync(){$("fFrom").disabled=hide.checked}hide.addEventListener("change",sync);sync();
- $("fMsg").addEventListener("input",function(){$("c").textContent=this.value.length});
- $("rc").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k,l=k==="*"?ALL:READY[k],v=l[Math.floor(Math.random()*l.length)];$("fMsg").value=v;$("c").textContent=v.length});
- $("n3").addEventListener("click",function(){
-  var m=$("fMsg").value.trim();if(!m){$("fMsg").focus();return}
-  S.to=$("fTo").value.trim();S.m=m;S.hide=hide.checked;S.f=S.hide?"":$("fFrom").value.trim();
-  var d={to:S.to,m:S.m,f:S.f,o:S.o},url=base().split("?")[0]+"#t="+enc(d);
-  open("الشجرة جاهزة","ابعت الرابط لأي حد",'<div style="padding-top:40px">'+card(d,true)+'</div><div class="stack" style="margin-top:16px"><input class="linkbox" id="lk" readonly value="'+url+'"></div><div class="ok" id="ok" role="status"></div>',
-   '<a class="pill wa" target="_blank" rel="noopener" href="'+wa("عملتلك شجرة عليها رسالة\n"+url)+'">شاركها على واتساب</a><button class="pill ghost" id="cp" type="button">نسخ الرابط</button><a class="pill ghost" id="see" href="'+url+'">شوف الشجرة</a>',stepWrite);
-  $("cp").addEventListener("click",function(){var l=$("lk");l.select();copyText(l.value,function(){$("ok").textContent="تم نسخ الرابط"})});
-  $("see").addEventListener("click",function(e){e.preventDefault();close();location.hash=url.split("#")[1]});
- });
-}
-function card(d,small){
- var to=clip(d.to,40),fr=clip(d.f,40);
- return '<div class="gcard'+(small?"":" rev")+'"><div class="orn">'+osvg(d.o)+'</div>'+(to?'<div class="l">إلى</div><div class="nm">'+esc(to)+'</div>':'')+'<div class="rule"></div><p class="msg">'+esc(clip(d.m,500))+'</p><div class="rule"></div>'+'<div class="fr">مع المحبة'+(fr?'<b>'+esc(fr)+'</b>':'')+'</div></div>';
-}
-/* ---------- main view ---------- */
-function showOn(id){var h=$("hang");h.innerHTML=osvg(id);h.classList.add("on")}
-function route(){
- var m=location.hash.match(/^#t=([A-Za-z0-9_-]+)/),d=m&&dec(m[1]),T=$("tbx"),A=$("cta");
- close();
- if(d){
-  if(!O[d.o])d.o="ball";
-  var to=clip(d.to,40);
-  T.innerHTML='<div class="rev"><div class="small">رسالة على الشجرة</div><p class="big">'+(to?'<em>شجرة</em>'+esc(to):'شجرة رسالة')+'</p></div>';
-  A.innerHTML='<button class="pill" id="openm" type="button">افتح الرسالة</button><div class="chips"><a class="chip" id="mine" href="#">اعمل شجرتك</a></div>';
-  showOn(d.o);
-  $("openm").addEventListener("click",function(){open("رسالة ليك","",'<div style="padding-top:40px">'+card(d,false)+'</div>','<a class="pill wa" target="_blank" rel="noopener" href="'+wa("شوف الشجرة دي\n"+location.href)+'">شارك على واتساب</a><button class="pill ghost" id="cp2" type="button">نسخ الرابط</button><div class="ok" id="ok2" role="status"></div>',null);$("cp2").addEventListener("click",function(){copyText(location.href,function(){$("ok2").textContent="تم نسخ الرابط"})})});
-  $("mine").addEventListener("click",function(e){e.preventDefault();history.pushState(null,"",base());route()});
-  document.title="رسالة وصلتك";
- }else{
-  S={to:"",m:"",f:"",o:"ball",hide:false};
-  T.innerHTML='<div class="rev"><div class="small">كريسماس ٢٠٢٦</div><p class="big">اكتب رسالتك</p><p class="sub">على شجرة مضيئة، وابعتها برابط</p></div>';
-  A.innerHTML='<button class="pill" id="start" type="button">ابدأ</button>';
-  $("hang").classList.remove("on");
-  $("start").addEventListener("click",stepPick);
-  document.title="شجرة رسالة";
- }
-}
-$("bShare").addEventListener("click",function(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else{copyText(u,function(){})}});
-addEventListener("hashchange",route);
-/* ---------- parallax ---------- */
-var tb=$("tb");
-addEventListener("pointermove",function(e){var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);tb.style.transform="translate3d("+(x*-8)+"px,"+(y*-6)+"px,0)"},{passive:true});
-/* ---------- gold dust + soft snow ---------- */
-var rm=matchMedia("(prefers-reduced-motion: reduce)"),cv=$("fx"),cx=cv.getContext("2d"),W,H,P=[],raf,t=0;
-function size(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
-function init(){P=[];var n=W<500?46:80;for(var i=0;i<n;i++){var g=i%3===0;P.push({x:Math.random()*W,y:Math.random()*H,r:g?Math.random()*2.2+1.2:Math.random()*1.5+.4,v:g?-(Math.random()*.18+.05):(Math.random()*.3+.12),d:Math.random()*6,g:g,p:Math.random()*6})}}
-function tick(){t+=.01;cx.clearRect(0,0,W,H);
- for(var i=0;i<P.length;i++){var f=P[i];f.y+=f.v;f.x+=Math.sin(t*.7+f.d)*.18;if(f.y>H+6)f.y=-6;if(f.y<-6)f.y=H+6;
-  if(f.g){var a=.25+.55*Math.abs(Math.sin(t*1.2+f.p));var gr=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*4);gr.addColorStop(0,"rgba(255,226,150,"+a+")");gr.addColorStop(1,"rgba(255,210,120,0)");cx.fillStyle=gr;cx.beginPath();cx.arc(f.x,f.y,f.r*4,0,6.283);cx.fill()}
-  else{cx.fillStyle="rgba(255,250,238,"+(.22+.25*Math.sin(t+f.p))+")";cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}}
- raf=requestAnimationFrame(tick)}
-function start(){cancelAnimationFrame(raf);if(rm.matches)return;size();init();tick()}
-addEventListener("resize",start);document.addEventListener("visibilitychange",function(){document.hidden?cancelAnimationFrame(raf):start()});start();
+const C=TREE_CONFIG,SBc=window.SB,$=i=>document.getElementById(i),ORN=window.ORN;
+const FREE=[['ball','كرة ذهبية'],['flake','كرة الثلج'],['bell','جرس'],['star','نجمة'],['gift','هدية'],['heart','قلب'],['drop','قطرة'],['candy','عصاية'],['tree','شجرة'],['moon','هلال'],['gem','ألماس'],['snow','ندفة']];
+const PRO=[['sapphire','ياقوت أزرق'],['emerald','زمرد'],['ruby','قلب ياقوت'],['lantern','فانوس'],['wreath','كرة الماس'],['crystal','نجمة كريستال'],['crown2','شجرة زمرد'],['comet','جرس كريستال']];
+const PRICE=id=>(C.PRO_PRICES&&C.PRO_PRICES[id])||({crown2:50}[id]||50);
+const isPro=id=>PRO.some(p=>p[0]==id);
+const NAME=id=>([...FREE,...PRO].find(p=>p[0]==id)||[0,''])[1];
+const EMO=['🎄','⭐','❄️','🎁','❤️','🔔','☃️','✨'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('img[data-h]').forEach(i=>i.src=window.HERO_SRC);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let UNLOCK=localStorage.getItem('xt_unlock')==='1';
+if(new URLSearchParams(location.search).get('unlock')===C.UNLOCK_KEY){UNLOCK=true;localStorage.setItem('xt_unlock','1')}
+const mine=()=>{try{return JSON.parse(localStorage.getItem('xt_mine')||'[]')}catch(e){return[]}};
+const myKey=id=>(mine().find(m=>m.id==id)||{}).key;
+async function sb(path,o={}){const r=await fetch(SBc.url+'/rest/v1/'+path,{...o,headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json',Prefer:'return=minimal',...(o.headers||{})}});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+const rid=n=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const b=crypto.getRandomValues(new Uint8Array(n));for(const x of b)s+=a[x%a.length];return s};
+/* sheet */
+function openSheet(title,sub,body,foot){$('sTitle').textContent=title;$('sSub').textContent=sub||'';$('sBody').innerHTML=body;$('sFoot').innerHTML=foot||'';$('back').classList.add('on');$('sheet').classList.add('on');$('sBody').scrollTop=0}
+function closeSheet(){$('back').classList.remove('on');$('sheet').classList.remove('on')}
+$('back').onclick=closeSheet;$('sClose').onclick=closeSheet;
+const url=id=>location.origin+location.pathname+'#/t/'+id;
+let T=null,G=[],timer=null;
+const SLOTS=[[50,27],[41,37],[59,37],[33,47],[50,46],[67,47],[28,57],[41,56],[59,56],[72,57],[24,67],[37,66],[50,66],[63,66],[76,67],[22,77],[35,76],[48,76],[61,76],[78,77]];
+function paintTree(){document.querySelectorAll('.hang').forEach(e=>e.remove());const tb=$('tb');G.forEach((g,i)=>{const s=SLOTS[i%SLOTS.length],d=Math.floor(i/SLOTS.length);const h=document.createElement('div');h.className='hang'+(isPro(g.ornament)?' pr':'');h.style.setProperty('--x',(s[0]-6+d*2)+'%');h.style.setProperty('--y',(s[1]+d*2.5)+'%');h.style.animationDelay=(-(i%7)*.7)+'s';h.innerHTML='<img src="'+(ORN[g.ornament]||ORN.ball)+'" alt="">';tb.appendChild(h)})}
+function head(){const t=T;$('tSmall').textContent=t.owner_name?('هدايا '+t.owner_name):'';$('tBig').innerHTML=(t.emoji?'<em>'+esc(t.emoji)+'</em>':'')+esc(t.title||('شجرة '+(t.owner_name||'')));$('tSub').textContent=G.length?(G.length+' هدية على الشجرة'):'لسه مفيش هدايا، كن أول واحد'}
+function ctaOwner(){$('cta').innerHTML='<button class="pill" id="aShare">شارك شجرتك</button><div class="two"><button class="pill ghost" id="aList">الهدايا ('+G.length+')</button><button class="pill ghost" id="aEdit">تعديل</button><button class="pill ghost" id="aDl">صورة</button></div>';$('aShare').onclick=shareSheet;$('aList').onclick=listSheet;$('aEdit').onclick=()=>formSheet(true);$('aDl').onclick=download}
+function ctaVisitor(){$('cta').innerHTML='<button class="pill" id="aGift">اترك هدية</button><div class="two"><button class="pill ghost" id="aList">الهدايا ('+G.length+')</button><button class="pill ghost" id="aMake">اعمل شجرتك</button><button class="pill ghost" id="aDl">صورة</button></div>';$('aGift').onclick=giftSheet;$('aList').onclick=listSheet;$('aMake').onclick=()=>formSheet(false);$('aDl').onclick=download}
+async function load(id,quiet){try{const t=await sb('xt_trees?id=eq.'+encodeURIComponent(id)+'&select=*');if(!t||!t.length){if(!quiet)notFound();return}T=t[0];G=await sb('xt_gifts?tree_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&select=*');head();paintTree();if(myKey(id)){ctaOwner()}else ctaVisitor()}catch(e){if(!quiet){$('tBig').textContent='مشكلة في الاتصال';$('tSub').textContent='جرب تاني كمان شوية'}}}
+function notFound(){$('tSmall').textContent='';$('tBig').textContent='الشجرة دي مش موجودة';$('tSub').textContent='تأكد من الرابط';ctaHome()}
+function ctaHome(){$('cta').innerHTML='<button class="pill" id="aMake">اعمل شجرتك</button>';$('aMake').onclick=()=>formSheet(false)}
+function route(){clearInterval(timer);closeSheet();const m=location.hash.match(/^#\/t\/([A-Za-z0-9]+)/);if(m){document.title='شجرة الهدايا';load(m[1]);timer=setInterval(()=>{if(!$('sheet').classList.contains('on'))load(m[1],true)},20000);return}
+ const my=mine();if(my.length){location.replace('#/t/'+my[0].id);return}
+ T=null;G=[];paintTree();$('tSmall').textContent='';$('tBig').textContent='شجرتك الخاصة';$('tSub').textContent='اعملها، شاركها، وخلي أصحابك يسيبوا لك هدايا';ctaHome()}
+window.addEventListener('hashchange',route);
+$('bHome').onclick=()=>{const my=mine();if(my.length)location.hash='#/t/'+my[0].id;else formSheet(false)};
+/* form */
+let emo=EMO[0];
+function formSheet(edit){const t=edit?T:{};emo=edit?(t.emoji||''):EMO[0];
+ const body='<div class="paper" style="margin-top:6px;padding-top:16px"><div class="frow"><label>اسمك</label></div><input class="fld" id="fName" maxlength="30" placeholder="مثلاً: ريمون" value="'+esc(t.owner_name||'')+'"><div class="frow"><label>اسم الشجرة</label></div><input class="fld" id="fTitle" maxlength="40" placeholder="مثلاً: شجرة ريمون" value="'+esc(t.title||'')+'"><div class="frow"><label>إيموجي</label></div><div class="emo" id="emoRow">'+EMO.map(e=>'<button type="button" class="'+(e==emo?'sel':'')+'">'+e+'</button>').join('')+'</div><div class="ok" id="fErr" style="color:#ffb3b3"></div></div>';
+ openSheet(edit?'تعديل شجرتك':'اعمل شجرتك',edit?'':'لينك واحد تشاركه وأصحابك يسيبوا لك هدايا',body,'<button class="pill" id="fGo">'+(edit?'حفظ':'اعمل شجرتي')+'</button>');
+ $('emoRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;emo=b.textContent;[...$('emoRow').children].forEach(x=>x.classList.toggle('sel',x==b))};
+ $('fGo').onclick=async()=>{const name=$('fName').value.trim(),title=$('fTitle').value.trim();if(!name){$('fErr').textContent='اكتب اسمك';return}
+  $('fGo').disabled=true;$('fGo').textContent='ثواني...';
+  try{if(edit){const ok=await fetch(SBc.url+'/rest/v1/rpc/xt_update_tree',{method:'POST',headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json'},body:JSON.stringify({p_id:T.id,p_key:myKey(T.id),p_title:title,p_emoji:emo,p_message:T.message||'',p_ornament:T.ornament||'star'})}).then(r=>r.json());if(!ok)throw 0;closeSheet();load(T.id)}
+  else{const id=rid(8),key=rid(24);await sb('xt_trees',{method:'POST',body:JSON.stringify({id,owner_name:name,title:title||('شجرة '+name),emoji:emo})});await sb('xt_keys',{method:'POST',body:JSON.stringify({tree_id:id,edit_key:key})});const m=mine();m.unshift({id,key});localStorage.setItem('xt_mine',JSON.stringify(m));location.hash='#/t/'+id;setTimeout(shareSheet,700)}}
+  catch(e){$('fErr').textContent='حصلت مشكلة، جرب تاني';$('fGo').disabled=false;$('fGo').textContent='حاول تاني'}}}
+/* share */
+function shareSheet(){const u=url(T.id),txt='🎄 '+(T.title||'شجرتي')+'\nسيب لي هدية على شجرتي:\n'+u;
+ openSheet('شجرتك جاهزة','شاركها مع أصحابك وخليهم يسيبوا لك هدايا','<div class="stack"><input class="linkbox" id="lnk" readonly value="'+esc(u)+'"><div class="ok" id="cp"></div></div>','<a class="pill wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">شارك على واتساب</a><button class="pill ghost" id="cpb">انسخ الرابط</button>');
+ $('cpb').onclick=async()=>{try{await navigator.clipboard.writeText(u)}catch(e){$('lnk').select();document.execCommand('copy')}$('cp').textContent='اتنسخ الرابط'}}
+/* list */
+function listSheet(){const own=T&&myKey(T.id);const rows=G.slice().reverse().map(g=>'<div class="lrow"><img src="'+(ORN[g.ornament]||ORN.ball)+'" alt=""><div><b>'+esc(g.name||'مجهول')+'</b><span>'+(own?esc(g.message):'سابها على الشجرة')+'</span></div></div>').join('')||'<p class="hint">لسه مفيش هدايا</p>';
+ openSheet('مين سابوا هدايا',G.length+' هدية',rows,'')}
+/* gift */
+let sel='ball';
+function tiles(){return FREE.map(p=>'<button type="button" class="tile'+(p[0]==sel?' sel':'')+'" data-o="'+p[0]+'"><img class="o" src="'+ORN[p[0]]+'" alt="'+p[1]+'"></button>').join('')}
+function proTiles(){return PRO.map(p=>'<button type="button" class="tile pro'+(p[0]==sel?' sel':'')+'" data-o="'+p[0]+'"><img class="o" src="'+ORN[p[0]]+'" alt="'+p[1]+'">'+(UNLOCK?'':'<span class="pr">'+PRICE(p[0])+' '+C.CURRENCY+'</span>')+'</button>').join('')}
+function giftSheet(){sel='ball';
+ const body='<p class="hint">اختار زينة، اكتب اسمك ورسالتك</p><div class="grid" id="gF">'+tiles()+'</div><div class="proh"><h3>زينة مميزة</h3><span class="badge">PRO</span></div><div class="grid pg" id="gP">'+proTiles()+'</div><div class="paper" style="margin-top:18px;padding-top:16px"><input class="fld" id="gName" maxlength="30" placeholder="اسمك"><textarea class="fld" id="gMsg" maxlength="300" placeholder="اكتب رسالتك..."></textarea><div class="cnt"><span id="gC">0</span>/300</div><div class="ok" id="gErr" style="color:#ffb3b3"></div></div>';
+ openSheet('اترك هدية','على شجرة '+(T.owner_name||''),body,'<button class="pill" id="gGo">إرسال الهدية</button>');
+ const pick=e=>{const b=e.target.closest('.tile');if(!b)return;const o=b.dataset.o;if(isPro(o)&&!UNLOCK){paySheet(o);return}sel=o;document.querySelectorAll('#sBody .tile').forEach(x=>x.classList.toggle('sel',x==b));if(isPro(o)){b.classList.remove('spark');void b.offsetWidth;b.classList.add('spark')}};
+ $('gF').onclick=pick;$('gP').onclick=pick;$('gMsg').oninput=()=>$('gC').textContent=$('gMsg').value.length;
+ $('gGo').onclick=async()=>{const name=$('gName').value.trim(),msg=$('gMsg').value.trim();if(!name){$('gErr').textContent='اكتب اسمك';return}if(!msg){$('gErr').textContent='اكتب رسالة';return}
+  $('gGo').disabled=true;$('gGo').textContent='بيتبعت...';
+  try{await sb('xt_gifts',{method:'POST',body:JSON.stringify({tree_id:T.id,name,message:msg,ornament:sel})});G.push({name,message:msg,ornament:sel});head();paintTree();thanks()}catch(e){$('gErr').textContent='حصلت مشكلة، جرب تاني';$('gGo').disabled=false;$('gGo').textContent='إرسال الهدية'}}}
+function thanks(){openSheet('وصلت هديتك','','<div class="thx"><img src="'+ORN[sel]+'" alt=""><h3>الهدية اتعلقت على الشجرة</h3><p>دورك الآن! اعمل شجرتك وخلي أصحابك يسيبوا لك هدايا كمان.</p></div>','<button class="pill" id="tMake">اعمل شجرتك</button><button class="pill ghost" id="tSee">شوف الشجرة</button>');$('tMake').onclick=()=>formSheet(false);$('tSee').onclick=closeSheet}
+/* pay */
+function paySheet(o){const pr=PRICE(o),nm=NAME(o);const msg='عايز زينة '+nm+' ('+pr+' '+C.CURRENCY+') لشجرة الهدايا';
+ openSheet(nm,'زينة مميزة','<div class="pbig"><div class="glow"><img src="'+ORN[o]+'" alt=""></div></div><div class="price">'+pr+' <small>'+C.CURRENCY+'</small></div><ul class="steps"><li><b>١</b><span>حوّل المبلغ على انستا باي للرقم ده</span></li><li><b>٢</b><span>ابعت سكرين التحويل على واتساب</span></li><li><b>٣</b><span>هنفعّل لك الزينة ونرد عليك</span></li></ul><div class="numbox"><div><div class="l">انستا باي</div><div class="n">'+esc(C.INSTAPAY_NUMBER)+'</div></div><button id="cpn">نسخ</button></div>','<a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/'+C.WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg)+'">ابعت على واتساب</a><button class="pill ghost" id="pBack">رجوع</button>');
+ $('cpn').onclick=async()=>{try{await navigator.clipboard.writeText(C.INSTAPAY_NUMBER)}catch(e){}$('cpn').textContent='اتنسخ'};$('pBack').onclick=giftSheet}
+/* download */
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
+async function download(){if(!T)return;const W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ let g=x.createRadialGradient(W/2,H*.5,60,W/2,H*.5,H*.8);g.addColorStop(0,'#0f3a2a');g.addColorStop(1,'#04120d');x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(W/2,H*.52,10,W/2,H*.52,620);g.addColorStop(0,'rgba(255,207,112,.30)');g.addColorStop(1,'rgba(255,207,112,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const th=1000,tw=th*760/1014,tx=(W-tw)/2,ty=290;const h=await loadImg(window.HERO_SRC);x.drawImage(h,tx,ty,tw,th);
+ for(let i=0;i<G.length;i++){const s=SLOTS[i%SLOTS.length],d=Math.floor(i/SLOTS.length),im=await loadImg(ORN[G[i].ornament]||ORN.ball),w=tw*.13,hh=w*im.height/im.width;x.drawImage(im,tx+tw*(s[0]-6+d*2)/100,ty+th*(s[1]+d*2.5)/100,w,hh)}
+ x.textAlign='center';x.direction='rtl';x.fillStyle='#fff';x.font='700 76px Amiri,Cairo,serif';x.fillText(((T.emoji?T.emoji+' ':'')+(T.title||'')).trim(),W/2,170);x.fillStyle='#e9cf93';x.font='400 38px Cairo,sans-serif';x.fillText(G.length+' هدية على الشجرة',W/2,240);x.font='400 30px Cairo,sans-serif';x.fillStyle='#ffffffaa';x.direction='ltr';x.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-50);
+ c.toBlob(async b=>{const f=new File([b],'christmas-tree.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='christmas-tree.png';document.body.appendChild(a);a.click();a.remove()})}
+/* music */
+let au=null,on=false,mt=null;const MEL=[659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0,698,698,698,698,698,659,659,659,659,587,587,659,587,784];
+function note(f,t){if(!f)return;const o=au.createOscillator(),g=au.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(au.destination);o.start(t);o.stop(t+.35)}
+function loop(){if(!on)return;let t=au.currentTime+.05;MEL.forEach((f,i)=>note(f,t+i*.28));mt=setTimeout(loop,MEL.length*280)}
+$('bMusic').onclick=()=>{on=!on;$('bMusic').style.opacity=on?1:.6;$('bMusic').style.borderColor=on?'#e9cf93':'';if(on){au=au||new (window.AudioContext||window.webkitAudioContext)();au.resume();loop()}else clearTimeout(mt)};$('bMusic').style.opacity=.6;
+/* dust */
+(function(){const cv=$('fx');if(reduce)return;const x=cv.getContext('2d');let w,h,P=[];function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight}rs();addEventListener('resize',rs);for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.0004+.0001,p:Math.random()*6});
+ (function f(t){x.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;if(p.y<0)p.y=1;const a=.35+.35*Math.sin(t/700+p.p);x.fillStyle='rgba(255,224,150,'+a+')';x.beginPath();x.arc(p.x*w,p.y*h,p.r,0,7);x.fill()}requestAnimationFrame(f)})(0)})();
 route();
-})();
 </script>
-</body>
-</html>
+</body></html>
