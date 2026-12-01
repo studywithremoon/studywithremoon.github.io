@@ -31,12 +31,15 @@ a{color:var(--teal)}
 (function(){
 var H={a:'https://studywithremoon.goatcounter.com',b:'https://skilllab-k7f3.goatcounter.com'};
 var SITES=[
- {id:'home',  label:'الصفحة الرئيسية',  path:'/',                host:'a', daily:false},
- {id:'term1', label:'مذاكرة الفرقة التانية', path:'/term1/',       host:'a', daily:false},
- {id:'rafeeq',label:'رفيق',              path:'/rafeeq/',          host:'a', daily:true},
- {id:'pf',    label:'البورتفوليو',        path:'/pf-q7m2x9k4/',    host:'a', daily:true},
- {id:'cv',    label:'السيرة الذاتية',     path:'/cv/',             host:'a', daily:true},
- {id:'skill', label:'Today Skill',       path:'/ra-k7f3q9/',      host:'b', daily:false}
+ {id:'home',    label:'الصفحة الرئيسية',        paths:[['a','/'],['a','/home/']],            daily:'home',     note:'/  +  /home/'},
+ {id:'term1',   label:'مذاكرة الفرقة التانية',   paths:[['a','/term1/']],                      daily:'term1',    note:'/term1/'},
+ {id:'rafeeq',  label:'رفيق',                   paths:[['a','/rafeeq/']],                     daily:'rafeeq',   note:'/rafeeq/'},
+ {id:'pf',      label:'البورتفوليو',             paths:[['a','/pf/'],['a','/pf-q7m2x9k4/']],   daily:'pf',       note:'/pf-q7m2x9k4/'},
+ {id:'cv',      label:'السيرة الذاتية',          paths:[['a','/cv/']],                         daily:'cv',       note:'/cv/'},
+ {id:'awwal',   label:'مذاكرة الفرقة الأولى',    paths:[['a','/awwal/'],['a','/awwal-fani/']], daily:'awwal',    note:'/awwal-fani/'},
+ {id:'skill',   label:'Today Skill',            paths:[['b','/ra-k7f3q9/'],['a','/skill/']],  daily:'skill',    note:'/ra-k7f3q9/'},
+ {id:'delivery',label:'موقع التوصيل',            paths:[['a','/delivery/'],['a','/d-1d1a6a/']],daily:'delivery', note:'/d-1d1a6a/'},
+ {id:'codewith',label:'CodeWithRemoon',         paths:[['a','/codewith/'],['a','/codewithremoon/']],daily:'codewith',note:'/codewithremoon/'}
 ];
 var app=document.getElementById('app');
 function own(){try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1'){localStorage.setItem('rc-owner','1');return true}return localStorage.getItem('rc-owner')==='1'}catch(e){return false}}
@@ -46,29 +49,35 @@ if(!own()){
 }
 function d2(n){return(n<10?'0':'')+n}
 function dayOff(i){var d=new Date();d.setDate(d.getDate()-i);return d.getFullYear()+'-'+d2(d.getMonth()+1)+'-'+d2(d.getDate())}
-function get(host,path){var u=H[host]+'/counter/'+encodeURI(path)+'.json?cb='+Date.now()+Math.random().toString(36).slice(2,6);
- return fetch(u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return parseInt(j.count||0,10)||0}).catch(function(){return null})}
-app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">أرقام مواقعك — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">الزيارة = كل مرة حد يفتح صفحة. الزوار النهارده = أجهزة مختلفة فتحت الموقع النهارده. الأرقام مجمّعة على السيرفر وبتظهر في اللوحة بعد دقيقة أو دقيقتين من الزيارة.</div>';
+function get(host,path){
+ var u=H[host]+'/counter/'+encodeURI(path)+'.json?cb='+Date.now()+Math.random().toString(36).slice(2,6);
+ return fetch(u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return parseInt(j.count||0,10)||0}).catch(function(){return null});
+}
+function sum(list){
+ return Promise.all(list.map(function(p){return get(p[0],p[1])})).then(function(arr){
+   var bad=false, t=0;
+   arr.forEach(function(v){if(v===null)bad=true;else t+=v});
+   return bad&&t===0?null:t;
+ });
+}
+app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">أرقام مواقعك — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات في كل المواقع</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">الزيارة = كل مرة حد يفتح صفحة. «النهارده» = عدد الأجهزة المختلفة اللي فتحت الموقع النهارده (مش عدد الزيارات). «آخر 7 أيام» = مجموع أجهزة كل يوم من آخر 7 أيام. الأرقام مجمّعة على السيرفر وبتظهر هنا بعد دقيقة أو دقيقتين من الزيارة.</div>';
 function load(){
- var list=document.getElementById('list'); list.innerHTML=''; var grand=0, pending=0;
+ var list=document.getElementById('list'); list.innerHTML=''; var grand=0, shown=0;
  document.querySelector('#tot b').textContent='…';
  SITES.forEach(function(s){
   var card=document.createElement('div'); card.className='card';
-  card.innerHTML='<h2>'+s.label+'</h2><div class="u">'+s.path+'</div><div class="row"><div><b id="t-'+s.id+'">…</b><small>إجمالي الزيارات</small></div><div><b id="d-'+s.id+'">…</b><small>النهارده</small></div><div><b id="w-'+s.id+'">…</b><small>آخر 7 أيام</small></div></div>';
+  card.innerHTML='<h2>'+s.label+'</h2><div class="u">'+s.note+'</div><div class="row"><div><b id="t-'+s.id+'">…</b><small>إجمالي الزيارات</small></div><div><b id="d-'+s.id+'">…</b><small>النهارده</small></div><div><b id="w-'+s.id+'">…</b><small>آخر 7 أيام</small></div></div>';
   list.appendChild(card);
-  pending++;
-  get(s.host,s.path).then(function(total){
+  sum(s.paths).then(function(total){
     var tEl=document.getElementById('t-'+s.id);
-    if(total===null){tEl.textContent='—'}else{tEl.textContent=total;grand+=total}
-    if(!s.daily){document.getElementById('d-'+s.id).textContent='—';document.getElementById('w-'+s.id).textContent='—';return}
+    if(total===null){tEl.textContent='—'}else{tEl.textContent=total;grand+=total;shown++}
     var days=[]; for(var i=0;i<7;i++)days.push(dayOff(i));
-    Promise.all(days.map(function(d){return get(s.host,'/'+s.id+'/d/'+d)})).then(function(arr){
+    Promise.all(days.map(function(d){return get('a','/'+s.daily+'/d/'+d)})).then(function(arr){
       var today=arr[0], week=arr.reduce(function(a,b){return a+(b||0)},0);
       document.getElementById('d-'+s.id).textContent=(today===null?'—':today);
       document.getElementById('w-'+s.id).textContent=week;
     });
-  }).finally(function(){
-    pending--; if(!pending)document.querySelector('#tot b').textContent=grand;
+    document.querySelector('#tot b').textContent=shown?grand:'—';
   });
  });
 }
