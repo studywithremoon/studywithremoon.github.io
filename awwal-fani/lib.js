@@ -21,7 +21,7 @@ export function parse(text){
  const subjects=[];let sub,sec,it,field;
  const push=()=>{it=null};
  for(let line of text.split(/\r?\n/)){const l=line.trim();let m;
-  if(m=l.match(/^#\s*مادة\s*:\s*(.+)$/)){let n=m[1];const sample=/\[نموذج\]/.test(n);n=n.replace(/\[نموذج\]/,'').trim();sub={name:n,sample,sections:[]};subjects.push(sub);sec=null;it=null;continue}
+  if(m=l.match(/^#\s*مادة\s*:\s*(.+)$/)){let n=m[1];const sample=/\[نموذج\]/.test(n),unconfirmed=/\[غير مؤكد\]/.test(n);n=n.replace(/\[(نموذج|غير مؤكد)\]/,'').trim();sub={name:n,sample,unconfirmed,sections:[]};subjects.push(sub);sec=null;it=null;continue}
   if(m=l.match(/^##\s*(فصل|امتحان)\s*:\s*(.+)$/)){if(!sub)continue;sec={name:m[2].trim(),kind:m[1]==='امتحان'?'exam':'chapter',items:[]};sub.sections.push(sec);it=null;continue}
   if(m=l.match(/^س\s*:\s*(.*)$/)){if(!sec)continue;it={q:m[1],a:''};sec.items.push(it);field='q';continue}
   if(m=l.match(/^ج\s*:\s*(.*)$/)){if(!it)continue;it.a=m[1];field='a';continue}
