@@ -151,6 +151,22 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 .up{margin-top:14px;text-align:center}.up .pill{display:block}.up small{font-size:.8rem}
 .ft{flex:none;direction:ltr;text-align:center;font-family:Cairo,sans-serif;font-size:.64rem;letter-spacing:.04em;color:#ffffff;opacity:.45;line-height:1.5;margin-top:10px}.ft small{display:block;font-size:.58rem;opacity:.8}
 .hang{width:9.5%!important;transform-origin:50% -14px!important;filter:drop-shadow(0 0 5px #ffd98a66) drop-shadow(0 3px 4px #0008)!important}.hang:before{top:-14px!important;height:14px!important}.hang.pr{filter:drop-shadow(0 0 6px #ffd98a99) drop-shadow(0 0 14px #ffd98a44)!important}@keyframes br{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.07) saturate(1.06)}}#tb{animation:br 8s ease-in-out infinite}
+.gpage{position:fixed;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;display:none;background:radial-gradient(120% 60% at 50% 0,#14513a 0,#0a261c 45%,#04120d 100%)}.gpage.on{display:block}
+.gin{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 120px)}
+.gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.gh .gt{text-align:center}.gh h2{margin:0;font-family:"Aref Ruqaa",serif;font-size:1.5rem;color:var(--gold)}.gh p{margin:2px 0 0;font-size:.8rem;opacity:.7}
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
+.oc{background:none;border:0;padding:0;color:inherit;display:grid;justify-items:center;align-content:start;gap:6px;font-family:inherit;cursor:pointer;min-width:0}
+.oc .ci,.chosen .ci{width:100%;max-width:100px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#ffffff26,#ffffff08 62%,#0000001a);border:1px solid #e9cf9340;box-shadow:inset 0 0 20px #ffffff12,0 8px 20px #0007;transition:transform .2s,box-shadow .2s}
+.oc:active .ci{transform:scale(.94)}.oc .ci img,.chosen .ci img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
+.oc .nm{font-size:.74rem;opacity:.85;text-align:center;line-height:1.2}.oc .pr{font-size:.72rem;font-weight:600;color:#ffe29a;background:#e9cf9322;border:1px solid #e9cf9344;border-radius:20px;padding:1px 9px}
+.oc.pro .ci{border-color:#f3dc9d99;background:radial-gradient(circle at 50% 38%,#ffdf8f40,#e9cf9312 60%,#0000001a);box-shadow:inset 0 0 18px #ffe7a62a,0 0 18px #e9cf9333,0 8px 20px #0007}
+.gpage .proh{margin:26px 0 16px;display:flex;align-items:center;justify-content:center;gap:10px}.gpage .proh h3{margin:0;font-size:1rem;color:var(--gold);font-weight:600}
+.chosen{display:flex;align-items:center;gap:14px;margin-bottom:14px}.chosen .ci{width:68px;flex:none}.chosen b{display:block}.chg{font-size:.8rem;color:var(--gold);text-decoration:underline}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0;background:#ffffff0d;border-radius:30px;padding:4px}.seg button{border:0;border-radius:26px;padding:10px;background:none;color:inherit;font-family:inherit;font-size:.9rem}.seg button.on{background:var(--cream);color:#1b1b14;font-weight:600}
+.vbox{display:grid;justify-items:center;gap:10px;padding:8px 0}.mic{width:84px;height:84px;border-radius:50%;border:1px solid #e9cf9366;background:radial-gradient(circle at 50% 30%,#ffffff2a,#ffffff08);display:grid;place-items:center;color:var(--gold)}.mic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.mic.rec{background:#b3262e55;border-color:#ff8a8a;color:#fff;animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px #ff8a8a22}}
+.vt{font-size:1.1rem;direction:ltr}.vbar{width:100%;height:5px;border-radius:5px;background:#ffffff1a;overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--gold)}.vh{font-size:.8rem;opacity:.75;text-align:center}.vbox audio{width:100%;max-width:320px}
+.gfoot{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(0deg,#04120df2 60%,#04120d00);max-width:520px;margin:0 auto}
+.app{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)!important}
 </style>
 </head>
 <body>
@@ -166,13 +182,14 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
   <div class="cta stack" id="cta"></div>
 <footer class="ft"><span>© 2026 Remoon Esam. All rights reserved.</span><small dir="rtl">تصميم وتطوير: ريمون عصام</small></footer>
 </div>
+<div class="gpage" id="gp"></div>
 <div class="back" id="back"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div class="sh"><button class="circ" id="sClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt"><h2 id="sTitle"></h2><p id="sSub"></p></div><span style="width:40px"></span></div><div class="sbody" id="sBody"></div><div class="sfoot" id="sFoot"></div></div>
-<script src="config.js"></script><script src="sb.js"></script><script src="hero.js"></script><script src="orn1.js"></script><script src="orn2.js"></script>
+<script src="config.js?v=20261201c"></script><script src="sb.js?v=20261201c"></script><script src="hero.js?v=20261201c"></script><script src="orn1.js?v=20261201c"></script><script src="orn2.js?v=20261201c"></script><script>fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!="20261201c"&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})</script>
 <script>
 const C=TREE_CONFIG,SBc=window.SB,$=i=>document.getElementById(i),ORN=window.ORN;
-const FREE=[['ball','كرة ذهبية'],['flake','كرة الثلج'],['bell','جرس'],['star','نجمة'],['gift','هدية'],['heart','قلب'],['drop','قطرة'],['candy','عصاية'],['tree','شجرة'],['gem','ألماس'],['snow','ندفة']];
-const PRO=[['sapphire','ياقوت أزرق'],['emerald','زمرد'],['ruby','قلب ياقوت'],['wreath','كرة الماس'],['crystal','نجمة كريستال'],['crown2','شجرة زمرد'],['comet','جرس كريستال']];
+const FREE=[['ball','كورة'],['star','نجمة'],['bell','جرس'],['flake','ندفة ثلج'],['gift','هدية'],['candle','شمعة'],['heart','قلب'],['candy','حلوى'],['santa','بابا نويل'],['santaface','وش بابا نويل'],['medal','ميدالية']];
+const PRO=[['sapphire','ياقوت أزرق'],['emerald','زمرد'],['ruby','ياقوت أحمر'],['wreath','لؤلؤ ذهبي'],['crystal','ندفة كريستال'],['crown2','شجرة مرصعة']];
 const PRICE=id=>(C.PRO_PRICES&&C.PRO_PRICES[id])||100;
 const isPro=id=>PRO.some(p=>p[0]==id);
 const NAME=id=>([...FREE,...PRO].find(p=>p[0]==id)||[0,''])[1];
@@ -204,7 +221,8 @@ async function load(id,quiet){try{const t=await sb('xt_trees?id=eq.'+encodeURICo
 function notFound(){$('tSmall').textContent='';$('tBig').textContent='الشجرة دي مش موجودة';$('tSub').textContent='تأكد من الرابط';ctaHome()}
 const errMsg=e=>{const m=String(e&&e.message||e);return m.includes('xt_bad')?'فيه كلام مش مناسب، عدّله وجرب تاني':m.includes('xt_rate')?'استنى شوية وجرب تاني':m.includes('xt_full')?'الشجرة وصلت للحد الأقصى من الهدايا':'حصلت مشكلة، جرب تاني'};
 function ctaHome(){$('cta').innerHTML='<button class="pill" id="aMake">اعمل شجرتك</button>';$('aMake').onclick=()=>formSheet(false)}
-function route(){clearInterval(timer);closeSheet();const m=location.hash.match(/^#\/t\/([A-Za-z0-9]+)/);if(m){document.title='شجرة الهدايا';load(m[1]);timer=setInterval(()=>{if(!$('sheet').classList.contains('on'))load(m[1],true)},20000);return}
+function route(){clearInterval(timer);closeSheet();const gm=location.hash.match(/^#\/g\/([A-Za-z0-9]+)(\/w)?/);if(!gm)hidePage();else{(async()=>{if(!T||T.id!=gm[1])await load(gm[1],true);if(!T){location.hash='#/';return}gm[2]&&sel?composer():picker()})();return}
+ const m=location.hash.match(/^#\/t\/([A-Za-z0-9]+)/);if(m){document.title='شجرة الهدايا';load(m[1]);timer=setInterval(()=>{if(!$('sheet').classList.contains('on')&&!$('gp').classList.contains('on'))load(m[1],true)},20000);return}
  const my=mine();if(my.length){location.replace('#/t/'+my[0].id);return}
  T=null;G=[];paintTree();$('tSmall').textContent='';$('tBig').textContent='شجرتك الخاصة';$('tSub').textContent='اعملها، شاركها، وخلي أصحابك يسيبوا لك هدايا';ctaHome()}
 window.addEventListener('hashchange',route);
@@ -226,26 +244,56 @@ function shareSheet(){const u=url(T.id),txt='🎄 '+(T.title||'شجرتي')+'\n�
  $('cpb').onclick=async()=>{try{await navigator.clipboard.writeText(u)}catch(e){$('lnk').select();document.execCommand('copy')}$('cp').textContent='اتنسخ الرابط'}}
 /* list */
 function listSheet(){const own=T&&myKey(T.id);const L=locked();
- const rows=G.slice().reverse().map(g=>'<div class="lrow"><img src="'+(ORN[g.ornament]||ORN.ball)+'" alt=""><div><b>'+esc(g.name||'مجهول')+'</b><span>'+(g.message?esc(g.message):(L?'رسالة مقفولة لحد رأس السنة':'سابها على الشجرة'))+'</span></div>'+(L?'<svg class="lk2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':'')+'</div>').join('')||'<p class="hint">لسه مفيش هدايا</p>';
+ const rows=G.slice().reverse().map(g=>'<div class="lrow"><img src="'+(ORN[g.ornament]||ORN.ball)+'" alt=""><div><b>'+esc(g.name||'مجهول')+'</b><span>'+(g.message?esc(g.message):g.has_voice?(L?'رسالة صوتية مقفولة':'رسالة صوتية'):(L?'رسالة مقفولة لحد رأس السنة':'سابها على الشجرة'))+'</span></div>'+(L?'<svg class="lk2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':'')+'</div>').join('')||'<p class="hint">لسه مفيش هدايا</p>';
  const top=L?'<div class="lockcard"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>الرسائل مقفولة</h3><p>هتفتح 1 يناير 2027 الساعة 12 بالليل بتوقيت القاهرة</p><div class="cd">'+cdText()+'</div></div>':'';
  openSheet('الهدايا',G.length+' هدية',top+rows,'')}
 /* gift */
 let sel='ball';
-function tiles(){return FREE.map(p=>'<button type="button" class="tile'+(p[0]==sel?' sel':'')+'" data-o="'+p[0]+'"><img class="o" src="'+ORN[p[0]]+'" alt="'+p[1]+'"></button>').join('')}
-function proTiles(){return PRO.map(p=>'<button type="button" class="tile pro'+(p[0]==sel?' sel':'')+'" data-o="'+p[0]+'"><img class="o" src="'+ORN[p[0]]+'" alt="'+p[1]+'">'+(unl(p[0])?'<span class="pr">مفعّلة</span>':'<span class="pr">'+PRICE(p[0])+' '+C.CURRENCY+'</span>')+'</button>').join('')}
-function giftSheet(){sel='ball';
- const body='<p class="hint">اختار زينة، اكتب اسمك ورسالتك</p><div class="grid" id="gF">'+tiles()+'</div><div class="proh"><h3>زينة مميزة</h3><span class="badge">PRO</span></div><div class="grid pg" id="gP">'+proTiles()+'</div><div class="paper" style="margin-top:18px;padding-top:16px"><input class="fld" id="gName" maxlength="30" placeholder="اسمك"><textarea class="fld" id="gMsg" maxlength="300" placeholder="اكتب رسالتك..."></textarea><div class="cnt"><span id="gC">0</span>/300</div><div class="ok" id="gErr" style="color:#ffb3b3"></div></div>';
- openSheet('اترك هدية','على شجرة '+(T.owner_name||''),body,'<button class="pill" id="gGo">إرسال الهدية</button>');
- const pick=e=>{const b=e.target.closest('.tile');if(!b)return;const o=b.dataset.o;if(isPro(o)&&!unl(o)){paySheet(o);return}sel=o;document.querySelectorAll('#sBody .tile').forEach(x=>x.classList.toggle('sel',x==b));if(isPro(o)){b.classList.remove('spark');void b.offsetWidth;b.classList.add('spark')}};
- $('gF').onclick=pick;$('gP').onclick=pick;$('gMsg').oninput=()=>$('gC').textContent=$('gMsg').value.length;
- $('gGo').onclick=async()=>{const name=$('gName').value.trim(),msg=$('gMsg').value.trim();if(!name){$('gErr').textContent='اكتب اسمك';return}if(!msg){$('gErr').textContent='اكتب رسالة';return}
+let rec=null,chunks=[],vblob=null,vmime='',vtmr=null,vt0=0,mode='t';
+const gp=()=>$('gp');
+function oc(p,pro){const lock=pro&&!unl(p[0]);return '<button type="button" class="oc'+(pro?' pro':'')+'" data-o="'+p[0]+'"><span class="ci"><img src="'+ORN[p[0]]+'" alt="'+p[1]+'"></span><span class="nm">'+p[1]+'</span>'+(pro?'<span class="pr">'+(lock?PRICE(p[0])+' '+C.CURRENCY:'مفعّلة')+'</span>':'')+'</button>'}
+function gHead(t,back){return '<div class="gh"><button class="circ" id="gBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="gt"><h2>'+t+'</h2><p>على شجرة '+esc(T.owner_name||'')+'</p></div><span style="width:44px"></span></div>'}
+function showPage(h,foot){const g=gp();g.innerHTML='<div class="gin">'+h+'</div>'+(foot?'<div class="gfoot">'+foot+'</div>':'');g.classList.add('on');g.scrollTop=0;document.body.style.overflow='hidden'}
+function hidePage(){gp().classList.remove('on');document.body.style.overflow='';stopRec(true)}
+function giftSheet(){location.hash='#/g/'+T.id}
+function picker(){sel=null;
+ showPage(gHead('اختار زينة')+'<p class="hint" style="text-align:center;margin:2px 0 18px">اختار الزينة اللي تعبّر عنك</p><div class="og">'+FREE.map(p=>oc(p,0)).join('')+'</div><div class="proh"><h3>زينة مميزة</h3><span class="badge">PRO</span></div><div class="og">'+PRO.map(p=>oc(p,1)).join('')+'</div>');
+ $('gBack').onclick=()=>{location.hash='#/t/'+T.id};
+ gp().querySelector('.gin').onclick=e=>{const b=e.target.closest('.oc');if(!b)return;const o=b.dataset.o;if(isPro(o)&&!unl(o)){paySheet(o);return}sel=o;location.hash='#/g/'+T.id+'/w'}}
+function fmt(n){n=Math.floor(n);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function stopRec(silent){clearInterval(vtmr);if(rec&&rec.state!=='inactive'){if(silent)rec.onstop=null;try{rec.stop()}catch(e){}}if(rec&&rec.stream)rec.stream.getTracks().forEach(t=>t.stop());rec=null}
+function composer(){mode='t';vblob=null;
+ const nm=NAME(sel);
+ showPage(gHead('اكتب هديتك')+'<div class="chosen"><span class="ci"><img src="'+ORN[sel]+'" alt=""></span><div><b>'+nm+'</b><a href="#/g/'+T.id+'" class="chg">غيّر الزينة</a></div></div><div class="paper"><input class="fld" id="gName" maxlength="30" placeholder="اسمك"><div class="seg"><button type="button" class="on" id="mT">رسالة نصية</button><button type="button" id="mV">رسالة صوتية</button></div><div id="pT"><textarea class="fld" id="gMsg" maxlength="500" placeholder="اكتب رسالتك..."></textarea><div class="cnt">باقي <span id="gC">500</span> حرف</div></div><div id="pV" style="display:none"><div class="vbox"><button type="button" class="mic" id="mic" aria-label="تسجيل"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><div class="vt" id="vt">0:00 / 1:00</div><div class="vbar"><i id="vb"></i></div><div class="vh" id="vh">دوس على الميكروفون وابدأ تكلم (دقيقة كحد أقصى)</div><div id="vp"></div></div></div><div class="ok" id="gErr" style="color:#ffb3b3"></div></div>','<button class="pill" id="gGo">إرسال الهدية</button>');
+ $('gBack').onclick=()=>{location.hash='#/g/'+T.id};
+ $('gMsg').oninput=()=>$('gC').textContent=500-$('gMsg').value.length;
+ const setMode=m=>{mode=m;if(m!='v')stopRec(true);$('mT').classList.toggle('on',m=='t');$('mV').classList.toggle('on',m=='v');$('pT').style.display=m=='t'?'':'none';$('pV').style.display=m=='v'?'':'none';$('gErr').textContent=''};
+ $('mT').onclick=()=>setMode('t');$('mV').onclick=()=>setMode('v');
+ $('mic').onclick=async()=>{if(rec){stopRec();return}
+  try{if(!navigator.mediaDevices||!window.MediaRecorder)throw 1;const st=await navigator.mediaDevices.getUserMedia({audio:true});
+   const cand=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'];vmime=cand.find(m=>MediaRecorder.isTypeSupported(m))||'';
+   rec=new MediaRecorder(st,vmime?{mimeType:vmime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});chunks=[];vblob=null;$('vp').innerHTML='';
+   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   rec.onstop=()=>{clearInterval(vtmr);const base=(rec&&rec.mimeType||vmime||'audio/webm').split(';')[0];vblob=new Blob(chunks,{type:base});rec=null;st.getTracks().forEach(t=>t.stop());$('mic').classList.remove('rec');$('vh').textContent='تمام، اسمع التسجيل قبل ما تبعته';$('vp').innerHTML='<audio controls src="'+URL.createObjectURL(vblob)+'"></audio>';if(vblob.size>440000){vblob=null;$('vp').innerHTML='';$('gErr').textContent='التسجيل كبير، سجّل تاني أقصر'}};
+   rec.start();vt0=Date.now();$('mic').classList.add('rec');$('vh').textContent='بيسجّل... دوس تاني للإيقاف';
+   vtmr=setInterval(()=>{const t=(Date.now()-vt0)/1000;$('vt').textContent=fmt(Math.min(t,60))+' / 1:00';$('vb').style.width=Math.min(100,t/60*100)+'%';if(t>=60)stopRec()},200)
+  }catch(e){$('gErr').textContent='مش قادر أستخدم الميكروفون. اسمح بالوصول للميكروفون أو ابعت رسالة نصية'}};
+ $('gGo').onclick=async()=>{const name=$('gName').value.trim();$('gErr').textContent='';if(!name){$('gErr').textContent='اكتب اسمك';return}
+  let msg='',vpath=null;
+  if(mode=='t'){msg=$('gMsg').value.trim();if(!msg){$('gErr').textContent='اكتب رسالة';return}if(msg.length>500){$('gErr').textContent='الرسالة أطول من 500 حرف';return}}
+  else{if(rec){stopRec();$('gErr').textContent='استنى ثانية لحد ما التسجيل يخلص وبعدين ابعت';return}if(!vblob){$('gErr').textContent='سجّل رسالة صوتية الأول';return}}
   $('gGo').disabled=true;$('gGo').textContent='بيتبعت...';
-  try{await sb('xt_gifts',{method:'POST',body:JSON.stringify({tree_id:T.id,name,message:msg,ornament:sel})});G.push({name,message:msg,ornament:sel});head();paintTree();(myKey(T.id)?ctaOwner:ctaVisitor)();thanks()}catch(e){$('gErr').textContent=errMsg(e);$('gGo').disabled=false;$('gGo').textContent='إرسال الهدية'}}}
+  try{
+   if(mode=='v'){const ext=vblob.type.includes('mp4')?'m4a':vblob.type.includes('ogg')?'ogg':'webm';vpath=rid(10)+rid(10)+rid(10)+'.'+ext;
+    const up=await fetch(SBc.url+'/storage/v1/object/xt-voice/'+vpath,{method:'POST',headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':vblob.type,'x-upsert':'false'},body:vblob});if(!up.ok)throw new Error('xt_rate')}
+   await sb('xt_gifts',{method:'POST',body:JSON.stringify(vpath?{tree_id:T.id,name,message:'',ornament:sel,voice_path:vpath}:{tree_id:T.id,name,message:msg,ornament:sel})});
+   G.push({name,message:msg,ornament:sel,has_voice:!!vpath});head();paintTree();(myKey(T.id)?ctaOwner:ctaVisitor)();location.hash='#/t/'+T.id;setTimeout(thanks,150)
+  }catch(e){$('gErr').textContent=errMsg(e);$('gGo').disabled=false;$('gGo').textContent='إرسال الهدية'}}}
 function thanks(){openSheet('وصلت هديتك','','<div class="thx"><img src="'+ORN[sel]+'" alt=""><h3>الهدية اتعلقت على الشجرة</h3><p>دورك الآن! اعمل شجرتك وخلي أصحابك يسيبوا لك هدايا كمان.</p></div>','<button class="pill" id="tMake">اعمل شجرتك</button><button class="pill ghost" id="tSee">شوف الشجرة</button>');$('tMake').onclick=()=>formSheet(false);$('tSee').onclick=closeSheet}
 /* pay */
 function paySheet(o){const pr=PRICE(o),nm=NAME(o),u=url(T.id);const msg='عايز أفعّل زينة '+nm+' ('+pr+' '+C.CURRENCY+')\nكود الشجرة: '+T.id+'\n'+u+'\nباعت لك سكرين التحويل';
  openSheet(nm,'زينة مميزة (PRO)','<div class="pbig"><div class="glow"><img src="'+ORN[o]+'" alt=""></div></div><div class="price">'+pr+' <small>'+C.CURRENCY+'</small></div><ul class="steps"><li><b>١</b><span>حوّل '+pr+' '+C.CURRENCY+' على انستا باي للرقم ده</span></li><li><b>٢</b><span>ابعت سكرين التحويل على واتساب (الرسالة جاهزة فيها كود شجرتك)</span></li><li><b>٣</b><span>بنفعّل الزينة على شجرتك خلال دقايق، وبعدها تقدر تختارها</span></li></ul><div class="numbox"><div><div class="l">انستا باي:</div><div class="n">'+esc(C.INSTAPAY_NUMBER)+'</div></div><button id="cpn">نسخ</button></div><div class="up"><label class="pill" for="pf" id="pfl">ارفع سكرين التحويل</label><input type="file" id="pf" accept="image/*" hidden><div class="ok" id="pst"></div></div><p class="hint" style="margin-top:12px">كود الشجرة: <b style="color:#fff;letter-spacing:.1em">'+esc(T.id)+'</b></p>','<a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/'+C.WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg)+'">أو ابعت السكرين على واتساب</a><button class="pill ghost" id="pBack">رجوع</button>');
- $('cpn').onclick=async()=>{try{await navigator.clipboard.writeText(C.INSTAPAY_NUMBER)}catch(e){}$('cpn').textContent='اتنسخ'};$('pBack').onclick=giftSheet;$('pf').onchange=e=>proof(e.target.files[0],o,pr,nm)}
+ $('cpn').onclick=async()=>{try{await navigator.clipboard.writeText(C.INSTAPAY_NUMBER)}catch(e){}$('cpn').textContent='اتنسخ'};$('pBack').onclick=closeSheet;$('pf').onchange=e=>proof(e.target.files[0],o,pr,nm)}
 function shrink(f){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.82)};i.onerror=rej;i.src=URL.createObjectURL(f)})}
 async function proof(f,o,pr,nm){if(!f)return;const st=$('pst');st.style.color='#bfeccd';st.textContent='بنرفع الصورة...';
  try{if(!f.type.startsWith('image/'))throw 0;const b=await shrink(f);if(b.size>2.5*1048576)throw 0;const path=rid(10)+rid(10)+rid(10)+'.jpg';
