@@ -37,9 +37,9 @@ var SITES=[
  {id:'pf',      label:'البورتفوليو',             paths:[['a','/pf/'],['a','/pf-q7m2x9k4/']],   daily:'pf',       note:'/pf-q7m2x9k4/'},
  {id:'cv',      label:'السيرة الذاتية',          paths:[['a','/cv/']],                         daily:'cv',       note:'/cv/'},
  {id:'awwal',   label:'مذاكرة الفرقة الأولى',    paths:[['a','/awwal/'],['a','/awwal-fani/']], daily:'awwal',    note:'/awwal-fani/'},
- {id:'skill',   label:'Today Skill',            paths:[['b','/ra-k7f3q9/'],['a','/skill/']],  daily:'skill',    note:'/ra-k7f3q9/'},
- {id:'delivery',label:'موقع التوصيل',            paths:[['a','/delivery/'],['a','/d-1d1a6a/']],daily:'delivery', note:'/d-1d1a6a/'},
- {id:'codewith',label:'CodeWithRemoon',         paths:[['a','/codewith/'],['a','/codewithremoon/']],daily:'codewith',note:'/codewithremoon/'}
+ {id:'skill',   label:'Today Skill',            paths:[['b','/ra-k7f3q9/'],['a','/skill/']],  daily:null,       note:'/ra-k7f3q9/'},
+ {id:'delivery',label:'موقع التوصيل',            paths:[['a','/delivery/'],['a','/d-1d1a6a/']],daily:null,       note:'/d-1d1a6a/'},
+ {id:'codewith',label:'CodeWithRemoon',         paths:[['a','/codewith/'],['a','/codewithremoon/']],daily:null,      note:'/codewithremoon/'}
 ];
 var app=document.getElementById('app');
 function own(){try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1'){localStorage.setItem('rc-owner','1');return true}return localStorage.getItem('rc-owner')==='1'}catch(e){return false}}
@@ -60,7 +60,7 @@ function sum(list){
    return bad&&t===0?null:t;
  });
 }
-app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">أرقام مواقعك — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات في كل المواقع</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">الزيارة = كل مرة حد يفتح صفحة. «النهارده» = عدد الأجهزة المختلفة اللي فتحت الموقع النهارده (مش عدد الزيارات). «آخر 7 أيام» = مجموع أجهزة كل يوم من آخر 7 أيام. الأرقام مجمّعة على السيرفر وبتظهر هنا بعد دقيقة أو دقيقتين من الزيارة.</div>';
+app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">أرقام مواقعك — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات في كل المواقع</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">الزيارة = كل مرة حد يفتح صفحة. «النهارده» = عدد الأجهزة المختلفة اللي فتحت الموقع النهارده (مش عدد الزيارات). «آخر 7 أيام» = مجموع أجهزة كل يوم من آخر 7 أيام. المواقع اللي جانبها شرطة (–) عندها عدّاد إجمالي قديم بس، من غير تفصيل يومي. الأرقام مجمّعة على السيرفر وبتظهر هنا بعد دقيقة أو دقيقتين من الزيارة.</div>';
 function load(){
  var list=document.getElementById('list'); list.innerHTML=''; var grand=0, shown=0;
  document.querySelector('#tot b').textContent='…';
@@ -71,13 +71,14 @@ function load(){
   sum(s.paths).then(function(total){
     var tEl=document.getElementById('t-'+s.id);
     if(total===null){tEl.textContent='—'}else{tEl.textContent=total;grand+=total;shown++}
+    document.querySelector('#tot b').textContent=shown?grand:'—';
+    if(!s.daily){document.getElementById('d-'+s.id).textContent='—';document.getElementById('w-'+s.id).textContent='—';return}
     var days=[]; for(var i=0;i<7;i++)days.push(dayOff(i));
     Promise.all(days.map(function(d){return get('a','/'+s.daily+'/d/'+d)})).then(function(arr){
       var today=arr[0], week=arr.reduce(function(a,b){return a+(b||0)},0);
       document.getElementById('d-'+s.id).textContent=(today===null?'—':today);
       document.getElementById('w-'+s.id).textContent=week;
     });
-    document.querySelector('#tot b').textContent=shown?grand:'—';
   });
  });
 }
