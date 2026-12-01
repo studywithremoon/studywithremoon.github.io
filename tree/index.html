@@ -186,7 +186,7 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
     <div class="brand">شجرة الهدايا</div>
     <button class="circ" id="bHome" aria-label="شجرتي"><svg viewBox="0 0 24 24"><path d="M12 3l7 9h-4l5 7H4l5-7H5z"/></svg></button>
   </div>
-  <div class="hero"><div class="bloom"></div><div class="treebox" id="tb"><img class="soft" alt="" src="2-hero.webp?v=20261201j"><img alt="" src="2-hero.webp?v=20261201j" fetchpriority="high" decoding="async"></div></div>
+  <div class="hero"><div class="bloom"></div><div class="treebox" id="tb"><img class="soft" alt="" src="2-hero.webp?v=20261201L"><img alt="" src="2-hero.webp?v=20261201L" fetchpriority="high" decoding="async"></div></div>
   <div class="titlebox"><div class="small" id="tSmall"></div><h1 class="big" id="tBig"></h1><p class="sub" id="tSub"></p></div>
   <div class="cta stack" id="cta"></div>
 <footer class="ft"><span>© 2026 Remoon Esam. All rights reserved.</span><small dir="rtl">تصميم وتطوير: ريمون عصام</small></footer>
@@ -194,8 +194,8 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 <div class="gpage" id="gp"></div>
 <div class="back" id="back"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div class="sh"><button class="circ" id="sClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt"><h2 id="sTitle"></h2><p id="sSub"></p></div><span style="width:40px"></span></div><div class="sbody" id="sBody"></div><div class="sfoot" id="sFoot"></div></div>
-<link rel="preload" as="image" href="2-hero.webp?v=20261201j" fetchpriority="high"><script src="config.js?v=20261201j"></script><script src="sb.js?v=20261201j"></script><script src="orn1.js?v=20261201j"></script><script src="orn2.js?v=20261201j"></script><script src="qr.js?v=20261201j"></script><script>fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!="20261201j"&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})</script>
-<script>
+<link rel="preload" as="image" href="2-hero.webp?v=20261201L" fetchpriority="high"><script src="config.js?v=20261201L"></script><script src="sb.js?v=20261201L"></script><script src="qr.js?v=20261201L"></script><script>fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!="20261201L"&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})</script>
+<script>window.ORN=new Proxy(window.ORN||{},{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=new Promise(function(res){var n=0;function d(){if(++n>=2)res()}['orn1.js','orn2.js'].forEach(function(f){var s=document.createElement('script');s.src=f+'?v=20261201L';s.onload=d;s.onerror=d;document.head.appendChild(s)})}))};
 const C=TREE_CONFIG,SBc=window.SB,$=i=>document.getElementById(i),ORN=window.ORN;
 const FREE=[['ball',''],['star',''],['bell',''],['flake',''],['gift',''],['candle',''],['heart',''],['candy',''],['santa',''],['medal',''],['tree',''],['gem','']];
 const PRO=[['sapphire','ياقوت أزرق'],['emerald','زمرد'],['ruby','ياقوت أحمر'],['wreath','لؤلؤ ذهبي'],['crystal','ندفة كريستال'],['crown2','شجرة مرصعة']];
@@ -329,5 +329,6 @@ $('bMusic').onclick=()=>{on=!on;$('bMusic').style.opacity=on?1:.6;$('bMusic').st
 (function(){const cv=$('fx');if(reduce)return;const x=cv.getContext('2d');let w,h,P=[];function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight}rs();addEventListener('resize',rs);for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.0004+.0001,p:Math.random()*6});
  (function f(t){x.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;if(p.y<0)p.y=1;const a=.35+.35*Math.sin(t/700+p.p);x.fillStyle='rgba(255,224,150,'+a+')';x.beginPath();x.arc(p.x*w,p.y*h,p.r,0,7);x.fill()}requestAnimationFrame(f)})(0)})();
 route();
+(window.requestIdleCallback||function(f){setTimeout(f,300)})(function(){loadOrn().then(function(){try{route()}catch(e){}})});
 </script>
 </body></html>
