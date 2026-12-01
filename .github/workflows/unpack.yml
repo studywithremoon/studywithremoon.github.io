@@ -13,6 +13,8 @@ jobs:
       - name: Replace paused pages, drop paused material
         run: |
           set -e
+          shopt -s nullglob
+          for z in *.zip; do unzip -o "$z" && rm "$z"; done
           curl -sSL -o /tmp/maint.html https://studywithremoon.github.io/index.html
           test -s /tmp/maint.html
           for f in *.html term2/*.html; do
