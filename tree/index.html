@@ -187,11 +187,11 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 <div class="gpage" id="gp"></div>
 <div class="back" id="back"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div class="sh"><button class="circ" id="sClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt"><h2 id="sTitle"></h2><p id="sSub"></p></div><span style="width:40px"></span></div><div class="sbody" id="sBody"></div><div class="sfoot" id="sFoot"></div></div>
-<script src="config.js?v=20261201g"></script><script src="sb.js?v=20261201g"></script><script src="hero.js?v=20261201g"></script><script src="orn1.js?v=20261201g"></script><script src="orn2.js?v=20261201g"></script><script src="qr.js?v=20261201g"></script><script>fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!="20261201g"&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})</script>
+<script src="config.js?v=20261201h"></script><script src="sb.js?v=20261201h"></script><script src="hero.js?v=20261201h"></script><script src="orn1.js?v=20261201h"></script><script src="orn2.js?v=20261201h"></script><script src="qr.js?v=20261201h"></script><script>fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!="20261201h"&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})</script>
 <script>
 const C=TREE_CONFIG,SBc=window.SB,$=i=>document.getElementById(i),ORN=window.ORN;
 const FREE=[['ball',''],['star',''],['bell',''],['flake',''],['gift',''],['candle',''],['heart',''],['candy',''],['santa',''],['medal',''],['tree',''],['gem','']];
-const PRO=[['sapphire','ياقوت أزرق'],['amethyst','ياقوت بنفسجي'],['emerald','زمرد'],['ruby','ياقوت أحمر'],['pinkpearl','لؤلؤ وردي'],['wreath','لؤلؤ ذهبي'],['crystal','ندفة كريستال'],['goldball','كرة ذهبية منقوشة'],['crown2','شجرة مرصعة']];
+const PRO=[['sapphire','ياقوت أزرق'],['emerald','زمرد'],['ruby','ياقوت أحمر'],['wreath','لؤلؤ ذهبي'],['crystal','ندفة كريستال'],['crown2','شجرة مرصعة']];
 const PRICE=id=>(C.PRO_PRICES&&C.PRO_PRICES[id])||100;
 const isPro=id=>PRO.some(p=>p[0]==id);
 const NAME=id=>([...FREE,...PRO].find(p=>p[0]==id)||[0,''])[1];
