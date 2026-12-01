@@ -186,7 +186,7 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
     <div class="brand">شجرة الهدايا</div>
     <button class="circ" id="bHome" aria-label="شجرتي"><svg viewBox="0 0 24 24"><path d="M12 3l7 9h-4l5 7H4l5-7H5z"/></svg></button>
   </div>
-  <div class="hero"><div class="bloom"></div><div class="treebox" id="tb"><img class="soft" data-h alt=""><img data-h alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div></div>
+  <div class="hero"><div class="bloom"></div><div class="treebox" id="tb"><img class="soft" alt="" src="2-hero.webp?v=20261201j"><img alt="" src="2-hero.webp?v=20261201j" fetchpriority="high" decoding="async"></div></div>
   <div class="titlebox"><div class="small" id="tSmall"></div><h1 class="big" id="tBig"></h1><p class="sub" id="tSub"></p></div>
   <div class="cta stack" id="cta"></div>
 <footer class="ft"><span>© 2026 Remoon Esam. All rights reserved.</span><small dir="rtl">تصميم وتطوير: ريمون عصام</small></footer>
@@ -194,7 +194,7 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 <div class="gpage" id="gp"></div>
 <div class="back" id="back"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div class="sh"><button class="circ" id="sClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt"><h2 id="sTitle"></h2><p id="sSub"></p></div><span style="width:40px"></span></div><div class="sbody" id="sBody"></div><div class="sfoot" id="sFoot"></div></div>
-<script src="config.js?v=20261201i"></script><script src="sb.js?v=20261201i"></script><script src="hero.js?v=20261201i"></script><script src="orn1.js?v=20261201i"></script><script src="orn2.js?v=20261201i"></script><script src="qr.js?v=20261201i"></script><script>fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!="20261201i"&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})</script>
+<link rel="preload" as="image" href="2-hero.webp?v=20261201j" fetchpriority="high"><script src="config.js?v=20261201j"></script><script src="sb.js?v=20261201j"></script><script src="orn1.js?v=20261201j"></script><script src="orn2.js?v=20261201j"></script><script src="qr.js?v=20261201j"></script><script>fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!="20261201j"&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})</script>
 <script>
 const C=TREE_CONFIG,SBc=window.SB,$=i=>document.getElementById(i),ORN=window.ORN;
 const FREE=[['ball',''],['star',''],['bell',''],['flake',''],['gift',''],['candle',''],['heart',''],['candy',''],['santa',''],['medal',''],['tree',''],['gem','']];
@@ -204,7 +204,7 @@ const isPro=id=>PRO.some(p=>p[0]==id);
 const NAME=id=>([...FREE,...PRO].find(p=>p[0]==id)||[0,''])[1];
 const EMO=['🎄','⭐','❄️','🎁','❤️','🔔','☃️','✨'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelectorAll('img[data-h]').forEach(i=>i.src=window.HERO_SRC);
+if(window.HERO_SRC)document.querySelectorAll('img[data-h]').forEach(i=>i.src=window.HERO_SRC);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let UNL=new Set();const unl=o=>UNL.has(o);
 const mine=()=>{try{return JSON.parse(localStorage.getItem('xt_mine')||'[]')}catch(e){return[]}};
