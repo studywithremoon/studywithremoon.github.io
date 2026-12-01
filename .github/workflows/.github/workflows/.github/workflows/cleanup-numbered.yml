@@ -1,0 +1,19 @@
+name: cleanup-numbered-uploads
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete numbered duplicate upload files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          files="term1/1-index.html term1/2-corp.html term1/3-cards.html term1/4-contact.html term1/5-corp1.html term1/6-corp2.html term1/7-corp3.html term1/8-corp4.html term1/9-corp5.html term1/10-crisis.html term1/11-crisis1.html term1/12-crisis2.html term1/13-crisis3.html term1/14-dash.html term1/15-explain.html term1/16-law.html term1/17-law1.html term1/18-law2.html term1/19-law3.html term1/20-mock.html term1/21-ops.html term1/22-ops1.html term1/23-ops2.html term1/24-ops3.html term1/25-ops4.html term1/26-pf.html term1/27-pf1.html term1/28-pf2.html term1/29-pf3.html term1/30-pfb1.html term1/31-pfb2.html term1/32-pfb3.html term1/33-practice.html term1/34-report.html term1/35-report1.html term1/36-report2.html term1/37-report3.html term1/38-report4.html term1/39-report5.html term1/40-revsheet.html term1/41-search.html term1/42-tips.html term1/43-words.html 44-sitemap.xml cv/45-index.html pf-q7m2x9k4/46-index.html awwal-fani/47-index.html"
+          for f in $files; do [ -f "$f" ] && git rm -q -f "$f" || true; done
+          if git diff --cached --quiet; then echo nothing-to-delete; exit 0; fi
+          git commit -m "Remove duplicated numbered upload files"
+          git pull --rebase --autostash
+          git push
