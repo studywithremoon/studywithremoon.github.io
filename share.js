@@ -156,13 +156,17 @@
         '</div>';
       var anchor = document.querySelector('footer') || document.body;
       try { anchor.parentNode.insertBefore(box, anchor.nextSibling); } catch (e) { document.body.appendChild(box); }
+      var failed = 0;
+      function drop() { try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e) { } }
       num('https://studywithremoon.goatcounter.com', '/' + s + '/', function (v) {
+        if (v === null) { failed++; if (failed > 1) drop(); return; }
         var t = document.getElementById('rsn-t');
-        if (t) t.textContent = (v === null ? '—' : v);
+        if (t) t.textContent = v;
       });
       num('https://studywithremoon.goatcounter.com', '/' + s + '/d/' + today, function (v) {
+        if (v === null) { failed++; if (failed > 1) drop(); return; }
         var t = document.getElementById('rsn-d');
-        if (t) t.textContent = (v === null ? '—' : v);
+        if (t) t.textContent = v;
       });
     }
 
