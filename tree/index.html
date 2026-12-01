@@ -199,6 +199,7 @@ function ctaOwner(){$('cta').innerHTML='<button class="pill" id="aShare">شار�
 function ctaVisitor(){$('cta').innerHTML='<button class="pill" id="aGift">اترك هدية</button><div class="two"><button class="pill ghost" id="aList">الهدايا ('+G.length+')</button><button class="pill ghost" id="aMake">اعمل شجرتك</button><button class="pill ghost" id="aDl">صورة</button></div>';$('aGift').onclick=giftSheet;$('aList').onclick=listSheet;$('aMake').onclick=()=>formSheet(false);$('aDl').onclick=download}
 async function load(id,quiet){try{const t=await sb('xt_trees?id=eq.'+encodeURIComponent(id)+'&select=id,owner_name,title,emoji,ornament,created_at');if(!t||!t.length){if(!quiet)notFound();return}T=t[0];G=await sb('rpc/xt_get_gifts',{method:'POST',body:JSON.stringify({p_tree:id,p_key:myKey(id)||''})});if(G.length){OPEN=Date.parse(G[0].open_at);SKEW=Date.parse(G[0].server_now)-Date.now()}head();paintTree();UNL=new Set(((await sb('xt_unlocks?tree_id=eq.'+encodeURIComponent(id)+'&select=ornament').catch(()=>[]))||[]).map(x=>x.ornament));if(myKey(id)){ctaOwner()}else ctaVisitor()}catch(e){if(!quiet){$('tSmall').textContent='';$('tBig').textContent='تعذّر تحميل الشجرة';$('tSub').textContent=(navigator.onLine?'الخدمة مش مستجيبة دلوقتي':'مفيش إنترنت')+'، جرّب تاني بعد لحظات';$('cta').innerHTML='<button class="pill" id="aRetry">جرّب تاني</button>';$('aRetry').onclick=()=>load(id)}}}
 function notFound(){$('tSmall').textContent='';$('tBig').textContent='الشجرة دي مش موجودة';$('tSub').textContent='تأكد من الرابط';ctaHome()}
+const errMsg=e=>{const m=String(e&&e.message||e);return m.includes('xt_bad')?'فيه كلام مش مناسب، عدّله وجرب تاني':m.includes('xt_rate')?'استنى شوية وجرب تاني':m.includes('xt_full')?'الشجرة وصلت للحد الأقصى من الهدايا':'حصلت مشكلة، جرب تاني'};
 function ctaHome(){$('cta').innerHTML='<button class="pill" id="aMake">اعمل شجرتك</button>';$('aMake').onclick=()=>formSheet(false)}
 function route(){clearInterval(timer);closeSheet();const m=location.hash.match(/^#\/t\/([A-Za-z0-9]+)/);if(m){document.title='شجرة الهدايا';load(m[1]);timer=setInterval(()=>{if(!$('sheet').classList.contains('on'))load(m[1],true)},20000);return}
  const my=mine();if(my.length){location.replace('#/t/'+my[0].id);return}
@@ -215,7 +216,7 @@ function formSheet(edit){const t=edit?T:{};emo=edit?(t.emoji||''):EMO[0];
   $('fGo').disabled=true;$('fGo').textContent='ثواني...';
   try{if(edit){const ok=await fetch(SBc.url+'/rest/v1/rpc/xt_update_tree',{method:'POST',headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json'},body:JSON.stringify({p_id:T.id,p_key:myKey(T.id),p_title:title,p_emoji:emo,p_message:T.message||'',p_ornament:T.ornament||'star'})}).then(r=>r.json());if(!ok)throw 0;closeSheet();load(T.id)}
   else{const id=rid(8),key=rid(24);await sb('xt_trees',{method:'POST',body:JSON.stringify({id,owner_name:name,title:title||('شجرة '+name),emoji:emo})});await sb('xt_keys',{method:'POST',body:JSON.stringify({tree_id:id,edit_key:key})});const m=mine();m.unshift({id,key});localStorage.setItem('xt_mine',JSON.stringify(m));location.hash='#/t/'+id;setTimeout(shareSheet,700)}}
-  catch(e){$('fErr').textContent='حصلت مشكلة، جرب تاني';$('fGo').disabled=false;$('fGo').textContent='حاول تاني'}}}
+  catch(e){$('fErr').textContent=errMsg(e);$('fGo').disabled=false;$('fGo').textContent='حاول تاني'}}}
 /* share */
 function shareSheet(){const u=url(T.id),txt='🎄 '+(T.title||'شجرتي')+'\nسيب لي هدية على شجرتي:\n'+u;
  openSheet('شجرتك جاهزة','شاركها مع أصحابك وخليهم يسيبوا لك هدايا','<div class="stack"><input class="linkbox" id="lnk" readonly value="'+esc(u)+'"><div class="ok" id="cp"></div></div>','<a class="pill wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">شارك على واتساب</a><button class="pill ghost" id="cpb">انسخ الرابط</button>');
@@ -236,7 +237,7 @@ function giftSheet(){sel='ball';
  $('gF').onclick=pick;$('gP').onclick=pick;$('gMsg').oninput=()=>$('gC').textContent=$('gMsg').value.length;
  $('gGo').onclick=async()=>{const name=$('gName').value.trim(),msg=$('gMsg').value.trim();if(!name){$('gErr').textContent='اكتب اسمك';return}if(!msg){$('gErr').textContent='اكتب رسالة';return}
   $('gGo').disabled=true;$('gGo').textContent='بيتبعت...';
-  try{await sb('xt_gifts',{method:'POST',body:JSON.stringify({tree_id:T.id,name,message:msg,ornament:sel})});G.push({name,message:msg,ornament:sel});head();paintTree();(myKey(T.id)?ctaOwner:ctaVisitor)();thanks()}catch(e){$('gErr').textContent='حصلت مشكلة، جرب تاني';$('gGo').disabled=false;$('gGo').textContent='إرسال الهدية'}}}
+  try{await sb('xt_gifts',{method:'POST',body:JSON.stringify({tree_id:T.id,name,message:msg,ornament:sel})});G.push({name,message:msg,ornament:sel});head();paintTree();(myKey(T.id)?ctaOwner:ctaVisitor)();thanks()}catch(e){$('gErr').textContent=errMsg(e);$('gGo').disabled=false;$('gGo').textContent='إرسال الهدية'}}}
 function thanks(){openSheet('وصلت هديتك','','<div class="thx"><img src="'+ORN[sel]+'" alt=""><h3>الهدية اتعلقت على الشجرة</h3><p>دورك الآن! اعمل شجرتك وخلي أصحابك يسيبوا لك هدايا كمان.</p></div>','<button class="pill" id="tMake">اعمل شجرتك</button><button class="pill ghost" id="tSee">شوف الشجرة</button>');$('tMake').onclick=()=>formSheet(false);$('tSee').onclick=closeSheet}
 /* pay */
 function paySheet(o){const pr=PRICE(o),nm=NAME(o),u=url(T.id);const msg='عايز أفعّل زينة '+nm+' ('+pr+' '+C.CURRENCY+')\nكود الشجرة: '+T.id+'\n'+u+'\nباعت لك سكرين التحويل';
@@ -245,12 +246,12 @@ function paySheet(o){const pr=PRICE(o),nm=NAME(o),u=url(T.id);const msg='عاي�
 function shrink(f){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.82)};i.onerror=rej;i.src=URL.createObjectURL(f)})}
 async function proof(f,o,pr,nm){if(!f)return;const st=$('pst');st.style.color='#bfeccd';st.textContent='بنرفع الصورة...';
  try{if(!f.type.startsWith('image/'))throw 0;const b=await shrink(f);if(b.size>2.5*1048576)throw 0;const path=rid(10)+rid(10)+rid(10)+'.jpg';
-  const up=await fetch(SBc.url+'/storage/v1/object/xt-proofs/'+path,{method:'POST',headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'image/jpeg','x-upsert':'false'},body:b});if(!up.ok)throw 0;
+  const up=await fetch(SBc.url+'/storage/v1/object/xt-proofs/'+path,{method:'POST',headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'image/jpeg','x-upsert':'false'},body:b});if(!up.ok){const t=await up.text();throw new Error(/row-level|violates|403|Unauthorized/i.test(t)?'xt_rate':'x')}
   await sb('xt_requests',{method:'POST',body:JSON.stringify({tree_id:T.id,ornament:o,image_path:path})});
   const img=SBc.url+'/storage/v1/object/public/xt-proofs/'+path;
   fetch('https://formsubmit.co/ajax/'+(C.NOTIFY_EMAIL||''),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب تفعيل زينة '+nm+' ('+pr+' جنيه)',_template:'table',_captcha:'false','كود الشجرة':T.id,'الزينة':nm+' ('+o+')','السعر':pr+' جنيه','صورة التحويل':img,'صفحة التفعيل':location.origin+location.pathname.replace(/[^\/]*$/,'')+'admin.html'})}).catch(()=>{});
   $('pfl').style.display='none';st.innerHTML='تم الاستلام، هيتفتح خلال دقايق<br><small style="opacity:.7">بنراجع التحويل وبنفعّل الزينة على شجرتك</small>'}
- catch(e){st.style.color='#ffb3b3';st.textContent='الصورة ما اترفعتش، جرب صورة تانية أو ابعتها على واتساب'}}
+ catch(e){st.style.color='#ffb3b3';st.textContent=String(e&&e.message||'').includes('xt_rate')?'استنى شوية وجرب تاني':'الصورة ما اترفعتش، جرب صورة تانية أو ابعتها على واتساب'}}
 /* download */
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
 async function download(){if(!T)return;const W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
