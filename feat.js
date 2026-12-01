@@ -345,4 +345,5 @@ setTimeout(hide,2600);
 }}catch(e){}}
 var f=document.querySelector('footer');
 if(f&&!f.querySelector('.sd-upd')){var u=document.createElement('span');u.className='sd-upd';u.textContent='آخر تحديث: ٢٩ نوفمبر ٢٠٢٦';f.appendChild(u)}
+try{if(!document.querySelector(".cr-credit")){var cr=document.createElement("div");cr.className="cr-credit";cr.style.cssText="margin:26px auto 10px;max-width:760px;padding:14px 16px 0;border-top:1px solid rgba(128,128,128,.28);text-align:center;font-size:13px;line-height:1.85;color:inherit;opacity:.9";cr.innerHTML="<div>إعداد ✨ <b dir='ltr'>Remoon Esam</b> ✨ · © 2026 <b dir='ltr'>Remoon Esam</b></div><div style='font-size:11.5px;opacity:.8;margin-top:3px'>جميع الحقوق محفوظة · ممنوع نسخ الموقع أو إعادة نشر محتواه بدون إذن.</div>";document.body.appendChild(cr);}}catch(e){}
 }catch(e){}})();
