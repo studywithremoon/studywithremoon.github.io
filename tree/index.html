@@ -3,209 +3,321 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1d33">
-<title>شجرة رسالة 🎄</title>
-<meta name="description" content="اعمل شجرة كريسماس مزينة عليها رسالتك، وابعتها برابط. مجاناً.">
-<meta property="og:title" content="شجرة رسالة 🎄"><meta property="og:description" content="وصلتك رسالة على شجرة كريسماس. افتحها!">
+<meta name="theme-color" content="#04120d">
+<title>شجرة رسالة</title>
+<meta name="description" content="اكتب رسالة، اختار زينة، وابعت شجرتك برابط.">
+<meta property="og:title" content="رسالة على شجرة"><meta property="og:description" content="وصلتك رسالة. افتحها."><meta property="og:image" content="hero.js">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#ffd98a;--rose:#ff9bb0;--ink:#fff8ee}
+:root{--gold:#e9cf93;--cream:#f5eddc;--ink:#f6efe2;--bg0:#04120d;--bg1:#0f3a2a;--sheet:#0d2a21;--tile:#ffffff0d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;overflow-x:hidden}
-main{overflow-x:clip}
-body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;color:var(--ink);min-height:100vh;min-height:100dvh;overflow-x:hidden;position:relative;
-background:radial-gradient(120% 60% at 50% 38%,#25577a 0,#14385a 38%,#0b1d33 78%) fixed,#0b1d33}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:14px 16px 36px;text-align:center}
-h1{font-size:1.55rem;margin:4px 0 0;color:var(--gold);text-shadow:0 2px 14px #ffb54766;font-weight:800}
-.sub{margin:2px 0 0;opacity:.88;font-size:.95rem}
-.stage{position:relative;margin:2px auto 0;width:min(86vw,340px)}
-.stage:before{content:"";position:absolute;left:50%;top:44%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffd98a33,#ffd98a00 62%);pointer-events:none}
-svg.tree{width:100%;height:auto;display:block;overflow:visible;position:relative;filter:drop-shadow(0 14px 18px #0007)}
-.bulb{animation:tw 2.6s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.4}50%{opacity:1}}
-.star{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.1);opacity:1}}
-.orn{transform-box:fill-box;transform-origin:50% 0;animation:sw 4.5s ease-in-out infinite}
-@keyframes sw{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
-.card{background:linear-gradient(160deg,#ffffff22,#ffffff0d);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff30;border-radius:22px;padding:18px 16px;margin-top:6px;box-shadow:0 14px 34px #0005,inset 0 1px 0 #ffffff30}
-.to{color:var(--gold);font-size:1.1rem;margin:0 0 8px}
-.msg{font-size:1.22rem;line-height:1.9;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.from{margin:12px 0 0;color:var(--rose);font-size:1.05rem}
-label{display:block;text-align:right;margin:12px 0 5px;font-size:.95rem;color:var(--gold)}
-input,textarea{width:100%;font:inherit;font-size:1rem;color:#fff;background:#07162799;border:1px solid #ffffff44;border-radius:13px;padding:12px;outline:none}
-input::placeholder,textarea::placeholder{color:#fff8}
-input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd98a33}
-textarea{min-height:104px;resize:vertical}
-.cnt{font-size:.8rem;opacity:.7;text-align:left;margin-top:3px}
-button,.btn{display:block;width:100%;margin-top:12px;font:inherit;font-size:1.05rem;font-weight:800;padding:14px;border:0;border-radius:15px;cursor:pointer;color:#3a1a00;background:linear-gradient(180deg,#ffe8ae,#ffbf55);text-decoration:none;box-shadow:0 6px 18px #ffb54740}
-button.alt,.btn.alt{background:#ffffff1a;color:var(--ink);font-weight:600;border:1px solid #ffffff44;box-shadow:none}
-.btn.wa{background:linear-gradient(180deg,#3be37a,#1faa56);color:#04230f;box-shadow:0 6px 18px #25d36640}
-button:active,.btn:active{transform:scale(.98)}
-.out{display:none;margin-top:6px}
-.out input{direction:ltr;text-align:left;font-size:.85rem}
-.ok{color:#a7f3c0;font-size:.9rem;min-height:1.2em;margin-top:6px}
-.foot{margin-top:16px;font-size:.8rem;opacity:.6}
-.hide{display:none!important}
-.reveal{animation:up .8s ease both}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.bulb{opacity:.95}#snow{display:none}}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-weight:300;color:var(--ink);background:radial-gradient(90% 70% at 50% 42%,var(--bg1) 0,var(--bg0) 75%),var(--bg0)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000000a0 100%)}
+#fx{position:fixed;inset:0;z-index:2;pointer-events:none}
+.app{position:relative;z-index:3;height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 22px)}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;height:48px;flex:none}
+.brand{font-family:Amiri,serif;font-size:1.2rem;color:var(--gold);opacity:.9}
+.circ{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff26;background:#ffffff12;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;box-shadow:none;text-decoration:none}
+.circ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.bloom{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffcf7040 0,#ffcf7014 38%,transparent 66%);animation:breathe 6s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+.treebox{position:relative;height:100%;max-height:100%;aspect-ratio:760/1014;max-width:100%;transition:transform .25s ease-out}
+.treebox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.treebox img.soft{filter:blur(18px) brightness(1.35) saturate(1.2);opacity:.55;transform:scale(1.04)}
+.treebox img.twk{animation:twk 5s ease-in-out infinite;opacity:0;filter:brightness(1.7) contrast(1.2)}
+@keyframes twk{0%,100%{opacity:0}50%{opacity:.5}}
+.hang{position:absolute;left:var(--x,40%);top:var(--y,50%);width:20%;transform-origin:50% -26px;animation:sw 6s ease-in-out infinite;display:none;filter:drop-shadow(0 0 10px #ffd98a88) drop-shadow(0 6px 8px #0009)}
+.hang.on{display:block}
+.hang:before{content:"";position:absolute;left:50%;top:-26px;width:1px;height:26px;background:linear-gradient(#e9cf9300,#e9cf93)}
+.hang svg{width:100%;height:auto;display:block}
+@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.titlebox{text-align:center;padding:2px 0 14px;min-height:92px;flex:none}
+.small{font-size:.9rem;letter-spacing:.2em;color:var(--gold);opacity:.85}
+.big{font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700;font-size:2.7rem;line-height:1.2;color:#fff;text-shadow:0 2px 30px #000c;overflow-wrap:anywhere;margin:0}
+.big em{font-style:normal;font-size:1.3rem;color:var(--gold);font-weight:400;margin-inline-end:8px}
+.sub{margin:6px 0 0;font-size:.95rem;opacity:.7}
+.pill{display:block;width:100%;border:0;border-radius:999px;padding:17px;font:inherit;font-weight:600;font-size:1.05rem;color:#2b2210;cursor:pointer;text-align:center;text-decoration:none;background:linear-gradient(180deg,#fffaf0,#efe3cb);box-shadow:inset 0 -3px 6px #c9b69355,inset 0 2px 2px #fff,0 10px 28px #0007;transition:transform .2s,opacity .2s}
+.pill:active{transform:scale(.985);opacity:.92}
+.pill.ghost{background:#ffffff10;color:var(--cream);border:1px solid #ffffff30;box-shadow:none;font-weight:400}
+.pill.wa{background:#1fa35a2e;border:1px solid #3ddc8a66;color:#d8ffe8;box-shadow:none;font-weight:600}
+.pill+.pill{margin-top:10px}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.chip{font:inherit;font-size:.8rem;padding:6px 14px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0d;color:#ffffffb8;text-decoration:none;cursor:pointer}
+.cta{width:100%;flex:none}
+.back{position:fixed;inset:0;z-index:20;background:#000000a6;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.back.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:520px;margin:0 auto;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--sheet),#07130f);border-radius:30px 30px 0 0;border:1px solid #e9cf9330;border-bottom:0;box-shadow:0 -20px 60px #000c,inset 0 1px 0 #ffffff1a;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.grab{width:44px;height:4px;border-radius:4px;background:#ffffff40;margin:10px auto 2px;flex:none}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 0;flex:none;gap:8px}
+.sh .tt{text-align:center;flex:1}
+.sh h2{font-family:Amiri,serif;font-size:1.5rem;color:var(--gold);margin:0;font-weight:700;line-height:1.3}
+.sh p{margin:0;font-size:.85rem;opacity:.65}
+.sh .circ{width:40px;height:40px;flex:none}
+.sbody{overflow-y:auto;padding:12px 18px 10px;flex:1;-webkit-overflow-scrolling:touch}
+.sfoot{padding:10px 18px calc(env(safe-area-inset-bottom) + 16px);flex:none}
+.hint{text-align:center;font-size:.9rem;opacity:.65;margin:2px 0 14px}
+/* form card */
+.paper{position:relative;margin-top:38px;border-radius:24px;padding:46px 16px 14px;background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #e9cf9366;box-shadow:inset 0 0 40px #e9cf9310,0 10px 30px #0006}
+.paper:before{content:"";position:absolute;inset:5px;border:1px solid #e9cf9322;border-radius:19px;pointer-events:none}
+.medal{position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1d4a39,#0b2219);border:1px solid #e9cf9366;display:grid;place-items:center;box-shadow:0 0 28px #e9cf9340,0 8px 20px #0008}
+.medal svg{width:54%;height:auto;filter:drop-shadow(0 0 8px #ffd98a99)}
+.frow{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.frow label{font-family:Amiri,serif;color:var(--gold);font-size:1.1rem}
+.tg{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#ffffffb8;cursor:pointer}
+.tg i{position:relative;width:42px;height:24px;border-radius:24px;background:#ffffff26;transition:background .25s;display:block}
+.tg i:after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg input:checked+i{background:var(--gold)}
+.tg input:checked+i:after{transform:translateX(-18px)}
+.fld{width:100%;font:inherit;font-size:1.05rem;color:#fff;background:#00000038;border:1px solid #ffffff22;border-radius:16px;padding:13px 14px;outline:0;margin-bottom:10px;transition:border-color .3s,box-shadow .3s}
+.fld:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e9cf9222}
+.fld:disabled{opacity:.4}
+textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.3rem;line-height:1.95;margin-bottom:4px}
+::placeholder{color:#ffffff55}
+.cnt{font-size:.74rem;opacity:.55;direction:ltr;text-align:left;margin-bottom:10px}
+.rl{font-size:.82rem;opacity:.7;margin:4px 0 8px}
+.rc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.rc::-webkit-scrollbar{display:none}
+.rc button{flex:none;font:inherit;font-size:.9rem;color:var(--cream);background:#ffffff0e;border:1px solid #ffffff26;border-radius:999px;padding:9px 18px;cursor:pointer}
+.rc button:active{background:#e9cf9330;border-color:var(--gold)}
+.rc button.dice{padding:9px 12px}
+.rc button svg{width:20px;height:20px;display:block;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round}
+/* tiles */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:1;border-radius:20px;border:1px solid #ffffff1a;background:var(--tile);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;color:inherit;transition:transform .2s,border-color .2s,background .2s}
+.tile svg.o{width:62%;height:auto}
+.tile.sel{border-color:var(--gold);background:radial-gradient(circle,#e9cf9330,#e9cf9308);box-shadow:0 0 0 1px var(--gold),0 0 24px #e9cf9340}
+.tile:active{transform:scale(.95)}
+.tile.pro{aspect-ratio:.8;align-content:center;gap:3px;padding-top:6px;overflow:hidden;border:1px solid #f3dc9d88;background:radial-gradient(circle at 50% 38%,#ffdf8f55 0,#e9cf9318 48%,transparent 74%),linear-gradient(180deg,#ffffff10,#ffffff04);box-shadow:inset 0 0 14px #ffe7a626,0 0 16px #e9cf9326}
+.tile.pro:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff5cf55 50%,transparent 65%);transform:translateX(120%);animation:sweep 4.5s ease-in-out infinite}
+.tile.pro:nth-child(2n):before{animation-delay:1.2s}.tile.pro:nth-child(3n):before{animation-delay:2.4s}
+@keyframes sweep{0%,55%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
+.tile.pro svg.o{width:60%;position:relative;filter:drop-shadow(0 0 7px #ffd98aee) drop-shadow(0 0 16px #ffd98a77)}
+.tile.pro:active:before{transform:none;opacity:1}
+.tile .pr{position:relative;font-size:.74rem;font-weight:600;color:#ffe29a;white-space:nowrap}
+.tile .lk{position:absolute;top:6px;left:7px;width:12px;height:12px;stroke:var(--gold);fill:none;stroke-width:2;opacity:.9}
+.proh{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 4px;padding-top:18px;border-top:1px solid #e9cf9326}
+.proh h3{font-family:Amiri,serif;font-size:1.3rem;margin:0;color:var(--gold)}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:#3a2606;background:linear-gradient(180deg,#ffe9a8,#e0b04a);border-radius:999px;padding:3px 12px;box-shadow:0 0 14px #ffd98a77}
+/* pay */
+.pbig{display:grid;place-items:center;margin:2px auto 12px}
+.pbig .glow{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffdf8f66 0,#ffdf8f1a 55%,transparent 72%)}
+.pbig svg{width:72px;height:auto;filter:drop-shadow(0 0 10px #ffd98a) drop-shadow(0 0 26px #ffd98a99)}
+.price{text-align:center;font-family:Amiri,serif;font-size:2.4rem;font-weight:700;color:#ffdf8f;line-height:1.1}
+.price small{font-size:1rem;font-weight:400;color:var(--gold)}
+.steps{list-style:none;margin:14px 0 0;padding:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;font-size:.98rem;line-height:1.7}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:Amiri,serif;font-size:1.05rem;color:#3a2606;background:linear-gradient(180deg,#ffe9a8,#e0b04a)}
+.numbox{margin-top:4px;border:1px solid #e9cf9366;background:#00000038;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.numbox .l{font-size:.78rem;color:var(--gold);letter-spacing:.06em}
+.numbox .n{font-size:1.55rem;font-weight:600;letter-spacing:.06em;direction:ltr;color:#fff}
+.numbox button{font:inherit;font-size:.85rem;color:#2b2210;background:linear-gradient(180deg,#fffaf0,#efe3cb);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600}
+/* greeting card */
+.gcard{text-align:center;border-radius:24px;padding:26px 18px 20px;background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #e9cf9366;box-shadow:inset 0 0 50px #e9cf9310,0 12px 34px #0006;position:relative}
+.gcard:before{content:"";position:absolute;inset:5px;border:1px solid #e9cf9322;border-radius:19px;pointer-events:none}
+.gcard .orn{width:64px;margin:-54px auto 8px;filter:drop-shadow(0 0 12px #ffd98a99) drop-shadow(0 6px 8px #0008)}
+.gcard .orn svg{width:100%;height:auto;display:block}
+.gcard .l{font-size:.82rem;letter-spacing:.2em;color:var(--gold)}
+.gcard .nm{font-family:Amiri,serif;font-weight:700;font-size:2rem;color:#fff;margin:2px 0;line-height:1.3;overflow-wrap:anywhere}
+.gcard .rule{width:56px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gcard .msg{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.4rem;line-height:2.05;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#fffaf0}
+.gcard .fr{margin-top:4px;font-size:.78rem;letter-spacing:.14em;color:#ffffff99}
+.gcard .fr b{display:block;font-family:Amiri,serif;font-size:1.3rem;font-weight:400;color:var(--gold);letter-spacing:0}
+.linkbox{width:100%;direction:ltr;text-align:left;font:inherit;font-size:.78rem;color:#fff;background:#00000040;border:1px solid #ffffff2a;border-radius:14px;padding:12px}
+.ok{color:#bfeccd;font-size:.85rem;min-height:1.3em;text-align:center;margin-top:8px}
+.stack>*+*{margin-top:10px}
+.rev{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-height:640px){.big{font-size:2.1rem}.titlebox{min-height:70px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}.tile.pro:before{display:none}}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<main>
-<h1 id="title">🎄 شجرة رسالة</h1>
-<p class="sub" id="sub">اكتب رسالة وابعتها على شجرة مزينة</p>
-<div class="stage"><svg class="tree" id="tree" viewBox="0 0 400 500" role="img" aria-label="شجرة كريسماس مزينة"></svg></div>
-
-<section id="view" class="card hide">
- <p class="to" id="vTo"></p>
- <p class="msg" id="vMsg"></p>
- <p class="from" id="vFrom"></p>
- <a class="btn wa" id="vwa" target="_blank" rel="noopener">شارك الشجرة على واتساب</a>
- <button class="alt" id="vcopy" type="button">نسخ الرابط</button>
- <a class="btn" id="mine" href="#">اعمل شجرتك وابعتها 🎁</a>
- <div class="ok" id="vok" role="status"></div>
-</section>
-
-<section id="create" class="card hide">
- <label for="fTo" style="margin-top:0">اسم اللي هتبعتله</label>
- <input id="fTo" maxlength="40" placeholder="مثلاً: أحمد" autocomplete="off">
- <label for="fMsg">رسالتك</label>
- <textarea id="fMsg" maxlength="300" placeholder="كل سنة وإنت طيب، ربنا يجعلها سنة حلوة عليك..."></textarea>
- <div class="cnt"><span id="c">0</span>/300</div>
- <label for="fFrom">اسمك</label>
- <input id="fFrom" maxlength="40" placeholder="اسمك" autocomplete="off">
- <button id="go" type="button">اعمل الشجرة والرابط ✨</button>
- <div class="out" id="out">
-  <label for="link">الرابط جاهز 🎉</label>
-  <input id="link" readonly>
-  <a class="btn wa" id="wa" target="_blank" rel="noopener">شاركها على واتساب</a>
-  <button class="alt" id="copy" type="button">نسخ الرابط</button>
-  <a class="btn alt" id="prev" href="#">👀 شوف الشجرة</a>
-  <div class="ok" id="ok" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gG" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f0c866"/><stop offset="1" stop-color="#a9791f"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#efe3cb"/><stop offset="1" stop-color="#b9a47c"/></linearGradient>
+<radialGradient id="gR" cx=".35" cy=".3"><stop offset="0" stop-color="#ffb0bf"/><stop offset=".45" stop-color="#d11e48"/><stop offset="1" stop-color="#5e0a1f"/></radialGradient>
+<radialGradient id="gS" cx=".35" cy=".3"><stop offset="0" stop-color="#bcdcff"/><stop offset=".45" stop-color="#2f6fd6"/><stop offset="1" stop-color="#0c2560"/></radialGradient>
+<radialGradient id="gE" cx=".35" cy=".3"><stop offset="0" stop-color="#b6f7d0"/><stop offset=".45" stop-color="#1fa267"/><stop offset="1" stop-color="#07422b"/></radialGradient>
+<linearGradient id="gI" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c4e8ff"/><stop offset="1" stop-color="#6aa9e0"/></linearGradient>
+</defs></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="app">
+ <div class="top">
+  <button class="circ" id="bShare" type="button" aria-label="مشاركة"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg></button>
+  <span class="brand">شجرة رسالة</span>
+  <a class="circ" id="contact" target="_blank" rel="noopener" aria-label="تواصل"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
  </div>
-</section>
-<a class="btn alt" id="contact" target="_blank" rel="noopener">💬 عايز شجرة خاصة باسمك؟ كلمني واتساب</a>
-<p class="foot">🎄 كل سنة وإنتو طيبين</p>
-</main>
+ <div class="hero">
+  <div class="bloom"></div>
+  <div class="treebox" id="tb">
+   <img class="soft" data-h="1" alt="" aria-hidden="true">
+   <img data-h="1" alt="شجرة كريسماس مزينة">
+   <img class="twk" data-h="1" alt="" aria-hidden="true">
+   <div class="hang" id="hang"></div>
+  </div>
+ </div>
+ <div class="titlebox" id="tbx"></div>
+ <div class="cta" id="cta"></div>
+</div>
+
+<div class="back" id="back"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+ <div class="grab"></div>
+ <div class="sh"><button class="circ" id="shB" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="tt"><h2 id="shT"></h2><p id="shS"></p></div><button class="circ" id="shX" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="sbody" id="sb"></div>
+ <div class="sfoot" id="sf"></div>
+</div>
 <script src="config.js"></script>
+<script src="hero.js"></script>
+<script>document.querySelectorAll("img[data-h]").forEach(function(i){i.src=window.HERO_SRC})</script>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},NS="http://www.w3.org/2000/svg";
-/* ---------- tree art (generated SVG) ---------- */
-function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
-function buildTree(){
-  var R=rnd(7),o=[];
-  o.push('<defs>'+
-  '<linearGradient id="lf1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52c27a"/><stop offset=".55" stop-color="#1f8a57"/><stop offset="1" stop-color="#0e5a3c"/></linearGradient>'+
-  '<linearGradient id="lf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa968"/><stop offset="1" stop-color="#0c4e36"/></linearGradient>'+
-  '<linearGradient id="lf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0a0"/><stop offset="1" stop-color="#2c9a64"/></linearGradient>'+
-  '<linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#5b3519"/><stop offset=".5" stop-color="#9a6234"/><stop offset="1" stop-color="#5b3519"/></linearGradient>'+
-  '<radialGradient id="sk" cx=".5" cy=".3"><stop offset="0" stop-color="#e8506a"/><stop offset="1" stop-color="#8e1730"/></radialGradient>'+
-  '<radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
-  '<radialGradient id="stg"><stop offset="0" stop-color="#fff2b8"/><stop offset=".4" stop-color="#ffd25e" stop-opacity=".5"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient>'+
-  '<radialGradient id="ball" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>'+
-  '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#d98e12"/></linearGradient>'+
-  '</defs>');
-  o.push('<ellipse cx="200" cy="478" rx="150" ry="20" fill="url(#sk)"/><ellipse cx="200" cy="474" rx="120" ry="12" fill="#ffffff22"/>');
-  o.push('<path d="M178 400h44l8 76h-60z" fill="url(#tr)"/>');
-  // tiers: apexY, baseY, halfWidth
-  var T=[[58,168,66],[110,238,92],[168,312,118],[232,372,132],[292,400,150]];
-  var pet=function(x,y,s,rot,g){return '<path transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(1)+') scale('+s.toFixed(2)+')" d="M0 0C-17 8-18 34 0 56C18 34 17 8 0 0z" fill="url(#'+g+')" stroke="#083d2a" stroke-opacity=".35" stroke-width=".8"/>'};
-  var geo=[];
-  T.forEach(function(t,i){
-    var a=t[0],b=t[1],w=t[2];
-    o.push('<path d="M200 '+(a-6)+'L'+(200-w)+' '+b+'Q200 '+(b+10)+' '+(200+w)+' '+b+'z" fill="url(#lf2)"/>');
-    var rows=5+i;
-    for(var r=0;r<rows;r++){
-      var f=(r+1)/rows,y=a+(b-a)*f-6,ww=w*f,step=24,n=Math.max(2,Math.round(ww*2/step));
-      for(var k=0;k<=n;k++){
-        var x=200-ww+(2*ww)*k/n+(R()-.5)*6,off=(x-200)/Math.max(ww,1);
-        var g=(r%3===0)?'lf3':(r%2?'lf1':'lf2');
-        o.push(pet(x,y+(R()-.5)*4,.8+f*.42,off*28+(R()-.5)*8,g));
-      }
-    }
-  });
-  // garlands & bulbs
-  var cols=['#ff5a6e','#ffd24d','#5fd0ff','#9be86a','#c58bff','#ff9a4d'];
-  var bulbs=[],bi=0;
-  T.forEach(function(t,i){
-    var a=t[0],b=t[1],w=t[2],y0=a+(b-a)*.52,hw0=w*.52,y1=b-14,hw1=w*.93;
-    // garland from left edge to right edge, sagging
-    var lx=200-hw1,rx=200+hw1,ly=y1-(y1-y0)*.55,my=y1+22;
-    var d='M'+(200-hw0*1.0)+' '+y0+' Q200 '+(y0+30+i*3)+' '+(200+hw0)+' '+y0;
-    var d2='M'+lx+' '+(b-34)+' Q200 '+(b+16)+' '+rx+' '+(b-34);
-    o.push('<path d="'+d2+'" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>');
-    var cnt=3+i;
-    for(var k=0;k<=cnt;k++){var u=(k+.5)/(cnt+1),x=lx+(rx-lx)*u,yy=(1-u)*(1-u)*(b-34)+2*u*(1-u)*(b+16)+u*u*(b-34);bulbs.push([x,yy+4,cols[(bi++)%cols.length]])}
-  });
-  bulbs.forEach(function(p,i){
-    o.push('<g class="bulb" style="animation-delay:'+((i*.37)%2.6).toFixed(2)+'s"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="16" fill="'+p[2]+'" opacity=".35"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5.2" fill="'+p[2]+'"/><circle cx="'+(p[0]-1.4).toFixed(1)+'" cy="'+(p[1]-1.6).toFixed(1)+'" r="1.6" fill="#fff"/></g>');
-  });
-  // ornaments
-  var O=[[165,150,'#e63a58'],[238,160,'#ffc83d'],[200,208,'#4aa3ff'],[132,262,'#ffc83d'],[262,268,'#e63a58'],[198,282,'#b57cff'],[104,348,'#e63a58'],[296,348,'#4aa3ff'],[160,356,'#ffc83d'],[244,362,'#b57cff'],[200,336,'#ff7a45']];
-  O.forEach(function(p,i){
-    o.push('<g class="orn" style="animation-delay:'+(i*.4)+'s"><line x1="'+p[0]+'" y1="'+(p[1]-16)+'" x2="'+p[0]+'" y2="'+(p[1]-8)+'" stroke="#ffd98a" stroke-width="1.2"/><rect x="'+(p[0]-3)+'" y="'+(p[1]-10)+'" width="6" height="4" rx="1" fill="url(#gold)"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="'+p[2]+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="url(#ball)"/></g>');
-  });
-  // star
-  o.push('<circle cx="200" cy="50" r="46" fill="url(#stg)" class="star"/><path class="star" d="M200 22l8.6 18.4 20.2 2.4-14.9 13.8 4 19.9L200 66.7l-17.9 9.8 4-19.9-14.9-13.8 20.2-2.4z" fill="url(#gold)" stroke="#e0a017" stroke-width="1"/>');
-  // gifts
-  o.push('<g transform="translate(84 440)"><rect width="44" height="34" rx="4" fill="#d6304f"/><rect x="19" width="6" height="34" fill="#ffd98a"/><rect y="12" width="44" height="6" fill="#ffd98a"/><path d="M22 0c-12-14-20-2-10 0M22 0c12-14 20-2 10 0" fill="none" stroke="#ffd98a" stroke-width="3"/></g>');
-  o.push('<g transform="translate(276 446)"><rect width="40" height="28" rx="4" fill="#3d8eea"/><rect x="17" width="6" height="28" fill="#fff"/><rect y="10" width="40" height="5" fill="#fff"/><path d="M20 0c-11-13-18-2-9 0M20 0c11-13 18-2 9 0" fill="none" stroke="#fff" stroke-width="3"/></g>');
-  $("tree").innerHTML=o.join("");
-}
-buildTree();
-/* ---------- message encode / route ---------- */
+var $=function(i){return document.getElementById(i)},C=window.TREE_CONFIG;
+var UNLOCK=new URLSearchParams(location.search).get("unlock")===C.UNLOCK_KEY;
+/* ---------- ornaments (own drawings) ---------- */
+var CAP='<rect x="20.5" y="2" width="7" height="6" rx="1.6" fill="url(#gG)"/>';
+var SH='<ellipse cx="17" cy="21" rx="4.5" ry="7" transform="rotate(25 17 21)" fill="#fff" opacity=".38"/>';
+var O={
+ ball:{n:"كرة ذهبية",s:CAP+'<circle cx="24" cy="27" r="17" fill="url(#gG)"/><path d="M8 27Q24 36 40 27" fill="none" stroke="#8a5f12" stroke-opacity=".5" stroke-width="1.5"/>'+SH},
+ pearl:{n:"كرة لؤلؤ",s:CAP+'<circle cx="24" cy="27" r="17" fill="url(#gC)"/><path d="M7.5 24Q24 33 40.5 24" fill="none" stroke="#e0b44f" stroke-width="3"/>'+SH},
+ star:{n:"نجمة",s:'<path d="M24 3l6 13 14 1.6-10.4 9.6 3 14L24 33.5 11.4 41.2l3-14L4 17.6 18 16z" fill="url(#gG)"/><path d="M24 8l3.6 8" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none"/>'},
+ bell:{n:"جرس",s:'<circle cx="24" cy="6" r="3" fill="none" stroke="url(#gG)" stroke-width="2"/><path d="M24 8c-8 0-11 8-11 17 0 5-3 7-4 9h30c-1-2-4-4-4-9 0-9-3-17-11-17z" fill="url(#gG)"/><circle cx="24" cy="38" r="3.4" fill="url(#gG)"/><path d="M17 16c-2 4-2.5 9-2.5 12" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+ gift:{n:"هدية",s:'<rect x="7" y="19" width="34" height="23" rx="3" fill="url(#gC)"/><rect x="21" y="19" width="6" height="23" fill="url(#gG)"/><rect x="7" y="26" width="34" height="5" fill="url(#gG)"/><path d="M24 19c-9-12-17-3-8 0zM24 19c9-12 17-3 8 0z" fill="none" stroke="url(#gG)" stroke-width="3" stroke-linejoin="round"/>'},
+ flake:{n:"ندفة",s:'<g stroke="url(#gC)" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M24 10l-4-4M24 10l4-4M24 38l-4 4M24 38l4 4"/></g><circle cx="24" cy="24" r="3" fill="url(#gG)"/>'},
+ heart:{n:"قلب",s:'<path d="M24 41C7 29 5 17 12.5 12.5c5-3 9 0 11.5 4.5 2.5-4.500 6.500-7.500 11.500-4.500C43 17 41 29 24 41z" fill="url(#gG)"/><path d="M13 16c-2 2-2.500 5-1 8" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+ drop:{n:"قطرة",s:CAP+'<path d="M24 9c7 10 14 16 14 24a14 14 0 0 1-28 0c0-8 7-14 14-24z" fill="url(#gC)"/><path d="M16 30c0 5 3 8 6 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/>'},
+ candy:{n:"عصاية",s:'<path d="M32 43V17a9 9 0 0 0-18 0" fill="none" stroke="url(#gC)" stroke-width="7" stroke-linecap="round"/><path d="M32 43V17a9 9 0 0 0-18 0" fill="none" stroke="#d9a93f" stroke-width="7" stroke-dasharray="3 6"/>'},
+ tree:{n:"شجرة",s:'<path d="M24 9l9 12h-5l8 11h-7l9 11H10l9-11h-7l8-11h-5z" fill="url(#gG)"/><path d="M24 2l1.8 4 4.200.5-3.100 2.800.9 4.200-3.800-2.200-3.800 2.200.9-4.200L18 6.500l4.200-.5z" fill="url(#gC)"/>'},
+ moon:{n:"هلال",s:'<path d="M32 5a19 19 0 1 0 11 29A15 15 0 0 1 32 5z" fill="url(#gC)"/><circle cx="37" cy="12" r="2.400" fill="url(#gG)"/>'},
+ gem:{n:"ماسة",s:'<path d="M12 8h24l9 12-21 24L3 20z" fill="url(#gC)"/><path d="M3 20h42M12 8l6 12 6 24 6-24 6-12M18 20l6-12 6 12" fill="none" stroke="#b9a47c" stroke-width="1.2"/>'},
+ ruby:{n:"ياقوت",pro:1,s:'<path d="M24 41C7 29 5 17 12.5 12.5c5-3 9 0 11.5 4.5 2.5-4.500 6.500-7.500 11.500-4.500C43 17 41 29 24 41z" fill="url(#gR)" stroke="url(#gG)" stroke-width="2"/><path d="M13 16c-2 2-2.500 5-1 8" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+ sapphire:{n:"زفير",pro:1,s:CAP+'<circle cx="24" cy="27" r="17" fill="url(#gS)"/><path d="M8 27Q24 36 40 27" fill="none" stroke="url(#gG)" stroke-width="2.4"/>'+SH},
+ emerald:{n:"زمرد",pro:1,s:CAP+'<path d="M24 9c7 10 14 16 14 24a14 14 0 0 1-28 0c0-8 7-14 14-24z" fill="url(#gE)" stroke="url(#gG)" stroke-width="1.6"/><path d="M16 30c0 5 3 8 6 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".6"/>'},
+ crown:{n:"تاج",pro:1,s:'<path d="M6 36L4 14l11 9 9-15 9 15 11-9-2 22z" fill="url(#gG)"/><rect x="6" y="36" width="36" height="6" rx="2" fill="url(#gG)"/><circle cx="24" cy="30" r="3" fill="url(#gR)"/><circle cx="14" cy="31" r="2" fill="url(#gS)"/><circle cx="34" cy="31" r="2" fill="url(#gE)"/>'},
+ crystal:{n:"كريستال",pro:1,s:'<g stroke="url(#gI)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 3v42M5 14l38 20M5 34l38-20"/><path d="M24 11l-4-4M24 11l4-4M24 37l-4 4M24 37l4 4"/></g><path d="M24 17l7 7-7 7-7-7z" fill="url(#gI)"/>'},
+ wreath:{n:"إكليل",pro:1,s:'<circle cx="24" cy="25" r="15" fill="none" stroke="url(#gE)" stroke-width="9"/><circle cx="24" cy="25" r="15" fill="none" stroke="url(#gG)" stroke-width="1.5" stroke-dasharray="2 5"/><path d="M24 8c-8-6-14 2-6 3zM24 8c8-6 14 2 6 3z" fill="url(#gR)"/><circle cx="24" cy="8.5" r="2.5" fill="url(#gG)"/>'},
+ lantern:{n:"فانوس",pro:1,s:'<path d="M18 8h12M24 3v5" stroke="url(#gG)" stroke-width="2.4" stroke-linecap="round"/><path d="M16 12h16l4 8v16l-4 6H16l-4-6V20z" fill="#3a2606" stroke="url(#gG)" stroke-width="2.4"/><path d="M24 18c4 5 5 9 0 14-5-5-4-9 0-14z" fill="#ffd98a"/><path d="M12 24h24M12 34h24" stroke="url(#gG)" stroke-width="1.4"/>'},
+ comet:{n:"مذنّب",pro:1,s:'<path d="M42 6L12 30" stroke="url(#gG)" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M42 14L18 34" stroke="url(#gG)" stroke-width="1.3" stroke-linecap="round" opacity=".4"/><path d="M16 22l4 8.500 9 1.200-6.500 6.200 1.800 9L16 42.500 8 47l1.800-9L3.300 31.700l9-1.200z" fill="url(#gG)" transform="translate(6 -6) scale(.95)"/>'}
+};
+var FREE=["ball","pearl","star","bell","gift","flake","heart","drop","candy","tree","moon","gem"];
+var PRO=["sapphire","emerald","ruby","lantern","crystal","wreath","crown","comet"];
+function osvg(id){return '<svg class="o" viewBox="0 0 48 48" aria-hidden="true">'+(O[id]?O[id].s:O.ball.s)+'</svg>'}
+var READY={
+ "عائلة":["كل سنة وإنتو طيبين يا أحلى عيلة. ربنا يديم علينا لمّتنا ويجمعنا دايمًا على خير.","وجودكم في حياتي أحلى هدية. كل سنة وإنتم سندي وفرحتي."],
+ "أصدقاء":["كل سنة وإنت طيب يا صاحبي. ربنا يجعلها سنة حلوة عليك وعلى كل اللي بتحبهم.","من أحلى حاجات السنة دي إني عرفتك. كل سنة وإنت أخ وصاحب."],
+ "حب":["كل سنة وإنتي حبيبتي. وجودك جنبي بيخلي كل الأيام أحلى.","في كل سنة بحبك أكتر. شكرًا إنك في حياتي."],
+ "إعجاب سري":["في حد بيفكر فيكي كتير ومش عارف يقول. كل سنة وإنتي طيبة.","من بعيد لبعيد، ابتسامتك أحلى حاجة بشوفها. كل سنة وإنت طيب."]
+};
+var ALL=[].concat.apply([],Object.keys(READY).map(function(k){return READY[k]}));
+/* ---------- codec ---------- */
 function enc(o){var b=new TextEncoder().encode(JSON.stringify(o)),s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function dec(h){try{h=h.replace(/-/g,"+").replace(/_/g,"/");while(h.length%4)h+="=";var s=atob(h),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);var o=JSON.parse(new TextDecoder().decode(b));return (o&&typeof o==="object")?o:null}catch(e){return null}}
+function dec(h){try{h=h.replace(/-/g,"+").replace(/_/g,"/");while(h.length%4)h+="=";var s=atob(h),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);var o=JSON.parse(new TextDecoder().decode(b));return(o&&typeof o==="object")?o:null}catch(e){return null}}
 function clip(v,n){return String(v==null?"":v).slice(0,n)}
 function base(){return location.href.split("#")[0]}
-function copyText(t,done){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else fb(t,done)}
-function fb(t,done){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()}
-function route(){
-  var m=location.hash.match(/^#t=([A-Za-z0-9_-]+)/),d=m&&dec(m[1]);
-  $("view").classList.toggle("hide",!d);$("create").classList.toggle("hide",!!d);
-  if(d){
-    var to=clip(d.to,40),msg=clip(d.m,300),fr=clip(d.f,40);
-    $("title").textContent=to?("🎄 شجرة "+to):"🎄 شجرة رسالة";
-    $("sub").textContent="وصلتك رسالة على الشجرة";
-    $("vTo").textContent=to?("إلى "+to+" 💌"):"💌";
-    $("vMsg").textContent=msg;$("vFrom").textContent=fr?("— "+fr):"";
-    $("view").classList.remove("reveal");void $("view").offsetWidth;$("view").classList.add("reveal");
-    document.title="رسالة على شجرتك 🎄";
-    $("mine").href=base();
-    $("vwa").href="https://wa.me/?text="+encodeURIComponent("شوف الشجرة دي 🎄\n"+location.href);
-  }else{
-    $("title").textContent="🎄 شجرة رسالة";$("sub").textContent="اكتب رسالة وابعتها على شجرة مزينة";document.title="شجرة رسالة 🎄";
-  }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function copyText(t,done){function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb()}
+var wa=function(t){return "https://wa.me/?text="+encodeURIComponent(t)};
+var waMe=function(t){return "https://wa.me/"+C.WHATSAPP_NUMBER+"?text="+encodeURIComponent(t)};
+$("contact").href=waMe(C.CONTACT_MSG);
+/* ---------- sheet ---------- */
+var sh=$("sheet"),bk=$("back"),backFn=null;
+function open(title,sub,body,foot,back){$("shT").textContent=title;$("shS").textContent=sub||"";$("sb").innerHTML=body;$("sf").innerHTML=foot||"";backFn=back||null;$("shB").style.visibility=back?"visible":"hidden";bk.classList.add("on");sh.classList.add("on");$("sb").scrollTop=0}
+function close(){sh.classList.remove("on");bk.classList.remove("on")}
+bk.addEventListener("click",close);$("shX").addEventListener("click",close);$("shB").addEventListener("click",function(){backFn&&backFn()});
+/* ---------- flow: pick ornament -> write -> send ---------- */
+var S={to:"",m:"",f:"",o:"ball",hide:false};
+function stepPick(){
+ var g='<p class="hint">اختار زينة تتعلّق على شجرتك</p><div class="grid" id="g">'+FREE.map(function(id){return '<button class="tile'+(S.o===id?" sel":"")+'" data-id="'+id+'" type="button" aria-label="'+O[id].n+'">'+osvg(id)+'</button>'}).join("")+'</div>'+
+ '<div class="proh"><span class="badge">PRO</span><h3>زينة مميزة</h3></div><p class="hint" style="margin-bottom:12px">زينة متوهجة تظهر بوضوح على الشجرة</p><div class="grid" id="gp">'+PRO.map(function(id){return '<button class="tile pro" data-id="'+id+'" type="button" aria-label="'+O[id].n+'"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'+osvg(id)+'<span class="pr">'+C.PRO_PRICES[id]+' '+C.CURRENCY+'</span></button>'}).join("")+'</div>';
+ open("اختار زينة","كل شجرة بزينة مختلفة",g,'<button class="pill" id="n2" type="button">التالي</button>',null);
+ $("g").addEventListener("click",function(e){var t=e.target.closest(".tile");if(!t)return;S.o=t.dataset.id;[].forEach.call($("g").children,function(x){x.classList.toggle("sel",x===t)});showOn(S.o)});
+ $("gp").addEventListener("click",function(e){var t=e.target.closest(".tile");if(!t)return;var id=t.dataset.id;
+  if(UNLOCK){S.o=id;[].forEach.call($("g").children,function(x){x.classList.remove("sel")});showOn(id)}else stepPay(id)});
+ $("n2").addEventListener("click",stepWrite);showOn(S.o);
 }
-$("fMsg").addEventListener("input",function(){$("c").textContent=$("fMsg").value.length});
-$("go").addEventListener("click",function(){
-  var to=$("fTo").value.trim(),m=$("fMsg").value.trim(),f=$("fFrom").value.trim();
-  if(!m){$("fMsg").focus();return}
-  var url=base()+"#t="+enc({to:to,m:m,f:f});
-  $("link").value=url;$("out").style.display="block";
-  $("wa").href="https://wa.me/?text="+encodeURIComponent("عملتلك شجرة عليها رسالة 🎄\n"+url);
-  $("prev").href=url;$("ok").textContent="";
-  $("out").scrollIntoView({behavior:"smooth",block:"center"});
-});
-$("prev").addEventListener("click",function(e){e.preventDefault();location.hash=this.getAttribute("href").split("#")[1];window.scrollTo(0,0)});
-$("mine").addEventListener("click",function(e){e.preventDefault();history.pushState(null,"",base());route();window.scrollTo(0,0)});
-$("copy").addEventListener("click",function(){var l=$("link");l.select();copyText(l.value,function(){$("ok").textContent="تم نسخ الرابط ✅"})});
-$("vcopy").addEventListener("click",function(){copyText(location.href,function(){$("vok").textContent="تم نسخ الرابط ✅"})});
-$("contact").href="https://wa.me/"+window.TREE_CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent(window.TREE_CONFIG.CONTACT_MSG);
-window.addEventListener("hashchange",route);route();
-/* ---------- snow ---------- */
-var rm=window.matchMedia("(prefers-reduced-motion: reduce)"),cv=$("snow"),cx=cv.getContext("2d"),W,H,fl=[],raf,t=0;
-function size(){var r=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
-function init(){fl=[];var n=W<500?45:80;for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.7,s:Math.random()*.7+.3,d:Math.random()*6})}
-function tick(){t+=.01;cx.clearRect(0,0,W,H);cx.fillStyle="rgba(255,255,255,.85)";
- for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.x+=Math.sin(t+f.d)*.3;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}
+function stepPay(id){
+ var pr=C.PRO_PRICES[id],nm=O[id].n;
+ open("زينة "+nm,"تفعيل الزينة المميزة",
+ '<div class="pbig"><div class="glow">'+osvg(id)+'</div></div><div class="price">'+pr+' <small>'+C.CURRENCY+'</small></div>'+
+ '<ul class="steps"><li><b>١</b><span>اختار الزينة (<strong>'+nm+'</strong>)</span></li><li><b>٢</b><span>حوّل <strong style="color:#ffdf8f">'+pr+' '+C.CURRENCY+'</strong> على انستا باي للرقم ده:</span></li></ul>'+
+ '<div class="numbox"><div><div class="l">انستا باي</div><div class="n" id="inum">'+esc(C.INSTAPAY_NUMBER)+'</div></div><button id="cpn" type="button">نسخ الرقم</button></div><div class="ok" id="okp" role="status"></div>'+
+ '<ul class="steps"><li><b>٣</b><span>ابعت سكرين التحويل على واتساب، وهنبعتلك الشجرة جاهزة بالزينة.</span></li></ul>',
+ '<a class="pill wa" id="pwa" target="_blank" rel="noopener">ابعت السكرين على واتساب</a><button class="pill ghost" id="pb" type="button">رجوع</button>',stepPick);
+ $("pwa").href=waMe("عايز زينة PRO: "+nm+" ("+pr+" "+C.CURRENCY+"). حوّلت على انستا باي وده السكرين.");
+ $("cpn").addEventListener("click",function(){copyText(C.INSTAPAY_NUMBER,function(){$("okp").textContent="تم نسخ الرقم"})});
+ $("pb").addEventListener("click",stepPick);
+}
+function stepWrite(){
+ open("اكتب رسالتك","علّق أمنياتك على الشجرة",
+ '<div class="paper"><div class="medal">'+osvg(S.o)+'</div>'+
+ '<div class="frow"><label for="fTo">إلى:</label></div><input class="fld" id="fTo" maxlength="40" placeholder="اسم اللي هتبعتله" autocomplete="off" value="'+esc(S.to)+'">'+
+ '<div class="frow"><label for="fFrom">من:</label><label class="tg"><span>إخفاء اسمي</span><input type="checkbox" id="fHide"'+(S.hide?" checked":"")+'><i></i></label></div><input class="fld" id="fFrom" maxlength="40" placeholder="أدخل اسمك..." autocomplete="off" value="'+esc(S.f)+'">'+
+ '<textarea class="fld" id="fMsg" maxlength="500" placeholder="اكتب أمنياتك للكريسماس...">'+esc(S.m)+'</textarea><div class="cnt"><span id="c">'+S.m.length+'</span>/500</div>'+
+ '<div class="rl">رسائل جاهزة</div><div class="rc" id="rc"><button class="dice" data-k="*" type="button" aria-label="رسالة عشوائية"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="15" r=".8"/><circle cx="12" cy="12" r=".8"/></svg></button>'+Object.keys(READY).map(function(k){return '<button data-k="'+k+'" type="button">'+k+'</button>'}).join("")+'</div></div>',
+ '<button class="pill" id="n3" type="button">إرسال هدية</button>',stepPick);
+ var hide=$("fHide");function sync(){$("fFrom").disabled=hide.checked}hide.addEventListener("change",sync);sync();
+ $("fMsg").addEventListener("input",function(){$("c").textContent=this.value.length});
+ $("rc").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k,l=k==="*"?ALL:READY[k],v=l[Math.floor(Math.random()*l.length)];$("fMsg").value=v;$("c").textContent=v.length});
+ $("n3").addEventListener("click",function(){
+  var m=$("fMsg").value.trim();if(!m){$("fMsg").focus();return}
+  S.to=$("fTo").value.trim();S.m=m;S.hide=hide.checked;S.f=S.hide?"":$("fFrom").value.trim();
+  var d={to:S.to,m:S.m,f:S.f,o:S.o},url=base().split("?")[0]+"#t="+enc(d);
+  open("الشجرة جاهزة","ابعت الرابط لأي حد",'<div style="padding-top:40px">'+card(d,true)+'</div><div class="stack" style="margin-top:16px"><input class="linkbox" id="lk" readonly value="'+url+'"></div><div class="ok" id="ok" role="status"></div>',
+   '<a class="pill wa" target="_blank" rel="noopener" href="'+wa("عملتلك شجرة عليها رسالة\n"+url)+'">شاركها على واتساب</a><button class="pill ghost" id="cp" type="button">نسخ الرابط</button><a class="pill ghost" id="see" href="'+url+'">شوف الشجرة</a>',stepWrite);
+  $("cp").addEventListener("click",function(){var l=$("lk");l.select();copyText(l.value,function(){$("ok").textContent="تم نسخ الرابط"})});
+  $("see").addEventListener("click",function(e){e.preventDefault();close();location.hash=url.split("#")[1]});
+ });
+}
+function card(d,small){
+ var to=clip(d.to,40),fr=clip(d.f,40);
+ return '<div class="gcard'+(small?"":" rev")+'"><div class="orn">'+osvg(d.o)+'</div>'+(to?'<div class="l">إلى</div><div class="nm">'+esc(to)+'</div>':'')+'<div class="rule"></div><p class="msg">'+esc(clip(d.m,500))+'</p><div class="rule"></div>'+'<div class="fr">مع المحبة'+(fr?'<b>'+esc(fr)+'</b>':'')+'</div></div>';
+}
+/* ---------- main view ---------- */
+function showOn(id){var h=$("hang");h.innerHTML=osvg(id);h.classList.add("on")}
+function route(){
+ var m=location.hash.match(/^#t=([A-Za-z0-9_-]+)/),d=m&&dec(m[1]),T=$("tbx"),A=$("cta");
+ close();
+ if(d){
+  if(!O[d.o])d.o="ball";
+  var to=clip(d.to,40);
+  T.innerHTML='<div class="rev"><div class="small">رسالة على الشجرة</div><p class="big">'+(to?'<em>شجرة</em>'+esc(to):'شجرة رسالة')+'</p></div>';
+  A.innerHTML='<button class="pill" id="openm" type="button">افتح الرسالة</button><div class="chips"><a class="chip" id="mine" href="#">اعمل شجرتك</a></div>';
+  showOn(d.o);
+  $("openm").addEventListener("click",function(){open("رسالة ليك","",'<div style="padding-top:40px">'+card(d,false)+'</div>','<a class="pill wa" target="_blank" rel="noopener" href="'+wa("شوف الشجرة دي\n"+location.href)+'">شارك على واتساب</a><button class="pill ghost" id="cp2" type="button">نسخ الرابط</button><div class="ok" id="ok2" role="status"></div>',null);$("cp2").addEventListener("click",function(){copyText(location.href,function(){$("ok2").textContent="تم نسخ الرابط"})})});
+  $("mine").addEventListener("click",function(e){e.preventDefault();history.pushState(null,"",base());route()});
+  document.title="رسالة وصلتك";
+ }else{
+  S={to:"",m:"",f:"",o:"ball",hide:false};
+  T.innerHTML='<div class="rev"><div class="small">كريسماس ٢٠٢٦</div><p class="big">اكتب رسالتك</p><p class="sub">على شجرة مضيئة، وابعتها برابط</p></div>';
+  A.innerHTML='<button class="pill" id="start" type="button">ابدأ</button>';
+  $("hang").classList.remove("on");
+  $("start").addEventListener("click",stepPick);
+  document.title="شجرة رسالة";
+ }
+}
+$("bShare").addEventListener("click",function(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else{copyText(u,function(){})}});
+addEventListener("hashchange",route);
+/* ---------- parallax ---------- */
+var tb=$("tb");
+addEventListener("pointermove",function(e){var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);tb.style.transform="translate3d("+(x*-8)+"px,"+(y*-6)+"px,0)"},{passive:true});
+/* ---------- gold dust + soft snow ---------- */
+var rm=matchMedia("(prefers-reduced-motion: reduce)"),cv=$("fx"),cx=cv.getContext("2d"),W,H,P=[],raf,t=0;
+function size(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+function init(){P=[];var n=W<500?46:80;for(var i=0;i<n;i++){var g=i%3===0;P.push({x:Math.random()*W,y:Math.random()*H,r:g?Math.random()*2.2+1.2:Math.random()*1.5+.4,v:g?-(Math.random()*.18+.05):(Math.random()*.3+.12),d:Math.random()*6,g:g,p:Math.random()*6})}}
+function tick(){t+=.01;cx.clearRect(0,0,W,H);
+ for(var i=0;i<P.length;i++){var f=P[i];f.y+=f.v;f.x+=Math.sin(t*.7+f.d)*.18;if(f.y>H+6)f.y=-6;if(f.y<-6)f.y=H+6;
+  if(f.g){var a=.25+.55*Math.abs(Math.sin(t*1.2+f.p));var gr=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*4);gr.addColorStop(0,"rgba(255,226,150,"+a+")");gr.addColorStop(1,"rgba(255,210,120,0)");cx.fillStyle=gr;cx.beginPath();cx.arc(f.x,f.y,f.r*4,0,6.283);cx.fill()}
+  else{cx.fillStyle="rgba(255,250,238,"+(.22+.25*Math.sin(t+f.p))+")";cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}}
  raf=requestAnimationFrame(tick)}
 function start(){cancelAnimationFrame(raf);if(rm.matches)return;size();init();tick()}
-addEventListener("resize",start);document.addEventListener("visibilitychange",function(){document.hidden?cancelAnimationFrame(raf):start()});
-if(rm.addEventListener)rm.addEventListener("change",start);start();
+addEventListener("resize",start);document.addEventListener("visibilitychange",function(){document.hidden?cancelAnimationFrame(raf):start()});start();
+route();
 })();
 </script>
 </body>
