@@ -143,6 +143,11 @@ textarea.fld{min-height:150px;resize:none;font-family:Amiri,"Noto Naskh Arabic",
 .thx{text-align:center;padding:10px 0}.thx img{width:96px;filter:drop-shadow(0 0 16px #ffd98a)}.thx h3{font-family:Amiri,serif;color:var(--gold);font-size:1.5rem;margin:8px 0}.thx p{opacity:.8;line-height:1.8}
 .sfoot .pill+.pill{margin-top:8px}
 .big{font-size:2.1rem}.titlebox{min-height:86px}
+.lockpill{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto 0;padding:9px 14px;border-radius:18px;border:1px solid #e9cf9355;background:#00000030;font-size:.82rem;color:var(--gold)}.lockpill svg,.lockcard svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.8}.lockpill b{font-weight:600;color:#fff;direction:rtl;font-size:.82rem}
+.lockcard{text-align:center;border:1px solid #e9cf9366;border-radius:22px;padding:18px 12px;margin-bottom:12px;background:radial-gradient(circle at 50% 0,#e9cf9322,transparent 70%),#ffffff08}.lockcard svg{width:34px;height:34px;filter:drop-shadow(0 0 10px #ffd98a88)}.lockcard h3{font-family:Amiri,serif;color:var(--gold);margin:6px 0;font-size:1.4rem}.lockcard p{margin:0 0 8px;font-size:.88rem;opacity:.8}.lockcard .cd{font-size:1.15rem;font-weight:600;color:#fff}
+.lk2{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.8;flex:none;margin-inline-start:auto}
+.pbig .glow img{width:78px;filter:drop-shadow(0 0 10px #ffd98a) drop-shadow(0 0 26px #ffd98a99)}.price{margin-top:6px}
+.big{font-size:1.9rem}
 </style>
 </head>
 <body>
@@ -182,13 +187,17 @@ function openSheet(title,sub,body,foot){$('sTitle').textContent=title;$('sSub').
 function closeSheet(){$('back').classList.remove('on');$('sheet').classList.remove('on')}
 $('back').onclick=closeSheet;$('sClose').onclick=closeSheet;
 const url=id=>location.origin+location.pathname+'#/t/'+id;
-let T=null,G=[],timer=null;
+let T=null,G=[],timer=null,OPEN=Date.parse('2026-12-31T22:00:00Z'),SKEW=0,cdt=null;
+const now=()=>Date.now()+SKEW,locked=()=>now()<OPEN;
+function cdText(){let d=Math.max(0,OPEN-now()),D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);return D+' يوم  '+H+' ساعة  '+M+' دقيقة  '+S+' ثانية'}
+function tick(){document.querySelectorAll('.cd').forEach(e=>e.textContent=cdText());if(!locked()&&T&&window._wasLocked){window._wasLocked=0;load(T.id,true)}}
+setInterval(tick,1000);
 const SLOTS=[[50,27],[41,37],[59,37],[33,47],[50,46],[67,47],[28,57],[41,56],[59,56],[72,57],[24,67],[37,66],[50,66],[63,66],[76,67],[22,77],[35,76],[48,76],[61,76],[78,77]];
 function paintTree(){document.querySelectorAll('.hang').forEach(e=>e.remove());const tb=$('tb');G.forEach((g,i)=>{const s=SLOTS[i%SLOTS.length],d=Math.floor(i/SLOTS.length);const h=document.createElement('div');h.className='hang'+(isPro(g.ornament)?' pr':'');h.style.setProperty('--x',(s[0]-6+d*2)+'%');h.style.setProperty('--y',(s[1]+d*2.5)+'%');h.style.animationDelay=(-(i%7)*.7)+'s';h.innerHTML='<img src="'+(ORN[g.ornament]||ORN.ball)+'" alt="">';tb.appendChild(h)})}
-function head(){const t=T;$('tSmall').textContent=t.owner_name?('هدايا '+t.owner_name):'';$('tBig').innerHTML=(t.emoji?'<em>'+esc(t.emoji)+'</em>':'')+esc(t.title||('شجرة '+(t.owner_name||'')));$('tSub').textContent=G.length?(G.length+' هدية على الشجرة'):'لسه مفيش هدايا، كن أول واحد'}
-function ctaOwner(){$('cta').innerHTML='<button class="pill" id="aShare">شارك شجرتك</button><div class="two"><button class="pill ghost" id="aList">الهدايا ('+G.length+')</button><button class="pill ghost" id="aEdit">تعديل</button><button class="pill ghost" id="aDl">صورة</button></div>';$('aShare').onclick=shareSheet;$('aList').onclick=listSheet;$('aEdit').onclick=()=>formSheet(true);$('aDl').onclick=download}
+function head(){const t=T;$('tSmall').textContent=t.owner_name?('هدايا '+t.owner_name):'';$('tBig').innerHTML=(t.emoji?'<em>'+esc(t.emoji)+'</em>':'')+esc(t.title||('شجرة '+(t.owner_name||'')));$('tSub').innerHTML=(G.length?(G.length+' هدية على الشجرة'):'لسه مفيش هدايا، كن أول واحد')+(locked()?'<div class="lockpill"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>الرسائل تفتح رأس السنة</span><b class="cd">'+cdText()+'</b></div>':'');window._wasLocked=locked()?1:0}
+function ctaOwner(){$('cta').innerHTML='<button class="pill" id="aShare">شارك شجرتك</button><div class="two"><button class="pill ghost" id="aList">الهدايا ('+G.length+')</button><button class="pill ghost" id="aEdit">تعديل</button><button class="pill ghost" id="aDl">صورة</button></div><button class="pill ghost" id="aGift" style="padding:11px">اترك هدية على شجرتك</button>';$('aGift').onclick=giftSheet;$('aShare').onclick=shareSheet;$('aList').onclick=listSheet;$('aEdit').onclick=()=>formSheet(true);$('aDl').onclick=download}
 function ctaVisitor(){$('cta').innerHTML='<button class="pill" id="aGift">اترك هدية</button><div class="two"><button class="pill ghost" id="aList">الهدايا ('+G.length+')</button><button class="pill ghost" id="aMake">اعمل شجرتك</button><button class="pill ghost" id="aDl">صورة</button></div>';$('aGift').onclick=giftSheet;$('aList').onclick=listSheet;$('aMake').onclick=()=>formSheet(false);$('aDl').onclick=download}
-async function load(id,quiet){try{const t=await sb('xt_trees?id=eq.'+encodeURIComponent(id)+'&select=*');if(!t||!t.length){if(!quiet)notFound();return}T=t[0];G=await sb('xt_gifts?tree_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&select=*');head();paintTree();if(myKey(id)){ctaOwner()}else ctaVisitor()}catch(e){if(!quiet){$('tBig').textContent='مشكلة في الاتصال';$('tSub').textContent='جرب تاني كمان شوية'}}}
+async function load(id,quiet){try{const t=await sb('xt_trees?id=eq.'+encodeURIComponent(id)+'&select=id,owner_name,title,emoji,ornament,created_at');if(!t||!t.length){if(!quiet)notFound();return}T=t[0];G=await sb('rpc/xt_get_gifts',{method:'POST',body:JSON.stringify({p_tree:id,p_key:myKey(id)||''})});if(G.length){OPEN=Date.parse(G[0].open_at);SKEW=Date.parse(G[0].server_now)-Date.now()}head();paintTree();if(myKey(id)){ctaOwner()}else ctaVisitor()}catch(e){if(!quiet){$('tBig').textContent='مشكلة في الاتصال';$('tSub').textContent='جرب تاني كمان شوية'}}}
 function notFound(){$('tSmall').textContent='';$('tBig').textContent='الشجرة دي مش موجودة';$('tSub').textContent='تأكد من الرابط';ctaHome()}
 function ctaHome(){$('cta').innerHTML='<button class="pill" id="aMake">اعمل شجرتك</button>';$('aMake').onclick=()=>formSheet(false)}
 function route(){clearInterval(timer);closeSheet();const m=location.hash.match(/^#\/t\/([A-Za-z0-9]+)/);if(m){document.title='شجرة الهدايا';load(m[1]);timer=setInterval(()=>{if(!$('sheet').classList.contains('on'))load(m[1],true)},20000);return}
@@ -212,8 +221,10 @@ function shareSheet(){const u=url(T.id),txt='🎄 '+(T.title||'شجرتي')+'\n�
  openSheet('شجرتك جاهزة','شاركها مع أصحابك وخليهم يسيبوا لك هدايا','<div class="stack"><input class="linkbox" id="lnk" readonly value="'+esc(u)+'"><div class="ok" id="cp"></div></div>','<a class="pill wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">شارك على واتساب</a><button class="pill ghost" id="cpb">انسخ الرابط</button>');
  $('cpb').onclick=async()=>{try{await navigator.clipboard.writeText(u)}catch(e){$('lnk').select();document.execCommand('copy')}$('cp').textContent='اتنسخ الرابط'}}
 /* list */
-function listSheet(){const own=T&&myKey(T.id);const rows=G.slice().reverse().map(g=>'<div class="lrow"><img src="'+(ORN[g.ornament]||ORN.ball)+'" alt=""><div><b>'+esc(g.name||'مجهول')+'</b><span>'+(own?esc(g.message):'سابها على الشجرة')+'</span></div></div>').join('')||'<p class="hint">لسه مفيش هدايا</p>';
- openSheet('مين سابوا هدايا',G.length+' هدية',rows,'')}
+function listSheet(){const own=T&&myKey(T.id);const L=locked();
+ const rows=G.slice().reverse().map(g=>'<div class="lrow"><img src="'+(ORN[g.ornament]||ORN.ball)+'" alt=""><div><b>'+esc(g.name||'مجهول')+'</b><span>'+(g.message?esc(g.message):(L?'رسالة مقفولة لحد رأس السنة':'سابها على الشجرة'))+'</span></div>'+(L?'<svg class="lk2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':'')+'</div>').join('')||'<p class="hint">لسه مفيش هدايا</p>';
+ const top=L?'<div class="lockcard"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>الرسائل مقفولة</h3><p>هتفتح 1 يناير 2027 الساعة 12 بالليل بتوقيت القاهرة</p><div class="cd">'+cdText()+'</div></div>':'';
+ openSheet('الهدايا',G.length+' هدية',top+rows,'')}
 /* gift */
 let sel='ball';
 function tiles(){return FREE.map(p=>'<button type="button" class="tile'+(p[0]==sel?' sel':'')+'" data-o="'+p[0]+'"><img class="o" src="'+ORN[p[0]]+'" alt="'+p[1]+'"></button>').join('')}
@@ -225,11 +236,11 @@ function giftSheet(){sel='ball';
  $('gF').onclick=pick;$('gP').onclick=pick;$('gMsg').oninput=()=>$('gC').textContent=$('gMsg').value.length;
  $('gGo').onclick=async()=>{const name=$('gName').value.trim(),msg=$('gMsg').value.trim();if(!name){$('gErr').textContent='اكتب اسمك';return}if(!msg){$('gErr').textContent='اكتب رسالة';return}
   $('gGo').disabled=true;$('gGo').textContent='بيتبعت...';
-  try{await sb('xt_gifts',{method:'POST',body:JSON.stringify({tree_id:T.id,name,message:msg,ornament:sel})});G.push({name,message:msg,ornament:sel});head();paintTree();thanks()}catch(e){$('gErr').textContent='حصلت مشكلة، جرب تاني';$('gGo').disabled=false;$('gGo').textContent='إرسال الهدية'}}}
+  try{await sb('xt_gifts',{method:'POST',body:JSON.stringify({tree_id:T.id,name,message:msg,ornament:sel})});G.push({name,message:msg,ornament:sel});head();paintTree();(myKey(T.id)?ctaOwner:ctaVisitor)();thanks()}catch(e){$('gErr').textContent='حصلت مشكلة، جرب تاني';$('gGo').disabled=false;$('gGo').textContent='إرسال الهدية'}}}
 function thanks(){openSheet('وصلت هديتك','','<div class="thx"><img src="'+ORN[sel]+'" alt=""><h3>الهدية اتعلقت على الشجرة</h3><p>دورك الآن! اعمل شجرتك وخلي أصحابك يسيبوا لك هدايا كمان.</p></div>','<button class="pill" id="tMake">اعمل شجرتك</button><button class="pill ghost" id="tSee">شوف الشجرة</button>');$('tMake').onclick=()=>formSheet(false);$('tSee').onclick=closeSheet}
 /* pay */
 function paySheet(o){const pr=PRICE(o),nm=NAME(o);const msg='عايز زينة '+nm+' ('+pr+' '+C.CURRENCY+') لشجرة الهدايا';
- openSheet(nm,'زينة مميزة','<div class="pbig"><div class="glow"><img src="'+ORN[o]+'" alt=""></div></div><div class="price">'+pr+' <small>'+C.CURRENCY+'</small></div><ul class="steps"><li><b>١</b><span>حوّل المبلغ على انستا باي للرقم ده</span></li><li><b>٢</b><span>ابعت سكرين التحويل على واتساب</span></li><li><b>٣</b><span>هنفعّل لك الزينة ونرد عليك</span></li></ul><div class="numbox"><div><div class="l">انستا باي</div><div class="n">'+esc(C.INSTAPAY_NUMBER)+'</div></div><button id="cpn">نسخ</button></div>','<a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/'+C.WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg)+'">ابعت على واتساب</a><button class="pill ghost" id="pBack">رجوع</button>');
+ openSheet(nm,'زينة مميزة','<div class="pbig"><div class="glow"><img src="'+ORN[o]+'" alt=""></div></div><div class="price">'+pr+' <small>'+C.CURRENCY+'</small></div><ul class="steps"><li><b>١</b><span>حوّل المبلغ على انستا باي للرقم ده</span></li><li><b>٢</b><span>ابعت سكرين التحويل على واتساب</span></li><li><b>٣</b><span>هنفعّل لك الزينة ونرد عليك</span></li></ul><div class="numbox"><div><div class="l">انستا باي:</div><div class="n">'+esc(C.INSTAPAY_NUMBER)+'</div></div><button id="cpn">نسخ</button></div>','<a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/'+C.WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg)+'">ابعت على واتساب</a><button class="pill ghost" id="pBack">رجوع</button>');
  $('cpn').onclick=async()=>{try{await navigator.clipboard.writeText(C.INSTAPAY_NUMBER)}catch(e){}$('cpn').textContent='اتنسخ'};$('pBack').onclick=giftSheet}
 /* download */
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
