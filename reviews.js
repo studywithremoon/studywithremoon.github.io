@@ -24,9 +24,9 @@
   }
 
   var css = ''
-    + '[data-reviews]{direction:rtl;margin:34px auto 0;max-width:760px;padding:0 16px;font-family:inherit;color:inherit}'
+    + '[data-reviews]{direction:rtl;margin:34px auto 0;max-width:760px;padding:0 16px 10px;font-family:inherit;color:inherit}'
     + '[data-reviews] .rv-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid rgba(180,160,90,.28);padding-top:20px}'
-    + '[data-reviews] h2{margin:0;font-size:19px;font-weight:800}'
+    + '[data-reviews] h2{margin:0;font-size:19px;font-weight:800;text-decoration:none;border:0;padding:0;line-height:1.5}'
     + '[data-reviews] .rv-sub{margin:6px 0 0;font-size:13.5px;opacity:.72;line-height:1.8}'
     + '[data-reviews] .rv-avg{font-size:14px;opacity:.85}'
     + '[data-reviews] .rv-avg b{color:#d4af37;font-weight:800}'
