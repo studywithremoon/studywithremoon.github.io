@@ -19,6 +19,12 @@ h1{font-size:clamp(22px,4.6vw,30px);margin:0 0 6px;font-weight:800}
 select{font:inherit;font-size:14px;padding:9px 12px;border-radius:11px;background:#14161c;color:inherit;border:1px solid rgba(212,175,55,.4)}
 .tot{font-size:13.5px;opacity:.8}
 .tot b{color:var(--gold)}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin:0 0 20px}
+.scard{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.18);border-radius:12px;padding:10px 12px}
+.scard .sn{font-size:12.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.scard .sa{font-size:14px;margin-top:3px}
+.scard .sa b{color:var(--gold)}
+.scard .sc{font-size:11.5px;opacity:.6;margin-top:2px}
 .list{display:grid;gap:11px}
 .card{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px 16px}
 .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.92}
@@ -38,8 +44,9 @@ footer a{color:inherit}
 <p class="sub">كل رأي هنا منشور بعد المراجعة. اختار موقع من الفلتر تشوف آراءه.</p>
 <div class="bar">
   <select id="f" aria-label="اختار الموقع"><option value="">كل المواقع</option></select>
-  <span class="tot" id="tot"></span>
+  <span class="tot" id="overall"></span><span class="tot" id="tot"></span>
 </div>
+<div class="sites" id="sites"></div>
 <div class="list" id="list"></div>
 <div class="empty" id="empty" hidden>لسه مفيش آراء منشورة. أول رأي يوصل هينشر هنا بعد المراجعة.</div>
 <footer>إعداد <b dir="ltr">Remoon Esam</b> · <a href="/">الموقع الرئيسي</a> · <a href="/sites/">كل المواقع</a> · © 2026 Remoon Esam. كل الحقوق محفوظة.</footer>
@@ -47,8 +54,9 @@ footer a{color:inherit}
 <script>
 (function(){
   var KEY='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
-  var API='https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1/rpc/rv_public';
-  var SITES=['studywithremoon.github.io','sites','work','all-work','contact','faq','en','cv','term1','tree','status','awwal-fani','pf','demo-cafe','demo-clothing','demo-pharmacy','demo-realestate','demo-premium','demo-barber','demo-clinic','demo-restaurant','demo-accessories','youth-meeting','codewithremoon','d-1d1a6a'];
+  var BASE='https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1/rpc/';
+  var API=BASE+'rv_public', STATS=BASE+'rv_rating_stats';
+  var SITES=['studywithremoon.github.io','sites','work','all-work','contact','faq','en','cv','term1','tree','status','awwal-fani','pf','demo-cafe','demo-clothing','demo-pharmacy','demo-realestate','demo-premium','demo-barber','demo-clinic','demo-restaurant','demo-accessories','youth-meeting','codewithremoon','d-1d1a6a','rafeeq','giftree.pages.dev'];
   var all=[];
   function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return s}
   function when(iso){try{var d=new Date(iso);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}catch(e){return ''}}
@@ -72,6 +80,24 @@ footer a{color:inherit}
       list.appendChild(d);
     }
   }
+  function starRow(avg){var full=Math.round(avg);return stars(full)}
+  function loadStats(){
+    fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:'all'})})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d&&d.count>0){document.getElementById('overall').innerHTML='· المتوسط العام <b>'+(Math.round(d.avg*10)/10)+'</b> من 5 · '+d.count+' تقييم';}
+      }).catch(function(){});
+    var box=document.getElementById('sites');
+    SITES.forEach(function(site){
+      fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:site})})
+        .then(function(r){return r.json()}).then(function(d){
+          if(!d||!d.count)return;
+          var el=document.createElement('div');el.className='scard';
+          el.innerHTML='<div class="sn">'+esc(site)+'</div><div class="sa">'+starRow(d.avg)+' <b>'+(Math.round(d.avg*10)/10)+'</b></div><div class="sc">'+d.count+' مقيّم</div>';
+          box.appendChild(el);
+        }).catch(function(){});
+    });
+  }
+  loadStats();
   document.getElementById('f').addEventListener('change',render);
   var sel=document.getElementById('f');
   for(var s=0;s<SITES.length;s++){var o=document.createElement('option');o.value=SITES[s];o.textContent=SITES[s];sel.appendChild(o)}
