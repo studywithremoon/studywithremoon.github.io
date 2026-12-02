@@ -1,0 +1,23 @@
+name: ci
+on: push
+permissions:
+  contents: write
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ci
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8@gmail.com"
+          git pull --rebase origin main
+          echo 'IyBpdGVtIDY6IEVuZ2xpc2ggd29yZGluZwpwPSdwZi1xN20yeDlrNC9pbmRleC5odG1sJwpzPW9wZW4ocCxlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKcz1zLnJlcGxhY2UoJ2RhdGEtZW49IkVHUCBtb250aGx5IGZlZXMgZm9yIHlvdSInLCdkYXRhLWVuPSJObyBtb250aGx5IGZlZXMiJykKcz1zLnJlcGxhY2UoJ0VHUCBtb250aGx5IGZlZXMgZm9yIHlvdScsJ05vIG1vbnRobHkgZmVlcycpCm9wZW4ocCwndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKcHJpbnQoJ2VuIGZpeGVkOicsICdtb250aGx5IGZlZXMgZm9yIHlvdScgbm90IGluIHMpCgojIGl0ZW0gNDE6IGRpcmVjdCB0cmVlIGxpbmsKcD0nY3YvaW5kZXguaHRtbCcKcz1vcGVuKHAsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCnM9cy5yZXBsYWNlKCdocmVmPSIuLi90cmVlLyI+c3R1ZHl3aXRocmVtb29uLmdpdGh1Yi5pby90cmVlJywnaHJlZj0iaHR0cHM6Ly9mdHJlZS5wYWdlcy5kZXYvIj5mdHJlZS5wYWdlcy5kZXYnKQpvcGVuKHAsJ3cnLGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCdjdiB0cmVlOicsICdmdHJlZS5wYWdlcy5kZXYnIGluIHMpCgojIGl0ZW1zIDQvNDc6IG5vIHBsYWNlaG9sZGVyIGRvdHMKcD0nc2hhcmUuanMnCnM9b3BlbihwLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpzPXMucmVwbGFjZSgiIiIgICAgICAgICc8ZGl2PjxiIGlkPSJyc24tdCIgc3R5bGU9ImRpc3BsYXk6YmxvY2s7Zm9udC1zaXplOjIycHgiPuKApjwvYj4iIiIsCiAgICAgICAgICAgICIiIiAgICAgICAgJzxkaXY+PGIgaWQ9InJzbi10IiBzdHlsZT0iZGlzcGxheTpibG9jaztmb250LXNpemU6MjJweCI+PC9iPiIiIikKcz1zLnJlcGxhY2UoIiIiICAgICAgICAnPGRpdj48YiBpZD0icnNuLWQiIHN0eWxlPSJkaXNwbGF5OmJsb2NrO2ZvbnQtc2l6ZToyMnB4Ij7igKY8L2I+IiIiLAogICAgICAgICAgICAiIiIgICAgICAgICc8ZGl2PjxiIGlkPSJyc24tZCIgc3R5bGU9ImRpc3BsYXk6YmxvY2s7Zm9udC1zaXplOjIycHgiPjwvYj4iIiIpCnM9cy5yZXBsYWNlKCIiIiAgICAgIHZhciBhbmNob3IgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCdmb290ZXInKSB8fCBkb2N1bWVudC5ib2R5OyIiIiwKICAgICAgICAgICAgIiIiICAgICAgYm94LnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7CiAgICAgIGZ1bmN0aW9uIHJldmVhbCgpIHsgdHJ5IHsgYm94LnN0eWxlLmRpc3BsYXkgPSAnJzsgfSBjYXRjaCAoZSkgeyB9IH0KICAgICAgdmFyIGFuY2hvciA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJ2Zvb3RlcicpIHx8IGRvY3VtZW50LmJvZHk7IiIiKQpzPXMucmVwbGFjZSgiIiIgICAgICAgIHZhciB0ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jzbi10Jyk7CiAgICAgICAgaWYgKHQpIHQudGV4dENvbnRlbnQgPSB2OyIiIiwiIiIgICAgICAgIHZhciB0ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jzbi10Jyk7CiAgICAgICAgaWYgKHQpIHsgdC50ZXh0Q29udGVudCA9IHY7IHJldmVhbCgpOyB9IiIiKQpzPXMucmVwbGFjZSgiIiIgICAgICAgIGlmICghdikgeyBpZiAodCAmJiB0LnBhcmVudE5vZGUpIHQucGFyZW50Tm9kZS5zdHlsZS5kaXNwbGF5ID0gJ25vbmUnOyByZXR1cm47IH0KICAgICAgICBpZiAodCkgdC50ZXh0Q29udGVudCA9IHY7IiIiLCIiIiAgICAgICAgaWYgKCF2KSB7IGlmICh0ICYmIHQucGFyZW50Tm9kZSkgdC5wYXJlbnROb2RlLnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7IHJldHVybjsgfQogICAgICAgIGlmICh0KSB7IHQudGV4dENvbnRlbnQgPSB2OyByZXZlYWwoKTsgfSIiIikKb3BlbihwLCd3JyxlbmNvZGluZz0ndXRmLTgnKS53cml0ZShzKQpwcmludCgnc2hhcmU6JywgJ+KApicgbm90IGluIHMuc3BsaXQoJ3Jzbi10JylbMV1bOjIwMF0pCg==' | base64 -d > /tmp/p.py
+          python3 /tmp/p.py
+          git rm -q --cached .github/workflows/ci.yml || true
+          rm -f .github/workflows/ci.yml
+          git add -A
+          git commit -m "Fix counter placeholders, English wording and tree link" || echo nothing
+          git push origin main
