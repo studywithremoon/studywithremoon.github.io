@@ -242,6 +242,16 @@ body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opaci
 .stackLine{margin-top:26px;color:var(--mut);line-height:1.9}
 .waFix{position:fixed;inset-inline-start:16px;bottom:16px;z-index:50;display:none;padding:13px 20px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b0910;font-weight:600;text-decoration:none;box-shadow:0 10px 30px #0008}
 @media(max-width:760px){.why{grid-template-columns:1fr}.waFix{display:inline-flex}}
+
+.sprog{position:fixed;top:0;inset-inline-start:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:60;pointer-events:none}
+html[dir=rtl] .sprog{transform-origin:right}
+::selection{background:#c9a96155;color:#fff}
+.wc,.why div,.st,.s{position:relative}
+.wc:after,.why div:after,.st:after,.s:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),#c9a9611f,transparent 60%)}
+.wc:hover:after,.why div:hover:after,.st:hover:after,.s:hover:after{opacity:1}
+.faq summary:hover{color:var(--gold2)}.faq details[open]{border-color:#c9a9614d}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.sprog{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام",
@@ -557,6 +567,13 @@ function kick(){ if(started) return; started=true;
   if("requestIdleCallback" in window) requestIdleCallback(boot,{timeout:1500}); else setTimeout(boot,400);
 }
 if(document.readyState==="complete") kick(); else addEventListener("load",kick,{once:true});
+</script>
+<script>
+(function(){var b=document.createElement('div');b.className='sprog';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
+var t=0;function u(){t=0;var m=document.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u();
+if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.wc,.why div,.st,.s');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+})();
 </script>
 </body>
 </html>
