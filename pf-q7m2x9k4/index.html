@@ -250,15 +250,9 @@ body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opaci
 .waFix{position:fixed;inset-inline-start:16px;bottom:16px;z-index:50;display:none;padding:13px 20px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b0910;font-weight:600;text-decoration:none;box-shadow:0 10px 30px #0008}
 @media(max-width:760px){.why{grid-template-columns:1fr}.waFix{display:inline-flex}}
 
-.sprog{position:fixed;top:0;inset-inline-start:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:60;pointer-events:none}
-html[dir=rtl] .sprog{transform-origin:right}
-::selection{background:#c9a96155;color:#fff}
-.wc,.why div,.st,.s{position:relative}
-.wc:after,.why div:after,.st:after,.s:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),#c9a9611f,transparent 60%)}
-.wc:hover:after,.why div:hover:after,.st:hover:after,.s:hover:after{opacity:1}
 .faq summary:hover{color:var(--gold2)}.faq details[open]{border-color:#c9a9614d}
 a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sprog{display:none}}
+@media(prefers-reduced-motion:reduce){}
 
 /* v3 */
 .wc .im{aspect-ratio:13/10}
@@ -290,13 +284,13 @@ footer .f1,footer .f2{display:block;margin-top:6px}footer .f2 a{margin:0 8px;dis
 .who{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px;max-width:62ch}
 .who p{margin:0;font-size:16.5px;line-height:2;color:#d8d0c4}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chips span{border:1px solid #ffffff1c;border-radius:100px;padding:10px 16px;font-size:14px;color:var(--gold2);background:#ffffff06}
+.chips span{border:1px solid #ffffff1c;border-radius:100px;padding:10px 16px;font-size:14px;color:var(--gold2);}
 .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}
 .demos a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:15px;transition:border-color .2s,transform .2s}
 .demos a:hover{border-color:#c9a9614d;transform:translateY(-2px)}
 .demos a:after{content:"↗";color:var(--gold)}
 html[dir=rtl] .demos a:after{content:"↖"}
-.band{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 26px;border:1px solid #c9a96133;border-radius:var(--r);background:linear-gradient(135deg,#c9a9610f,transparent)}
+.band{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 26px;border:1px solid #c9a96133;border-radius:var(--r);background:transparent}
 .band p{margin:0;font-size:17px;color:#e8e0d4}
 .prep{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-width:60ch}
 .prep li{padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#d8d0c4;line-height:1.8}
@@ -659,13 +653,6 @@ function kick(){ if(started) return; started=true;
   if("requestIdleCallback" in window) requestIdleCallback(boot,{timeout:1500}); else setTimeout(boot,400);
 }
 if(document.readyState==="complete") kick(); else addEventListener("load",kick,{once:true});
-</script>
-<script>
-(function(){var b=document.createElement('div');b.className='sprog';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
-var t=0;function u(){t=0;var m=document.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
-addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u();
-if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.wc,.why div,.st,.s');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
-})();
 </script>
 <script>
 (function(){
