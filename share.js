@@ -151,14 +151,14 @@
         "font:14px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif;color:inherit");
       box.innerHTML = '<div style="font-size:12px;opacity:.7;margin-bottom:6px">أرقام الموقع</div>' +
         '<div style="display:flex;justify-content:center;gap:26px;flex-wrap:wrap">' +
-        '<div><b id="rsn-t" style="display:block;font-size:22px">…</b><span style="font-size:11.5px;opacity:.7">إجمالي الزيارات</span></div>' +
+        '<div><b id="rsn-t" style="display:block;font-size:22px">…</b><span style="font-size:11.5px;opacity:.7">زيارات المواقع</span></div>' +
         '<div><b id="rsn-d" style="display:block;font-size:22px">…</b><span style="font-size:11.5px;opacity:.7">زوار النهارده</span></div>' +
         '</div>';
       var anchor = document.querySelector('footer') || document.body;
       try { anchor.parentNode.insertBefore(box, anchor.nextSibling); } catch (e) { document.body.appendChild(box); }
       var failed = 0;
       function drop() { try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e) { } }
-      num('https://studywithremoon.goatcounter.com', '/' + s + '/', function (v) {
+      num('https://studywithremoon.goatcounter.com', 'TOTAL', function (v) {
         if (v === null) { failed++; if (failed > 1) drop(); return; }
         var t = document.getElementById('rsn-t');
         if (t) t.textContent = v;
@@ -166,6 +166,7 @@
       num('https://studywithremoon.goatcounter.com', '/' + s + '/d/' + today, function (v) {
         if (v === null) { failed++; if (failed > 1) drop(); return; }
         var t = document.getElementById('rsn-d');
+        if (!v) { if (t && t.parentNode) t.parentNode.style.display = 'none'; return; }
         if (t) t.textContent = v;
       });
     }
