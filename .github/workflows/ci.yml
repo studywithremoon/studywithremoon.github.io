@@ -1,0 +1,23 @@
+name: ci
+on: push
+permissions:
+  contents: write
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ci
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8@gmail.com"
+          git pull --rebase origin main
+          echo 'Y2ggPSBbXQpwID0gJ3BmLXE3bTJ4OWs0L2luZGV4Lmh0bWwnCnMgPSBvcGVuKHAsIGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQoKZm9yIG51bSBpbiAoJzE1MDAnLCAnMzAwMCcsICc1MDAwJyk6CiAgICBvbGQgPSAnPGRpdiBjbGFzcz0iYW10Ij4nICsgbnVtICsgJyA8c3BhbiBkYXRhLWFyPSLYrNmG2YrZhyIgZGF0YS1lbj0iRUdQIj7YrNmG2YrZhzwvc3Bhbj48L2Rpdj4nCiAgICBuZXcgPSAnPGRpdiBjbGFzcz0iYW10IiBkYXRhLWFyPSLYrdiz2Kgg2KfZhNit2KzZhSIgZGF0YS1lbj0iRGVwZW5kcyBvbiB0aGUgc2l6ZSI+2K3Ys9ioINin2YTYrdis2YU8L2Rpdj4nCiAgICBpZiBvbGQgaW4gczoKICAgICAgICBzID0gcy5yZXBsYWNlKG9sZCwgbmV3LCAxKQogICAgICAgIGNoLmFwcGVuZCgncHJpY2UgJXMgcmVtb3ZlZCcgJSBudW0pCgpub3RlID0gKCc8ZGl2IGNsYXNzPSJwbm90ZSIgZGF0YS1hcj0i2KfZhNiz2LnYsSDYqNmK2KrYrdiv2K8g2K3Ys9ioINi52K/YryDYp9mE2LXZgdit2KfYqiDZiNin2YTZhdit2KrZiNmJ2Iwg2YjYqNiq2LnYsdmB2Ycg2KjYp9mE2YPYp9mF2YQg2YLYqNmEINmF2Kcg2YbYqNiv2KMuIiAnCiAgICAgICAgJ2RhdGEtZW49IlRoZSBwcmljZSBkZXBlbmRzIG9uIHRoZSBudW1iZXIgb2YgcGFnZXMgYW5kIHRoZSBjb250ZW50LCBhbmQgeW91IGtub3cgaXQgaW4gZnVsbCBiZWZvcmUgd2Ugc3RhcnQuIj4nCiAgICAgICAgJ9in2YTYs9i52LEg2KjZitiq2K3Yr9ivINit2LPYqCDYudiv2K8g2KfZhNi12YHYrdin2Kog2YjYp9mE2YXYrdiq2YjZidiMINmI2KjYqti52LHZgdmHINio2KfZhNmD2KfZhdmEINmC2KjZhCDZhdinINmG2KjYr9ijLjwvZGl2PicpCmlmICdwbm90ZScgbm90IGluIHM6CiAgICBzID0gcy5yZXBsYWNlKCc8L2Rpdj48L2Rpdj48L3NlY3Rpb24+PHNlY3Rpb24gaWQ9ImNvbnRhY3QiJywKICAgICAgICAgICAgICAgICAgJzwvZGl2PjwvZGl2PicgKyBub3RlICsgJzwvc2VjdGlvbj48c2VjdGlvbiBpZD0iY29udGFjdCInLCAxKQogICAgcyA9IHMucmVwbGFjZSgnI3ByaWNpbmcgLnBjYXJkLm1pZHtib3JkZXItY29sb3I6I2Q0YWYzN30nLAogICAgICAgICAgICAgICAgICAnI3ByaWNpbmcgLnBjYXJkLm1pZHtib3JkZXItY29sb3I6I2Q0YWYzN30nCiAgICAgICAgICAgICAgICAgICcjcHJpY2luZyAucG5vdGV7bWF4LXdpZHRoOjc2MHB4O21hcmdpbjoxNnB4IGF1dG8gMDt0ZXh0LWFsaWduOmNlbnRlcjtmb250LXNpemU6MTRweDtvcGFjaXR5Oi43NTtsaW5lLWhlaWdodDoxLjl9JywKICAgICAgICAgICAgICAgICAgMSkKICAgIGNoLmFwcGVuZCgncHJpY2luZyBub3RlIGFkZGVkJykKCm9wZW4ocCwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZShzKQpwcmludCgnY2hhbmdlczonLCBjaCkK' | base64 -d > /tmp/p.py
+          python3 /tmp/p.py
+          git rm -q --cached .github/workflows/ci.yml || true
+          rm -f .github/workflows/ci.yml
+          git add -A
+          git commit -m "Price by size instead of fixed numbers" || echo nothing
+          git push origin main
