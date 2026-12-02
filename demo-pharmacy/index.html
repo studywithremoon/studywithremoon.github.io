@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; object-src 'none'; base-uri 'self'; connect-src 'self' https://studywithremoon.goatcounter.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; object-src 'none'; base-uri 'self'">
 
 
 
@@ -14,9 +14,7 @@
 
 <meta name="theme-color" content="#06120f">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Pharmacy","name":"صيدلية الشفاء","address":{"@type":"PostalAddress","streetAddress":"شارع الجمهورية","addressCountry":"EG"},"telephone":"+201223352462","openingHours":"Mo-Su 09:00-24:00"}
 </script>
@@ -187,7 +185,7 @@ footer a{color:var(--mint);font-weight:700}
 
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a><main id="main" id="top">
 <section class="hero">
-  <div class="bg"><img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=1600&q=70" alt="صيدلي بيجهز الدوا" fetchpriority="high"></div>
+  <div class="bg"><img src="hero.webp" alt="صيدلي بيجهز الدوا" fetchpriority="high"></div>
   <div class="wrap">
     <span class="pill"><span class="dot" id="liveDot"></span><span id="liveTxt">مفتوح دلوقتي — لحد ١٢ بالليل</span></span>
     <h1>دواك <em>لحد باب بيتك</em><br>من غير ما تنزل</h1>
@@ -478,6 +476,5 @@ button,.st,.fav,.add,.chip{min-width:44px}
 a.logo{min-height:44px;display:inline-flex;align-items:center}
 }
 </style>
-<script src="/counter.js" data-site="demo-pharmacy" defer></script>
 </body>
 </html>
