@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at https://studywithremoon.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; worker-src 'self'; connect-src 'self' https://studywithremoon.goatcounter.com https://studywithremoon.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at https://studywithremoon.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; worker-src 'self'; connect-src 'self' https://studywithremoon.goatcounter.com https://studywithremoon.goatcounter.com https://jwxgewsmiltfhysbtpvn.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"><meta charset="utf-8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *{box-sizing:border-box}html{background:#08162b}body{margin:0;background:#0a0f1f;color:#f0f9ff;font-family:system-ui,-apple-system,'Segoe UI','Noto Kufi Arabic','Noto Sans Arabic',Tahoma,sans-serif;font-size:16px;line-height:1.7}
@@ -78,6 +78,8 @@ c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');
 c.addEventListener('touchstart',function(){c.classList.add('tap')},{passive:true});c.addEventListener('touchend',function(){setTimeout(function(){c.classList.remove('tap')},400)});
 c.addEventListener('click',function(e){if(rm||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var h=c.href;cs.forEach(function(o){o.classList.add(o===c?'flip':'dim')});setTimeout(function(){location.href=h},480)})});
 addEventListener('pageshow',function(){cs.forEach(function(o){o.classList.remove('flip','dim','tap')})})})()</script>
+<div data-reviews></div>
+<script src="/reviews.js" data-site="term1" defer></script>
 <footer>للمراجعة والتدريب</footer></main></div><script>const K='fr2-progress';function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(x){return{}}}function save(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(x){}}
 const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e};const T=121;const p=load();let n=0,ok=0;Object.keys(p).forEach(k=>{const a=p[k];Object.keys(a).forEach(i=>{n++;if(a[i].ok)ok++})});
 document.getElementById('sn').textContent=n?n+'/'+T:'—';document.getElementById('sp').textContent=n?Math.round(ok/n*100)+'%':'—';document.getElementById('pb').style.width=(n/T*100)+'%';
