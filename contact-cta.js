@@ -24,7 +24,7 @@
     + 'box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl;text-align:right}'
     + '.wa-cta svg{flex:0 0 auto;width:19px;height:19px;display:block}'
     + '.wa-cta span{display:block}'
-    + '@media (max-width:600px){.wa-cta{bottom:12px;right:10px;max-width:calc(100vw - 76px);padding:10px 13px;font-size:12.5px}}'
+    + '@media (max-width:600px){.wa-cta{bottom:12px;right:10px;max-width:calc(100vw - 76px);padding:10px 13px;font-size:12.5px}body{padding-bottom:64px}}'
     + '@media print{.wa-cta{display:none}}';
   var st = document.createElement('style'); st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
