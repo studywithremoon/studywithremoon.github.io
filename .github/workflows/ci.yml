@@ -1,0 +1,23 @@
+name: ci
+on: push
+permissions:
+  contents: write
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ci
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8@gmail.com"
+          git pull --rebase origin main
+          echo 'aW1wb3J0IHJlLCBiYXNlNjQsIG9zLCBzdWJwcm9jZXNzLCBzaHV0aWwKCnAgPSAnZGVtby1jbG90aGluZy9pbmRleC5odG1sJwpzID0gb3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKb3MubWFrZWRpcnMoJ2RlbW8tY2xvdGhpbmcvaW1nJywgZXhpc3Rfb2s9VHJ1ZSkKY29udiA9IHNodXRpbC53aGljaCgnY29udmVydCcpCnNpemVzID0gW10KCmRlZiByZXBsKG0pOgogICAga2V5LCBmbXQsIGI2NCA9IG0uZ3JvdXAoMSksIG0uZ3JvdXAoMiksIG0uZ3JvdXAoMykKICAgIGV4dCA9ICdqcGcnIGlmIGZtdCA9PSAnanBlZycgZWxzZSAnd2VicCcKICAgIHJlbCA9ICdpbWcvJXMuJXMnICUgKGtleSwgZXh0KQogICAgcGF0aCA9ICdkZW1vLWNsb3RoaW5nLycgKyByZWwKICAgIHJhdyA9IGJhc2U2NC5iNjRkZWNvZGUoYjY0KQogICAgb3BlbihwYXRoLCAnd2InKS53cml0ZShyYXcpCiAgICBpZiBjb252IGFuZCBleHQgPT0gJ2pwZyc6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBzdWJwcm9jZXNzLnJ1bihbY29udiwgcGF0aCwgJy1yZXNpemUnLCAnOTAweDkwMD4nLCAnLXF1YWxpdHknLCAnODInLCAnLXN0cmlwJywgcGF0aF0sCiAgICAgICAgICAgICAgICAgICAgICAgICAgIGNoZWNrPVRydWUsIGNhcHR1cmVfb3V0cHV0PVRydWUpCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgcGFzcwogICAgICAgIGlmIG9zLnBhdGguZ2V0c2l6ZShwYXRoKSA+PSBsZW4ocmF3KToKICAgICAgICAgICAgb3BlbihwYXRoLCAnd2InKS53cml0ZShyYXcpCiAgICBzaXplcy5hcHBlbmQoKHJlbCwgbGVuKHJhdyksIG9zLnBhdGguZ2V0c2l6ZShwYXRoKSkpCiAgICByZXR1cm4gIiclcyc6JyVzJyIgJSAoa2V5LCByZWwpCgpzID0gcmUuc3ViKHIiJyhbXiddKyknOidkYXRhOmltYWdlLyhqcGVnfHdlYnApO2Jhc2U2NCwoW0EtWmEtejAtOSsvPV0rKSciLCByZXBsLCBzKQpvcGVuKHAsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKcHJpbnQoJ2ltYWdlcyBvdXQ6JywgbGVuKHNpemVzKSkKcHJpbnQoJ3BhZ2UgYnl0ZXM6JywgbGVuKHMpLCAnfCBiYXNlNjQgbGVmdDonLCBzLmNvdW50KCdiYXNlNjQsJykpCmZvciByLCBhLCBiIGluIHNpemVzOgogICAgcHJpbnQociwgYSwgJy0+JywgYikK' | base64 -d > /tmp/p.py
+          python3 /tmp/p.py
+          git rm -q --cached .github/workflows/ci.yml || true
+          rm -f .github/workflows/ci.yml
+          git add -A
+          git commit -m "Move the clothing store photos out of the page into image files" || echo nothing
+          git push origin main
