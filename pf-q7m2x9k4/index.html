@@ -378,6 +378,7 @@ body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opaci
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})
   },{rootMargin:'0px 0px -8% 0px',threshold:.08});
   els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('on')})},2500);
 })();
 </script>
 <script type="module">
