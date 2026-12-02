@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://studywithremoon.github.io/pf-q7m2x9k4/">
 <link rel="icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#08070a; --ink:#f4eee3; --mut:#9c948a;
@@ -144,6 +145,13 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(27px,3.2vw,42px);l
 .links a{color:var(--gold2);border-bottom:1px solid #c9a96140;padding-bottom:2px}
 .links a:hover{color:#fff;border-color:#fff}
 
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.st{border-top:1px solid #c9a9613d;padding-top:22px}
+.st b{font:600 12px/1 var(--display);letter-spacing:.18em;color:var(--gold)}
+.st h3{margin:14px 0 0;font:600 17px/1.5 var(--sans);letter-spacing:-.01em}
+.st p{margin:8px 0 0;color:var(--mut);font-size:14.5px;line-height:1.85}
+
 /* services */
 .serv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
 .s{background:linear-gradient(180deg,#100d13,#0b0910);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
@@ -180,7 +188,7 @@ footer a{color:var(--gold2)}
   .stage{order:-1;height:36svh;min-height:230px;max-height:320px;padding:0}
   h1{font-size:clamp(60px,17vw,100px)}
   .lead{font-size:15.5px;margin-top:20px}
-  .work,.serv{grid-template-columns:1fr}
+  .work,.serv,.steps{grid-template-columns:1fr}
   .about{grid-template-columns:1fr;gap:28px}
   .sec{padding-top:74px}
   .facts{gap:14px 0;padding:20px 0 26px}
@@ -216,6 +224,7 @@ footer a{color:var(--gold2)}
       <a href="#about">عني</a>
       <a href="#services">الخدمات</a>
       <a href="#contact">تواصل</a>
+      <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
     </nav>
   </div>
 </header>
@@ -254,7 +263,7 @@ footer a{color:var(--gold2)}
       <p class="lead2 rv">مش صور ولا كلام. افتح أي مشروع بنفسك وشوفه شغال.</p>
       <div class="work">
         <a class="wc rv" href="https://studywithremoon.github.io/ra-k7f3q9/" target="_blank" rel="noopener">
-          <div class="im"><img src="img/work-todayskill.jpg" alt="Today Skill — صفحة الدورة" loading="lazy" width="900" height="511"></div>
+          <div class="im"><img decoding="async" src="img/work-todayskill.jpg" alt="Today Skill — صفحة الدورة" loading="lazy" width="900" height="511"></div>
           <div class="bd">
             <div class="tag">تعليم</div>
             <h3>Today Skill</h3>
@@ -263,7 +272,7 @@ footer a{color:var(--gold2)}
           </div>
         </a>
         <a class="wc rv" href="https://studywithremoon.github.io/rafeeq/" target="_blank" rel="noopener">
-          <div class="im"><img src="img/work-rafeeq.jpg" alt="رفيق — تطبيق مذاكرة" loading="lazy" width="390" height="300"></div>
+          <div class="im"><img decoding="async" src="img/work-rafeeq.jpg" alt="رفيق — تطبيق مذاكرة" loading="lazy" width="390" height="300"></div>
           <div class="bd">
             <div class="tag">تطبيق</div>
             <h3>رفيق</h3>
@@ -272,7 +281,7 @@ footer a{color:var(--gold2)}
           </div>
         </a>
         <a class="wc rv" href="https://giftree.pages.dev/" target="_blank" rel="noopener">
-          <div class="im"><img src="img/tree-home.jpg" alt="شجرة الهدايا — صفحة البداية" loading="lazy" width="390" height="844"></div>
+          <div class="im"><img decoding="async" src="img/tree-home.jpg" alt="شجرة الهدايا — صفحة البداية" loading="lazy" width="390" height="844"></div>
           <div class="bd">
             <div class="tag">مشروع مميز</div>
             <h3>شجرة الهدايا</h3>
@@ -307,6 +316,18 @@ footer a{color:var(--gold2)}
             <a href="https://github.com/studywithremoon" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="sec">
+    <div class="wrap">
+      <span class="lab">طريقة الشغل</span>
+      <h2 class="rv">من أول رسالة لحد ما الموقع يطلع</h2>
+      <div class="steps">
+        <div class="st rv"><b>01</b><h3>كلّمني على واتساب</h3><p>ابعتلي نوع شغلك، والصور اللي عندك، والاسم اللي عايزه على الموقع.</p></div>
+        <div class="st rv"><b>02</b><h3>تشوف نسخة قبل النشر</h3><p>أبنيلك نسخة كاملة على لينك تجربها على موبايلك، ونعدّل مع بعض لحد ما توافق.</p></div>
+        <div class="st rv"><b>03</b><h3>ننشر على لينكك</h3><p>الموقع يطلع للناس، ويبقى شغال على الموبايل والكمبيوتر من أول يوم.</p></div>
       </div>
     </div>
   </section>
@@ -364,8 +385,12 @@ footer a{color:var(--gold2)}
 })();
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const IMP_T=()=>import("three");
+const IMP_R=()=>import("three/addons/environments/RoomEnvironment.js");
+async function boot(){
+  let THREE, RoomEnvironment;
+  try{ THREE = await IMP_T(); ({RoomEnvironment} = await IMP_R()); }
+  catch(e){ document.documentElement.classList.add("no3d"); return; }
 
 const host = document.getElementById('stage');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -379,7 +404,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 camera.position.set(0, 0, 6.4);
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, innerWidth < 900 ? 1.35 : 1.7));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -481,6 +506,13 @@ document.addEventListener('visibilitychange', () => {
 if(reduce){ t = 1.2; draw(); } else { raf = requestAnimationFrame(loop); }
 
 setTimeout(() => { if(!document.documentElement.dataset.gl) document.documentElement.classList.add('no3d'); }, 4000);
+
+}
+let started=false;
+function kick(){ if(started) return; started=true;
+  if("requestIdleCallback" in window) requestIdleCallback(boot,{timeout:1500}); else setTimeout(boot,400);
+}
+if(document.readyState==="complete") kick(); else addEventListener("load",kick,{once:true});
 </script>
 </body>
 </html>
