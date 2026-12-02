@@ -143,7 +143,7 @@
       var u = host + '/counter/' + encodeURI(path) + '.json?cb=' + Date.now() + Math.random().toString(36).slice(2, 6);
       try {
         fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); })
-          .then(function (j) { cb(parseInt(j.count || 0, 10) || 0); })
+          .then(function (j) { cb(parseInt(String(j.count || 0).replace(/[^\d]/g, ""), 10) || 0); })
           .catch(function () { cb(null); });
       } catch (e) { cb(null); }
     }
