@@ -73,13 +73,13 @@ footer{background:var(--navy);color:#8fa0c0;text-align:center;padding:20px;font-
 footer b{color:var(--gold)}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}.phead h1{font-size:18px}.site{white-space:nowrap}.row{flex-wrap:wrap;gap:10px}.row img{width:64px;height:50px}.row .inf{flex:1 1 calc(100% - 84px)}.row .tagb{order:3}.row .acts{order:4;width:100%;justify-content:flex-end}}
 </style>
-</head>
+<style>.skip{position:absolute;right:8px;top:-60px;z-index:999;background:#0f766e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;text-decoration:none;font:600 14px/1.4 system-ui,sans-serif;transition:top .15s}.skip:focus{top:0}</style></head>
 <body>
 <header>
   <div class="logo"><span class="dot"></span>لوحة التحكم — المنيا العقارية</div>
   <a class="site" href="./">← الموقع</a>
 </header>
-<main>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a><main id="main">
   <div class="login" id="loginBox">
     <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
     <h1>دخول العميل</h1>
