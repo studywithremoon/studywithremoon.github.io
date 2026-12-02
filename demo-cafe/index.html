@@ -4,16 +4,14 @@
 <meta charset="UTF-8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://studywithremoon.github.io https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://studywithremoon.github.io; connect-src 'self' https://studywithremoon.goatcounter.com; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://studywithremoon.github.io https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://studywithremoon.github.io; connect-src 'self' https://studywithremoon.goatcounter.com; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 
 <meta name="theme-color" content="#c07a2e">
-<link rel="preload" as="image" href="19-hero.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.webp">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"كافيه لاتيه","address":{"@type":"PostalAddress","addressCountry":"EG"},"telephone":"+201223352462"}
 </script>
@@ -264,7 +262,7 @@ footer b{color:var(--car)}
 </header>
 
 <section class="hero" id="top">
-  <div class="ph"><img src="19-hero.svg" alt="أجواء كافيه لاتيه" fetchpriority="high"></div>
+  <div class="ph"><img src="hero.webp" alt="أجواء كافيه لاتيه" fetchpriority="high"></div>
   <div class="veil"></div>
   <div class="hero-in">
     <span class="eyebrow"><span class="st">★★★★★</span> أحلى قعدة في البلد</span>
@@ -278,9 +276,9 @@ footer b{color:var(--car)}
       <a class="btn glass" href="#about">احجز ترابيزتك</a>
     </div>
     <div class="f-chips">
-      <div class="fchip"><img src="1-latte.svg" alt="كابتشينو"><div class="t"><b>كابتشينو</b><span>55 ج.م</span></div></div>
-      <div class="fchip"><img src="12-croissant.svg" alt="كرواسون"><div class="t"><b>كرواسون</b><span>40 ج.م</span></div></div>
-      <div class="fchip"><img src="11-cheesecake.jpg" alt="تشيز كيك"><div class="t"><b>تشيز كيك</b><span>75 ج.م</span></div></div>
+      <div class="fchip"><img src="latte.webp" alt="كابتشينو"><div class="t"><b>كابتشينو</b><span>55 ج.م</span></div></div>
+      <div class="fchip"><img src="croissant.webp" alt="كرواسون"><div class="t"><b>كرواسون</b><span>40 ج.م</span></div></div>
+      <div class="fchip"><img src="cheesecake.webp" alt="تشيز كيك"><div class="t"><b>تشيز كيك</b><span>75 ج.م</span></div></div>
     </div>
   </div>
   <div class="scroll-hint"><span class="ms"></span>نزّل تحت</div>
@@ -324,7 +322,7 @@ footer b{color:var(--car)}
   <div class="wrap">
     <div class="about-card rv">
       <div class="ph">
-        <img src="17-pour.jpg" alt="تحضير القهوة المختصة">
+        <img src="pour.webp" alt="تحضير القهوة المختصة">
         <div class="mini"><span class="st">★★★★★</span><b>4.9 من عملائنا</b></div>
       </div>
       <div class="bd">
@@ -369,22 +367,22 @@ footer b{color:var(--car)}
 <script>
 const WA="201223352462";
 const ITEMS=[
- {id:1,name:"كابتشينو",d:"إسبريسو مع حليب مخفوق",p:55,c:"hot",img:"1-latte.svg",best:1},
+ {id:1,name:"كابتشينو",d:"إسبريسو مع حليب مخفوق",p:55,c:"hot",img:"1-latte.jpg",best:1},
  {id:2,name:"إسبريسو",d:"شوت قهوة مركّز",p:40,c:"hot",img:"2-espresso.jpg"},
  {id:3,name:"قهوة تركي",d:"على مزاجك، سادة أو مظبوط",p:35,c:"hot",img:"3-cup2.jpg"},
- {id:4,name:"فلات وايت",d:"ناعم بإسبريسو مزدوج",p:60,c:"hot",img:"4-dark.svg"},
+ {id:4,name:"فلات وايت",d:"ناعم بإسبريسو مزدوج",p:60,c:"hot",img:"4-dark.jpg"},
  {id:5,name:"شاي ماتشا",d:"ماتشا يابانية أصلية",p:65,c:"hot",img:"5-matcha.jpg",best:1},
- {id:6,name:"آيس لاتيه",d:"بارد ومنعش",p:60,c:"cold",img:"6-iced1-latte.svg",best:1},
+ {id:6,name:"آيس لاتيه",d:"بارد ومنعش",p:60,c:"cold",img:"6-iced1-latte.jpg",best:1},
  {id:7,name:"آيس موكا",d:"شوكولاتة مع قهوة مثلجة",p:70,c:"cold",img:"7-mocha.jpg"},
  {id:8,name:"آيس كوفي",d:"قهوة مثلجة منعشة",p:55,c:"cold",img:"8-bar.jpg"},
- {id:9,name:"موهيتو كلاسيك",d:"نعناع وليمون منعش",p:50,c:"cold",img:"9-mojito.svg"},
- {id:10,name:"عصير برتقال",d:"برتقال طبيعي طازة",p:40,c:"cold",img:"10-juice.svg"},
+ {id:9,name:"موهيتو كلاسيك",d:"نعناع وليمون منعش",p:50,c:"cold",img:"9-mojito.jpg"},
+ {id:10,name:"عصير برتقال",d:"برتقال طبيعي طازة",p:40,c:"cold",img:"10-juice.jpg"},
  {id:11,name:"تشيز كيك",d:"بالفراولة أو التوت",p:75,c:"sweet",img:"11-cheesecake.jpg",best:1},
- {id:12,name:"كرواسون",d:"طازج كل صباح",p:40,c:"sweet",img:"12-croissant.svg"},
- {id:13,name:"كوكيز",d:"شوكولاتة دافئ من الفرن",p:30,c:"sweet",img:"13-cookies.svg",best:1},
+ {id:12,name:"كرواسون",d:"طازج كل صباح",p:40,c:"sweet",img:"12-croissant.jpg"},
+ {id:13,name:"كوكيز",d:"شوكولاتة دافئ من الفرن",p:30,c:"sweet",img:"13-cookies.jpg",best:1},
  {id:14,name:"كب كيك",d:"نكهات متنوعة",p:35,c:"sweet",img:"14-cupcake.jpg"},
- {id:15,name:"ساندويتش مشوي",d:"توست محمص مع بطاطس",p:85,c:"food",img:"15-sandwich.svg",best:1},
- {id:16,name:"توست أفوكادو",d:"أفوكادو وبيض عيون",p:90,c:"food",img:"16-extra.svg"}
+ {id:15,name:"ساندويتش مشوي",d:"توست محمص مع بطاطس",p:85,c:"food",img:"15-sandwich.jpg",best:1},
+ {id:16,name:"توست أفوكادو",d:"أفوكادو وبيض عيون",p:90,c:"food",img:"16-extra.jpg"}
 ];
 const CATS=[["all","الكل"],["hot","قهوة ساخنة"],["cold","مشروبات باردة"],["sweet","حلويات"],["food","ساندويتشات"]];
 const $=s=>document.querySelector(s);
