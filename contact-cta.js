@@ -5,7 +5,7 @@
   var CONFIG = {
     number: '201223352462',                                  // country code + number, no + and no 00
     label: 'لو في تعديل أو حاجة حابب تضيفها ابعتلنا واتساب',
-    message: 'شفت موقع {site} وحابب أضيف أو أعدّل حاجة:\n- الحاجة اللي عايزها:\n- لو مشروع جديد، فكرته في سطر:'
+    message: 'حابب أعدّل في موقع {site}: '
   };
 
   var me = document.currentScript;
