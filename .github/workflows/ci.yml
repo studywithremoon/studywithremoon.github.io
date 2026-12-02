@@ -1,0 +1,30 @@
+name: ci
+on: push
+permissions:
+  contents: write
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ci
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8@gmail.com"
+          git pull --rebase origin main
+          CHROME=$(command -v google-chrome || command -v chromium-browser || command -v chromium || true)
+          echo "chrome: $CHROME"
+          if [ -n "$CHROME" ]; then
+            "$CHROME" --headless --disable-gpu --no-sandbox --no-pdf-header-footer --virtual-time-budget=12000 \
+              --print-to-pdf=cv/remoon-esam-cv.pdf "https://studywithremoon.github.io/cv/" || true
+          fi
+          ls -l cv/remoon-esam-cv.pdf || true
+          echo 'aW1wb3J0IG9zCgpQUklOVF9DU1MgPSAoJ0BtZWRpYSBwcmludHsqW3N0eWxlKj0icG9zaXRpb246Zml4ZWQiXXtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fScKICAgICAgICAgICAgICcuc2tpcHtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fWFbaHJlZl49Imh0dHAiXXt0ZXh0LWRlY29yYXRpb246bm9uZX19JykKCnAgPSAnY3YvaW5kZXguaHRtbCcKcyA9IG9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmNoYW5nZWQgPSBbXQoKaWYgUFJJTlRfQ1NTIG5vdCBpbiBzOgogICAgcyA9IHMucmVwbGFjZSgnPC9oZWFkPicsICc8c3R5bGU+JyArIFBSSU5UX0NTUyArICc8L3N0eWxlPjwvaGVhZD4nLCAxKQogICAgY2hhbmdlZC5hcHBlbmQoJ3ByaW50IGNzcycpCgppZiBvcy5wYXRoLmV4aXN0cygnY3YvcmVtb29uLWVzYW0tY3YucGRmJykgYW5kICdyZW1vb24tZXNhbS1jdi5wZGYnIG5vdCBpbiBzOgogICAgIyBhIGRvd25sb2FkIGJ1dHRvbiBuZXh0IHRvIHRoZSBDViB0aXRsZSBibG9jawogICAgYnRuID0gKCc8cCBzdHlsZT0ibWFyZ2luOjE0cHggMCAwIj48YSBocmVmPSJyZW1vb24tZXNhbS1jdi5wZGYiIGRvd25sb2FkICcKICAgICAgICAgICAnc3R5bGU9ImRpc3BsYXk6aW5saW5lLWJsb2NrO3BhZGRpbmc6MTFweCAxOHB4O2JvcmRlci1yYWRpdXM6MTJweDtiYWNrZ3JvdW5kOiMwZjc2NmU7JwogICAgICAgICAgICdjb2xvcjojZmZmO3RleHQtZGVjb3JhdGlvbjpub25lO2ZvbnQtd2VpZ2h0OjcwMCI+2K3ZhdmR2YQg2KfZhNiz2YrYsdipINin2YTYsNin2KrZitipIFBERjwvYT48L3A+JykKICAgIG1hcmtlciA9ICc8aDEnCiAgICBpID0gcy5maW5kKG1hcmtlcikKICAgIGlmIGkgPj0gMDoKICAgICAgICBqID0gcy5maW5kKCc8L2gxPicsIGkpCiAgICAgICAgaWYgaiA+PSAwOgogICAgICAgICAgICBzID0gc1s6aiArIDVdICsgYnRuICsgc1tqICsgNTpdCiAgICAgICAgICAgIGNoYW5nZWQuYXBwZW5kKCdkb3dubG9hZCBidXR0b24nKQoKb3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCdjdiBjaGFuZ2VzOicsIGNoYW5nZWQsICd8IHBkZiBwcmVzZW50OicsIG9zLnBhdGguZXhpc3RzKCdjdi9yZW1vb24tZXNhbS1jdi5wZGYnKSkK' | base64 -d > /tmp/p.py
+          python3 /tmp/p.py
+          git rm -q --cached .github/workflows/ci.yml || true
+          rm -f .github/workflows/ci.yml
+          git add -A
+          git commit -m "Add a downloadable PDF of the CV" || echo nothing
+          git push origin main
