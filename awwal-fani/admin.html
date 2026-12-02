@@ -12,4 +12,4 @@
 $('b').onclick=async()=>{const c=parse($('c').value);const st=$('s').value.split('\n').filter(x=>x.trim()).map(l=>{const [code,pw,...n]=l.split(',');return{code,pw:pw||'',name:n.join(',')}});
 if(!c.subjects.length||!st.length){$('r').textContent='لازم محتوى وطالب واحد على الأقل';return}
 $('r').textContent='جاري التجهيز...';$('o').value=JSON.stringify(await build(c,st));$('r').textContent=`تم: ${c.subjects.length} مادة، ${st.length} طالب`};
-$('cp').onclick=()=>navigator.clipboard.writeText($('o').value);</script><div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0">© 2026 Remoon Esam. All rights reserved.</div></div></body></html>
+$('cp').onclick=()=>navigator.clipboard.writeText($('o').value);</script><div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div></body></html>
