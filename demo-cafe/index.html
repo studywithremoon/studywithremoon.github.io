@@ -101,8 +101,9 @@ nav.links a:hover::after{width:100%}
 @keyframes wheel{0%{opacity:1;transform:translate(50%,0)}70%{opacity:0;transform:translate(50%,10px)}100%{opacity:0}}
 
 /* marquee */
+.mq-wrap{overflow:hidden;margin:-16px 0 0;position:relative;z-index:5;padding:6px 0}
 .mq{background:linear-gradient(90deg,var(--car),var(--car2),var(--car));padding:13px 0;overflow:hidden;
-  transform:rotate(-1.4deg) scale(1.03);margin:-16px 0 0;box-shadow:0 16px 40px rgba(192,122,46,.3);position:relative;z-index:5}
+  transform:rotate(-1.4deg) scale(1.03);box-shadow:0 16px 40px rgba(192,122,46,.3)}
 .mq .track{display:flex;gap:36px;width:max-content;animation:mqx 24s linear infinite}
 .mq span{white-space:nowrap;font-weight:900;font-size:14px;color:#fff;display:flex;align-items:center;gap:12px;text-shadow:0 1px 4px rgba(0,0,0,.15)}
 @keyframes mqx{to{transform:translateX(50%)}}
@@ -284,7 +285,7 @@ footer b{color:var(--car)}
   <div class="scroll-hint"><span class="ms"></span>نزّل تحت</div>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="track" id="mq"></div></div>
+<div class="mq-wrap"><div class="mq" aria-hidden="true"><div class="track" id="mq"></div></div></div>
 
 <section id="best">
   <div class="wrap">
