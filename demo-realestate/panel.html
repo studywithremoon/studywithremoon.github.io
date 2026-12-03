@@ -73,6 +73,7 @@ footer{background:var(--navy);color:#8fa0c0;text-align:center;padding:20px;font-
 footer b{color:var(--gold)}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}.phead h1{font-size:18px}.site{white-space:nowrap}.row{flex-wrap:wrap;gap:10px}.row img{width:64px;height:50px}.row .inf{flex:1 1 calc(100% - 84px)}.row .tagb{order:3}.row .acts{order:4;width:100%;justify-content:flex-end}}
 </style>
+<style>.vtab.on,.vstat.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:800}</style>
 <style>.skip{position:absolute;right:8px;top:-60px;z-index:999;background:#0f766e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;text-decoration:none;font:600 14px/1.4 system-ui,sans-serif;transition:top .15s}.skip:focus{top:0}</style></head>
 <body>
 <header>
@@ -90,6 +91,11 @@ footer b{color:var(--gold)}
     <div id="sentBox" style="display:none;margin-top:14px;color:#0f766e;font-weight:700;font-size:13.5px;line-height:1.8">اتبعت اللينك على إيميلك. افتحه من نفس الجهاز وهتدخل تلقائي.</div>
   </div>
   <div id="panel" style="display:none">
+    <div id="vswitch" style="display:flex;gap:10px;margin-bottom:18px">
+      <button class="btn ghost vtab on" data-v="props" type="button">العقارات</button>
+      <button class="btn ghost vtab" data-v="reviews" type="button">الآراء <span id="rvBadge"></span></button>
+    </div>
+    <div id="viewProps">
     <div class="phead">
       <div><h1>العقارات</h1><p id="cnt"></p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn blue" id="addBtn">+ أضف عقار</button><button class="btn ghost" id="outBtn" style="display:none">خروج</button></div>
@@ -114,6 +120,17 @@ footer b{color:var(--gold)}
       <div class="acts"><button class="btn" id="saveBtn">حفظ</button><button class="btn ghost" id="cancelBtn">إلغاء</button></div>
     </div>
     <div class="rows" id="rows"></div>
+    </div>
+    <div id="viewReviews" style="display:none">
+      <div class="phead"><div><h1>الآراء</h1><p id="rvCnt"></p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost vstat on" data-s="pending" type="button">بانتظار الموافقة</button>
+          <button class="btn ghost vstat" data-s="approved" type="button">منشور</button>
+          <button class="btn ghost vstat" data-s="rejected" type="button">مرفوض</button>
+        </div>
+      </div>
+      <div class="rows" id="rvRows"></div>
+    </div>
   </div>
 </main>
 <div class="msg" id="msg"></div>
@@ -206,7 +223,7 @@ async function boot(){
   if(!getS()){showLogin();return}
   try{
     const owner=await rpc('lm_is_owner',{});
-    if(owner===true){showPanel();await loadRows();return}
+    if(owner===true){showPanel();await loadRows();loadReviews();return}
     setS(null);showLogin();showErr('الإيميل ده مش إيميل المالك.');
   }catch(e){
     if(String(e.message).indexOf('401')===0){setS(null);showLogin();return}
@@ -259,6 +276,49 @@ $('rows').addEventListener('click',async e=>{
       await loadRows();toast('اتمسح ✓');
     }catch(x){toast('حصلت مشكلة في المسح')}
   }
+});
+/* ---- الآراء ---- */
+var RV_TAB='pending';
+function rvStars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+function fmtDay(iso){try{return new Date(iso).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}catch(e){return ''}}
+function showView(v){
+  document.querySelectorAll('#vswitch .vtab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  $('viewProps').style.display=v==='props'?'block':'none';
+  $('viewReviews').style.display=v==='reviews'?'block':'none';
+  if(v==='reviews')loadReviews();
+}
+async function loadReviews(){
+  try{
+    var d=await rpc('rv_owner_list',{p_status:RV_TAB,p_site:null});
+    var items=(d&&d.items)||[];
+    $('rvBadge').textContent=(d&&d.pending)?'('+d.pending+')':'';
+    $('rvCnt').textContent='بانتظار الموافقة: '+(d?d.pending:0)+' · منشور: '+(d?d.approved:0)+' · مرفوض: '+(d?d.rejected:0);
+    var w=$('rvRows');w.innerHTML='';
+    if(!items.length){w.innerHTML='<div class="empty">مفيش حاجة هنا.</div>';return}
+    items.forEach(function(r){
+      var el=document.createElement('div');el.className='row';el.style.alignItems='flex-start';
+      el.innerHTML='<div class="inf" style="white-space:normal"><b>'+esc(r.name)+' <span style="color:#f6b73c">'+rvStars(r.rating||0)+'</span></b>'+
+        '<span>'+esc(r.site||'')+' · '+esc(fmtDay(r.created_at))+'</span>'+
+        '<p style="font-size:13.5px;color:#44536a;margin-top:6px;line-height:1.8">'+esc(r.body)+'</p></div>'+
+        '<div class="acts">'+
+        (r.status!=='approved'?'<button class="btn sm" data-a="approve" data-id="'+r.id+'">موافقة</button>':'')+
+        (r.status!=='rejected'?'<button class="btn sm ghost" data-a="reject" data-id="'+r.id+'">رفض</button>':'')+
+        '<button class="btn sm danger" data-a="delete" data-id="'+r.id+'">حذف</button></div>';
+      w.appendChild(el);
+    });
+  }catch(e){$('rvRows').innerHTML='<div class="empty">مش قادرين نجيب الآراء، جرّب تحدّث الصفحة.</div>'}
+}
+$('vswitch').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)showView(b.getAttribute('data-v'))});
+document.querySelectorAll('.vstat').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.vstat').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  RV_TAB=b.getAttribute('data-s');loadReviews();
+})});
+$('rvRows').addEventListener('click',async function(e){
+  var b=e.target.closest('[data-a]'); if(!b)return;
+  if(b.getAttribute('data-a')==='delete'&&!confirm('تحذف الرأي نهائي؟'))return;
+  b.disabled=true;
+  try{await rpc('rv_owner_act',{p_id:+b.getAttribute('data-id'),p_action:b.getAttribute('data-a')});await loadReviews();}
+  catch(x){b.disabled=false;toast('حصلت مشكلة')}
 });
 boot();
 </script>
