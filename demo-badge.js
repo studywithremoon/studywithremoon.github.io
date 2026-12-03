@@ -9,6 +9,8 @@
   document.head.appendChild(st);
   var a=document.createElement('a');a.className='dmb';a.href=base+'pf-q7m2x9k4/';a.setAttribute('aria-label',T.s);a.innerHTML='<i></i>'+T.b+'<span>· '+T.p+'</span>';
   document.body.appendChild(a);
+  function lift(){var c=document.querySelector('.wa-cta');if(c){a.style.bottom=(c.offsetHeight+24)+'px';}else{a.style.bottom='12px';}}
+  lift();setTimeout(lift,300);setTimeout(lift,1200);window.addEventListener('resize',lift);
   var f=document.createElement('div');f.className='dmf';f.dir=en?'ltr':'rtl';
   f.innerHTML=T.s+'<br>'+T.f+' <b>Remoon Esam</b><br><a href="'+base+'pf-q7m2x9k4/">'+T.p+'</a><a href="'+base+'cv/">'+T.c+'</a><a href="https://wa.me/201223352462" rel="noopener">'+T.h+'</a>';
   document.body.appendChild(f);

@@ -266,9 +266,9 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-to
 <script>
 var WA='201223352462';
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
-document.getElementById('waTop').href=wa('السلام عليكم، عايز أعرف تفاصيل الرحلات المتاحة');
-document.getElementById('waBar').href=wa('السلام عليكم، عايز أعرف تفاصيل الرحلات المتاحة');
-document.getElementById('waFoot').href=wa('السلام عليكم، عايز أعرف تفاصيل الرحلات المتاحة');
+document.getElementById('waTop').href=wa('عايز أعرف تفاصيل الرحلات المتاحة');
+document.getElementById('waBar').href=wa('عايز أعرف تفاصيل الرحلات المتاحة');
+document.getElementById('waFoot').href=wa('عايز أعرف تفاصيل الرحلات المتاحة');
 document.getElementById('yr').textContent=new Date().getFullYear();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
@@ -391,7 +391,7 @@ document.getElementById('bf').addEventListener('submit',function(e){
   var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
   var pax=parseInt(document.getElementById('pax').value||1,10),dt=document.getElementById('date').value;
   if(!nm||ph.length<8){alert('اكتب الاسم والموبايل');return}
-  var msg='السلام عليكم، عايز أحجز رحلة مع سفريات النيل.\nالرحلة: '+t.n+'\nعدد الأفراد: '+pax+'\nالإجمالي التقديري: '+(t.p*pax).toLocaleString('en-US')+' جنيه'+(dt?'\nتاريخ السفر: '+dt:'')+'\n\nالاسم: '+nm+'\nالموبايل: '+ph;
+  var msg='عايز أحجز رحلة مع سفريات النيل.\nالرحلة: '+t.n+'\nعدد الأفراد: '+pax+'\nالإجمالي التقديري: '+(t.p*pax).toLocaleString('en-US')+' جنيه'+(dt?'\nتاريخ السفر: '+dt:'')+'\n\nالاسم: '+nm+'\nالموبايل: '+ph;
   window.open(wa(msg),'_blank');
 });
 draw();calcTotal();

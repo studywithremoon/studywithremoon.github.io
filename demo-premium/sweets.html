@@ -236,8 +236,8 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-to
 <script>
 var WA='201223352462';
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
-document.getElementById('waFoot').href=wa('السلام عليكم، عايز أستفسر عن طلب من حلواني الدار');
-document.getElementById('waFab').href=wa('السلام عليكم، عايز أستفسر عن طلب من حلواني الدار');
+document.getElementById('waFoot').href=wa('عايز أستفسر عن طلب من حلواني الدار');
+document.getElementById('waFab').href=wa('عايز أستفسر عن طلب من حلواني الدار');
 document.getElementById('yr').textContent=new Date().getFullYear();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
@@ -319,7 +319,7 @@ document.getElementById('sendOrder').addEventListener('click',function(){
   var nm=document.getElementById('cname').value.trim(),ph=document.getElementById('cphone').value.trim(),ad=document.getElementById('caddr').value.trim();
   if(!nm||ph.length<8){alert('اكتب الاسم والموبايل');return}
   if(mode==='delivery'&&!ad){alert('اكتب العنوان عشان نقدر نوصّل');return}
-  var lines=['السلام عليكم، عايز أطلب من حلواني الدار:',''];
+  var lines=['عايز أطلب من حلواني الدار:',''];
   for(var k in cart){var it=P.filter(function(x){return x.id===k})[0];lines.push('• '+it.n+' × '+cart[k]+' = '+(it.p*cart[k])+' جنيه')}
   var s=sub(),d=mode==='delivery'?DEL:0;
   lines.push('','الطريقة: '+(mode==='delivery'?'توصيل':'استلام من الفرع'));
