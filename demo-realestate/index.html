@@ -346,6 +346,10 @@ if(tilt&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-mot
 var API='https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1',KEY='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
 var WA_GEN='https://wa.me/201223352462?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A8%D8%AF%D9%88%D8%B1+%D8%B9%D9%84%D9%89+%D8%B9%D9%82%D8%A7%D8%B1';
 var WAPATH='M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L4 29l7.2-2.2c1.9 1 3.9 1.5 4.8 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.1 16.9c-.3.8-1.6 1.6-2.3 1.7-.6.1-1.4.1-2.2-.1-.5-.2-1.2-.4-2-.8-3.6-1.5-5.9-5.2-6.1-5.4-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.3-3c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2.9-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1 2.6 1.2.4.2.6.3.7.5.1.2.1.9-.2 1.7z';
+var ICONS=['M3 21V8l7-5 7 5v13|M9 21v-6h6v6','M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6|M3 18h18M5 10V6h14v4','M4 12h16v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2z|M6 12V5a2 2 0 0 1 4 0'];
+function specHtml(sp){if(!sp)return '';var parts=String(sp).split('·').map(function(x){return x.trim()}).filter(Boolean);
+if(parts.length<2)return '<div class="specs"><span>'+esc(sp)+'</span></div>';
+return '<div class="specs">'+parts.map(function(t,i){var paths=(ICONS[i]||ICONS[0]).split('|').map(function(d){return '<path d="'+d+'"/>'}).join('');return '<span><svg viewBox="0 0 24 24">'+paths+'</svg>'+esc(t)+'</span>'}).join('')+'</div>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 fetch(API+'/dm_properties?site=eq.realestate&active=is.true&select=*&order=sort',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
 .then(function(r){if(!r.ok)throw 0;return r.json()})
@@ -359,7 +363,7 @@ fetch(API+'/dm_properties?site=eq.realestate&active=is.true&select=*&order=sort'
     el.innerHTML='<div class="ph">'+(p.img?'<img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.title)+'">':'')+
       '<span class="tag '+(rent?'rent':'sale')+'">'+(rent?'للإيجار':'للبيع')+'</span><span class="pbadge">'+esc(p.price)+'</span></div>'+
       '<div class="body"><h3>'+esc(p.title)+'</h3><p>'+esc(p.descr||'')+'</p>'+
-      (p.specs?'<div class="specs"><span>'+esc(p.specs)+'</span></div>':'')+
+      specHtml(p.specs)+
       '<a class="inq" target="_blank" rel="noopener" href="'+esc(p.wa||WA_GEN)+'"><svg viewBox="0 0 32 32"><path d="'+WAPATH+'"/></svg>استفسر واتساب</a></div>';
     grid.appendChild(el);
   });
