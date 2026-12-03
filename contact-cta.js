@@ -18,13 +18,13 @@
   var href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(msg);
 
   var css = ''
-    + '.wa-cta{position:fixed;bottom:16px;right:16px;z-index:9998;display:inline-flex;align-items:center;gap:9px;'
-    + 'max-width:min(300px,80vw);padding:11px 16px;border-radius:999px;background:#0f1a14;color:#eafaf0;'
+    + '.wa-cta{position:fixed;bottom:14px;right:14px;z-index:9998;display:inline-flex;align-items:center;gap:7px;'
+    + 'max-width:min(260px,74vw);padding:8px 13px;border-radius:999px;background:#0f1a14;color:#eafaf0;'
     + 'border:1px solid rgba(37,211,102,.55);text-decoration:none;font:inherit;font-size:13px;line-height:1.45;'
     + 'box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl;text-align:right}'
-    + '.wa-cta svg{flex:0 0 auto;width:19px;height:19px;display:block}'
+    + '.wa-cta svg{flex:0 0 auto;width:16px;height:16px;display:block}'
     + '.wa-cta span{display:block}'
-    + '@media (max-width:600px){.wa-cta{bottom:12px;right:10px;max-width:calc(100vw - 76px);padding:10px 13px;font-size:12.5px}body{padding-bottom:64px}}'
+    + '@media (max-width:600px){.wa-cta{bottom:12px;right:12px;max-width:calc(100vw - 96px);padding:7px 11px;font-size:12px}body{padding-bottom:96px!important}}'
     + '@media print{.wa-cta{display:none}}';
   var st = document.createElement('style'); st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
