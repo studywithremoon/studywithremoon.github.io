@@ -192,6 +192,7 @@ async function sendLink(){
   $('loginErr').style.display='none';$('sentBox').style.display='none';
   $('loginBtn').disabled=true;$('loginBtn').textContent='بنبعت…';
   try{
+    try{localStorage.setItem('auth_next',location.pathname)}catch(e){}
     const ok=await fetch(SB+'/rest/v1/rpc/lm_can_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_email:em})}).then(r=>r.json());
     if(ok!==true){showErr('الإيميل ده مش إيميل المالك.');return}
     const r=await fetch(SB+'/auth/v1/otp',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,gotrue_meta_security:{},redirect_to:location.origin+location.pathname})});

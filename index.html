@@ -87,5 +87,8 @@ a.logo{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <script src="/counter.js" data-site="studywithremoon.github.io" defer></script>
 <script src="/contact-cta.js" data-site="studywithremoon.github.io" defer></script>
+<script>
+(function(){try{var h=location.hash||'';if(h.indexOf('access_token=')<0)return;var p=new URLSearchParams(h.slice(1));var at=p.get('access_token');if(!at)return;var s={access_token:at,refresh_token:p.get('refresh_token'),expires_at:Date.now()+(parseInt(p.get('expires_in')||'3600',10)*1000)};localStorage.setItem('rs_panel_session',JSON.stringify(s));localStorage.setItem('lamsa_session',JSON.stringify(s));var n=localStorage.getItem('auth_next')||'/demo-realestate/panel.html';history.replaceState(null,'',location.pathname);location.replace(n);}catch(e){}})();
+</script>
 </body>
 </html>
