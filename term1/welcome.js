@@ -1,5 +1,6 @@
 (function(){
 var L=localStorage;
+try{if(L.getItem('wl-done')==='1')return}catch(e){}
 
 var css=document.createElement('style');css.textContent='.wl{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 30%,#0f2a4a,#0a0f1f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#e6f0ff;direction:rtl;overflow:hidden;animation:wlin .5s ease both}.wl.out{animation:wlout .45s ease both}@keyframes wlin{from{opacity:0}to{opacity:1}}@keyframes wlout{to{opacity:0;transform:scale(1.04)}}'+
 '.wl .lg{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#fbbf24 60%,#b7791f);display:flex;align-items:center;justify-content:center;font:italic 700 64px Georgia,serif;color:#0a0f1f;box-shadow:0 10px 36px rgba(251,191,36,.28),0 0 0 6px rgba(251,191,36,.12)}.wl .lg:after{content:"";position:absolute}.wl .ring{position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid #5eead4;opacity:.55;transform:scale(1.25)}.wl .lw{position:relative;display:flex;align-items:center;justify-content:center;width:110px;height:110px}@keyframes lg{from{transform:scale(0) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}@keyframes rg{from{transform:scale(1);opacity:.8}to{transform:scale(2.2);opacity:0}}'+
@@ -22,7 +23,7 @@ var dots=document.createElement('div');dots.className='dots';S.slice(1).forEach(
 var bt=document.createElement('div');bt.className='bt';var nx=document.createElement('button');nx.type='button';nx.className='nx';nx.textContent='ابدأ الجولة';var sk=document.createElement('button');sk.type='button';sk.className='sk';sk.textContent='تخطي';bt.appendChild(nx);bt.appendChild(sk);
 w.appendChild(box);w.appendChild(dots);dots.style.display='none';w.appendChild(bt);
 var k=-1;function show(){var sl=box.querySelectorAll('.sl');sl.forEach(function(x,j){x.classList.toggle('on',j===k)});dots.querySelectorAll('i').forEach(function(x,j){x.classList.toggle('on',j===k)})}
-function done(){w.classList.add('out');setTimeout(function(){w.remove()},450)}
+function done(){try{L.setItem('wl-done','1')}catch(e){}w.classList.add('out');setTimeout(function(){w.remove()},450)}
 nx.onclick=function(){if(k===-1){wi.style.display='none';lw.style.display='none';t.style.display='none';box.style.display='flex';dots.style.display='flex';k=0;nx.textContent='التالي';show();return}if(k<S.length-2){k++;show();if(k===S.length-2)nx.textContent='يلا نبدأ'}else done()};
 sk.onclick=done;
 document.body.appendChild(w);
