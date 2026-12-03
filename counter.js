@@ -46,7 +46,8 @@
             var el = document.createElement('span');
             el.setAttribute('data-rc-visits', '');
             el.style.cssText = 'display:block;margin-top:6px;font-size:12.5px;opacity:.72;letter-spacing:0';
-            el.textContent = 'زوار الموقع: ' + n.toLocaleString('en-US');
+            var ar = (document.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
+            el.textContent = (ar ? 'زوار الموقع: ' : 'Visitors: ') + n.toLocaleString('en-US');
             box.appendChild(el);
           })
           .catch(function () {});

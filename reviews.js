@@ -8,6 +8,8 @@
   var API = 'https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1/rpc/';
   var site = (me && me.getAttribute('data-site')) || location.hostname.replace(/^www\./, '');
   var root = document.querySelector('[data-reviews]');
+  var EN = !!(me && me.getAttribute('data-lang') === 'en');
+  function t(ar, en) { return EN ? en : ar; }
   if (!root) return;
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -24,7 +26,7 @@
   }
 
   var css = ''
-    + '[data-reviews]{direction:rtl;margin:34px auto 0;max-width:760px;padding:0 16px 10px;font-family:inherit;color:inherit}'
+    + '[data-reviews]{direction:' + (EN ? 'ltr' : 'rtl') + ';margin:34px auto 0;max-width:760px;padding:0 16px 10px;font-family:inherit;color:inherit}'
     + '[data-reviews] .rv-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid rgba(180,160,90,.28);padding-top:20px}'
     + '[data-reviews] h2{margin:0;font-size:19px;font-weight:800;text-decoration:none;border:0;padding:0;line-height:1.5}'
     + '[data-reviews] .rv-sub{margin:6px 0 0;font-size:13.5px;opacity:.72;line-height:1.8}'
@@ -57,24 +59,24 @@
 
   root.innerHTML = '';
   var head = el('div', 'rv-head');
-  var h2 = el('h2', null, 'رأيك في الموقع');
+  var h2 = el('h2', null, t('رأيك في الموقع','Your review'));
   var avg = el('div', 'rv-avg');
   head.appendChild(h2); head.appendChild(avg);
-  var sub = el('p', 'rv-sub', 'قولنا رأيك في الموقع: إيه اللي عجبك وإيه اللي محتاج تعديل.');
+  var sub = el('p', 'rv-sub', t('قولنا رأيك في الموقع: إيه اللي عجبك وإيه اللي محتاج تعديل.','Tell me what you think: what works, and what needs fixing.'));
   var list = el('div', 'rv-list');
-  var openBtn = el('button', 'rv-open', 'اكتب رأيك');
+  var openBtn = el('button', 'rv-open', t('اكتب رأيك','Write a review'));
   openBtn.type = 'button';
 
   var form = el('div', 'rv-form');
-  var fName = el('input'); fName.type = 'text'; fName.maxLength = 60; fName.placeholder = 'اسمك';
-  var lbName = el('label', null, 'الاسم');
-  var lbRate = el('label', null, 'تقييمك للموقع');
+  var fName = el('input'); fName.type = 'text'; fName.maxLength = 60; fName.placeholder = t('اسمك','Your name');
+  var lbName = el('label', null, t('الاسم','Name'));
+  var lbRate = el('label', null, t('تقييمك للموقع','Your rating'));
   var pick = el('div', 'rv-pick');
   var rating = 0;
   var starBtns = [];
   for (var i = 1; i <= 5; i++) {
     (function (v) {
-      var b = el('button', null, '★'); b.type = 'button'; b.setAttribute('aria-label', v + ' من 5');
+      var b = el('button', null, '★'); b.type = 'button'; b.setAttribute('aria-label', v + t(' من 5',' out of 5'));
       b.addEventListener('click', function () {
         rating = v;
         for (var k = 0; k < starBtns.length; k++) { starBtns[k].classList.toggle('on', k < v); }
@@ -82,17 +84,17 @@
       starBtns.push(b); pick.appendChild(b);
     })(i);
   }
-  var lbText = el('label', null, 'رأيك في الموقع');
-  var fText = el('textarea'); fText.maxLength = 600; fText.placeholder = 'إيه اللي عجبك وإيه اللي محتاج تعديل';
-  var lbMore = el('label', null, 'إيه اللي ناقص أو يتعدل؟ (اختياري)');
-  var fMore = el('input'); fMore.type = 'text'; fMore.maxLength = 160; fMore.placeholder = 'مثال: عايز صفحة أسعار أو صور أوضح';
+  var lbText = el('label', null, t('رأيك في الموقع','Your review'));
+  var fText = el('textarea'); fText.maxLength = 600; fText.placeholder = t('إيه اللي عجبك وإيه اللي محتاج تعديل','What works and what needs fixing');
+  var lbMore = el('label', null, t('إيه اللي ناقص أو يتعدل؟ (اختياري)','Anything missing or to improve? (optional)'));
+  var fMore = el('input'); fMore.type = 'text'; fMore.maxLength = 160; fMore.placeholder = t('مثال: عايز صفحة أسعار أو صور أوضح','e.g. a pricing page, or clearer photos');
   var hp = el('input', 'rv-hp'); hp.type = 'text'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
   var a = 2 + Math.floor(Math.random() * 7), b2 = 2 + Math.floor(Math.random() * 7);
   var cap = el('div', 'rv-cap');
-  var capQ = el('span', null, 'كلمة التحقق: ' + a + ' + ' + b2 + ' =');
+  var capQ = el('span', null, t('كلمة التحقق: ','Verification: ') + a + ' + ' + b2 + ' =');
   var capIn = el('input'); capIn.type = 'number'; capIn.inputMode = 'numeric';
   cap.appendChild(capQ); cap.appendChild(capIn);
-  var send = el('button', 'rv-send', 'إرسال الرأي'); send.type = 'button';
+  var send = el('button', 'rv-send', t('إرسال الرأي','Send review')); send.type = 'button';
   var msg = el('p', 'rv-msg');
 
   form.appendChild(lbName); form.appendChild(fName);
@@ -108,8 +110,8 @@
 
   openBtn.addEventListener('click', function () {
     form.classList.toggle('on');
-    if (form.classList.contains('on')) { openBtn.textContent = 'إغلاق'; fName.focus(); }
-    else { openBtn.textContent = 'اكتب رأيك'; }
+    if (form.classList.contains('on')) { openBtn.textContent = t('إغلاق','Close'); fName.focus(); }
+    else { openBtn.textContent = t('اكتب رأيك','Write a review'); }
   });
 
   function say(t, ok) { msg.textContent = t; msg.className = 'rv-msg ' + (ok ? 'ok' : 'bad'); }
@@ -123,16 +125,16 @@
         avg.innerHTML = '';
         var s = el('span'); s.textContent = stars(Math.round(av)) + ' ';
         var bb = el('b'); bb.textContent = (Math.round(av * 10) / 10).toString();
-        var rest = el('span'); rest.textContent = ' من 5 · ' + total + ' رأي';
+        var rest = el('span'); rest.textContent = t(' من 5 · ',' out of 5 · ') + total + t(' رأي',' reviews');
         avg.appendChild(s); avg.appendChild(bb); avg.appendChild(rest);
       } else { avg.textContent = ''; }
       list.innerHTML = '';
-      if (!items.length) { list.appendChild(el('div', 'rv-empty', 'لسه مفيش آراء منشورة على الموقع ده. كن أول واحد يكتب رأيه.')); return; }
+      if (!items.length) { list.appendChild(el('div', 'rv-empty', t('لسه مفيش آراء منشورة على الموقع ده. كن أول واحد يكتب رأيه.','No reviews published yet. Be the first to write one.'))); return; }
       for (var i2 = 0; i2 < items.length; i2++) {
         var it = items[i2] || {};
         var card = el('div', 'rv-card');
         var top = el('div', 'rv-top');
-        top.appendChild(el('span', 'rv-name', it.name || 'زائر'));
+        top.appendChild(el('span', 'rv-name', it.name || t('زائر','Visitor')));
         var right = el('span', 'rv-star', stars(it.rating || 0));
         top.appendChild(right);
         card.appendChild(top);
@@ -145,7 +147,7 @@
       }
     }).catch(function () {
       list.innerHTML = '';
-      list.appendChild(el('div', 'rv-empty', 'تعذر تحميل الآراء الآن.'));
+      list.appendChild(el('div', 'rv-empty', t('تعذر تحميل الآراء الآن.','Could not load reviews right now.')));
     });
   }
 
@@ -153,23 +155,23 @@
     var name = fName.value.trim();
     var body = fText.value.trim();
     var more = fMore.value.trim();
-    if (!name) { fName.focus(); say('اكتب اسمك الأول.', false); return; }
-    if (!rating) { say('اختار تقييم من النجوم.', false); return; }
-    if (body.length < 8) { fText.focus(); say('اكتب رأيك في سطرين على الأقل.', false); return; }
-    if (parseInt(capIn.value, 10) !== a + b2) { say('كلمة التحقق غلط، جرب تاني.', false); return; }
-    send.disabled = true; send.textContent = 'بيبعت...';
-    rpc('rv_submit', { p_name: name, p_body: more ? (body + ' — ناقص أو يتعدل: ' + more) : body, p_rating: rating, p_hp: hp.value, p_site: site })
+    if (!name) { fName.focus(); say(t('اكتب اسمك الأول.','Please write your name first.'), false); return; }
+    if (!rating) { say(t('اختار تقييم من النجوم.','Pick a star rating.'), false); return; }
+    if (body.length < 8) { fText.focus(); say(t('اكتب رأيك في سطرين على الأقل.','Write at least two lines.'), false); return; }
+    if (parseInt(capIn.value, 10) !== a + b2) { say(t('كلمة التحقق غلط، جرب تاني.','The check is wrong, try again.'), false); return; }
+    send.disabled = true; send.textContent = t('بيبعت...','Sending...');
+    rpc('rv_submit', { p_name: name, p_body: more ? (body + t(' — ناقص أو يتعدل: ',' — missing or to improve: ') + more) : body, p_rating: rating, p_hp: hp.value, p_site: site })
       .then(function (d) {
         if (d && d.ok) {
-          say('شكرًا! رأيك وصل وهينشر بعد المراجعة.', true);
+          say(t('شكرًا! رأيك وصل وهينشر بعد المراجعة.','Thank you. Your review is in and will show after review.'), true);
           fName.value = ''; fText.value = ''; fMore.value = ''; capIn.value = ''; rating = 0;
           for (var k = 0; k < starBtns.length; k++) { starBtns[k].classList.remove('on'); }
         } else {
-          say((d && d.err === 'rate') ? 'وصلتنا آراء كتير من نفس الجهاز. جرب بعد شوية.' : 'مقدرناش نستقبل رأيك دلوقتي. جرب تاني.', false);
+          say((d && d.err === 'rate') ? t('وصلتنا آراء كتير من نفس الجهاز. جرب بعد شوية.','Too many reviews from this device. Try again later.') : t('مقدرناش نستقبل رأيك دلوقتي. جرب تاني.','We could not take your review now. Try again.'), false);
         }
       })
-      .catch(function () { say('مقدرناش نستقبل رأيك دلوقتي. جرب تاني.', false); })
-      .then(function () { send.disabled = false; send.textContent = 'إرسال الرأي'; });
+      .catch(function () { say(t('مقدرناش نستقبل رأيك دلوقتي. جرب تاني.','We could not take your review now. Try again.'), false); })
+      .then(function () { send.disabled = false; send.textContent = t('إرسال الرأي','Send review'); });
   });
 
   load();

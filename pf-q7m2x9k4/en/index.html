@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className="js"</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://studywithremoon.goatcounter.com https://jwxgewsmiltfhysbtpvn.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Web Builder</title>
-<meta name="description"" content="Fast, clear websites for small businesses: services, menus, photos and WhatsApp ordering.">
+<meta name="description" content="Fast, clear websites for small businesses: services, menus, photos and WhatsApp ordering.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#08070a">
 <link rel="canonical" href="https://studywithremoon.github.io/pf-q7m2x9k4/en/">
@@ -15,7 +15,7 @@
 <meta property="og:title" content="Web Builder">
 <meta property="og:description" content="Fast, clear websites for small businesses.">
 <meta property="og:image" content="https://studywithremoon.github.io/pf-q7m2x9k4/img/hero.jpg">
-<meta property="og:image:alt" content="Remoon Esam">
+<meta property="og:image:alt" content="Web Builder">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,10 +25,8 @@
 <link rel="alternate" hreflang="x-default" href="https://studywithremoon.github.io/pf-q7m2x9k4/">
 <link rel="alternate" hreflang="en" href="https://studywithremoon.github.io/pf-q7m2x9k4/en/">
 <link rel="icon" href="../../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/bricolagegro-800-la.normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrumentse-400-la.italic.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibmplexsansa-400-la.normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/ibmplexsansa-600-la.normal.woff2) format('woff2')}</style>
 <style>
 :root{
   --bg:#08070a; --ink:#f4eee3; --mut:#9c948a;
@@ -296,20 +294,31 @@ html[dir=rtl] .demos a:after{content:"↖"}
 .tpl pre{white-space:pre-wrap;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:#d8d0c4;line-height:1.9;margin:12px 0}
 .tpl button{min-height:44px;padding:0 22px;border-radius:11px;border:1px solid #ffffff24;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 .tpl button:hover{border-color:var(--gold)}
-.lbar{position:fixed;top:0;inset-inline:0;z-index:130;background:var(--gold2);color:#0b0910;display:flex;align-items:center;justify-content:center;gap:14px;min-height:40px;font-size:14px;font-weight:600}
-.lbar a{text-decoration:underline;color:#0b0910;padding:10px 4px}
-.lbar button{background:none;border:0;color:#0b0910;font-size:20px;min-width:44px;min-height:40px;cursor:pointer}
-.hasbar .nav{top:40px}.hasbar .hero{margin-top:40px}
+
+
+/* polish-mobile */
+.stage .knot{width:min(78%,400px);height:auto;filter:drop-shadow(0 26px 50px #000a);display:block}
+.no3d .stage .knot{display:block}
+@media(max-width:960px){.stage .knot{width:min(62%,280px)}}
+@media(max-width:820px){
+ .stage{height:auto!important;min-height:0!important;max-height:none!important;padding:6px 0 2px!important}
+ .stage .knot{width:min(58%,232px)}
+ .wc .im{aspect-ratio:16/10}
+ .wc .bd{padding:18px 18px 20px}
+ .wc h3{font-size:18.5px}
+ .wc p{font-size:14px;line-height:1.8}
+ .sec{padding-top:62px}
+ .facts{padding:16px 0 20px}
+ .facts>div{min-width:50%;padding:8px 0}
+ .facts b{font-size:15px}
+ .hero{padding-top:108px}
+ .lead{font-size:15px}
+ .demos a{min-height:52px}
+ .contact{margin-top:44px;padding:52px 0 60px}
+ .sec+.contact{margin-top:36px}
+ footer{padding-bottom:26px}
+}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام",
-"url":"https://studywithremoon.github.io/pf-q7m2x9k4/en/","jobTitle":"Web builder","address":{"@type":"PostalAddress","addressCountry":"EG"},
-"sameAs":["https://studywithremoon.github.io/sites/"]}
-</script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -343,7 +352,7 @@ html[dir=rtl] .demos a:after{content:"↖"}
           <a class="btn ghost" href="#work">See my work</a>
         </div>
       </div>
-      <div class="stage" id="stage" aria-hidden="true"><div class="orb"></div></div>
+      <div class="stage" id="stage" aria-hidden="true"><img class="knot" src="../img/knot-720.webp" srcset="../img/knot-420.webp 420w, ../img/knot-720.webp 720w" sizes="(max-width:820px) 240px, 400px" width="772" height="756" alt="" fetchpriority="high" decoding="async"></div>
     </div>
     <div class="wrap">
       <div class="facts rv">
@@ -571,6 +580,8 @@ My current site, if any: …</pre><button id="cpy" type="button" data-ok="Copied
 </main>
 
 <a class="waFix" href="https://wa.me/201223352462?text=Hello%20Remoon%2C%20I%20saw%20your%20portfolio%20and%20have%20a%20question%20about%20a%20website" target="_blank" rel="noopener">WhatsApp</a>
+<div data-reviews data-lang="en"></div>
+<script src="/reviews.js" data-site="pf" data-lang="en" defer></script>
 <footer>
   <span class="f1">Built by <svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.2 5.2 1.9-5.2 1.9L12 16.7l-1.9-5.2L4.9 9.6l5.2-1.9z"/><path d="M18.5 15.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.2 5.2 1.9-5.2 1.9L12 16.7l-1.9-5.2L4.9 9.6l5.2-1.9z"/><path d="M18.5 15.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg></span><span class="f2"><a href="https://studywithremoon.github.io/sites/">See all sites</a><a href="../../changelog/">Latest updates</a><a href="../../status/">Site status</a></span><span class="f2" dir="ltr">© 2026 Remoon Esam</span>
 <div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
@@ -589,136 +600,6 @@ My current site, if any: …</pre><button id="cpy" type="button" data-ok="Copied
   setTimeout(function(){els.forEach(function(el){el.classList.add('on')})},2500);
 })();
 </script>
-<script type="module">
-const IMP_T=()=>import("three");
-const IMP_R=()=>import("three/addons/environments/RoomEnvironment.js");
-async function boot(){
-  let THREE, RoomEnvironment;
-  try{ THREE = await IMP_T(); ({RoomEnvironment} = await IMP_R()); }
-  catch(e){ document.documentElement.classList.add("no3d"); return; }
-
-const host = document.getElementById('stage');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-let renderer;
-try{
-  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
-}catch(e){ document.documentElement.classList.add('no3d'); throw e; }
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-camera.position.set(0, 0, 6.4);
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, innerWidth < 900 ? 1.35 : 1.7));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-host.appendChild(renderer.domElement);
-document.documentElement.dataset.gl = '1';
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-function studioEnv(){
-  const s = new THREE.Scene();
-  s.background = new THREE.Color(0x050505);
-  const plane = new THREE.PlaneGeometry(1, 1);
-  const add = (w, h, x, y, z, rx, ry, k, col) => {
-    const m = new THREE.MeshBasicMaterial({color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide});
-    const mesh = new THREE.Mesh(plane, m);
-    mesh.scale.set(w, h, 1); mesh.position.set(x, y, z); mesh.rotation.set(rx, ry, 0);
-    s.add(mesh);
-  };
-  add(7, 5, 4.5, 4.5, 3, 0.5, -0.7, 7, 0xfff4e2);
-  add(5, 3.4, -5, 1.5, 2, 0.2, 0.9, 2.4, 0x9fb6ff);
-  add(9, 1.1, 0, -4, 3.5, -0.45, 0, 4.2, 0xffdfae);
-  add(3, 3, 0.5, 5, -4, 0, 0, 1.6, 0xffffff);
-  return s;
-}
-scene.environment = pmrem.fromScene(studioEnv(), 0.02).texture;
-
-const grp = new THREE.Group();
-grp.scale.setScalar(0.80);
-scene.add(grp);
-
-const glass = new THREE.MeshPhysicalMaterial({
-  color: 0x2b2418, metalness: 0, roughness: 0.03,
-  transmission: 0.92, thickness: 2.2, ior: 1.5,
-  clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.6,
-  attenuationColor: new THREE.Color(0x6b5327), attenuationDistance: 1.4,
-  specularIntensity: 1
-});
-const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.0, 0.325, 240, 36, 2, 3), glass);
-grp.add(knot);
-
-const gold = new THREE.MeshPhysicalMaterial({
-  color: 0xc9a961, metalness: 1, roughness: 0.14, envMapIntensity: 2.6, clearcoat: 1, clearcoatRoughness: 0.1
-});
-const ring = new THREE.Mesh(new THREE.TorusGeometry(1.74, 0.032, 20, 200), gold);
-ring.rotation.set(1.15, 0.35, 0.55);
-grp.add(ring);
-
-const key = new THREE.DirectionalLight(0xfff0d4, 3.4); key.position.set(3.2, 4.4, 4.6);
-const rim = new THREE.DirectionalLight(0xbfd0ff, 1.5); rim.position.set(-4.2, -1.8, -3.4);
-scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.22));
-
-function size(){
-  const w = host.clientWidth || 1, h = host.clientHeight || 1;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-}
-size();
-if('ResizeObserver' in window) new ResizeObserver(size).observe(host);
-else addEventListener('resize', size);
-
-let mx = 0, my = 0, tx = 0, ty = 0;
-addEventListener('pointermove', e => {
-  tx = (e.clientX / innerWidth - 0.5) * 2;
-  ty = (e.clientY / innerHeight - 0.5) * 2;
-}, {passive:true});
-addEventListener('deviceorientation', e => {
-  if(e.gamma == null) return;
-  tx = Math.max(-1, Math.min(1, e.gamma / 35));
-  ty = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 45));
-}, {passive:true});
-
-let visible = true, raf = 0, last = performance.now(), t = 0;
-if('IntersectionObserver' in window){
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible && !raf) loop(performance.now()); },
-    {threshold:0.02}).observe(host);
-}
-function draw(){
-  grp.rotation.y += 0.0;
-  grp.rotation.x = Math.sin(t * 0.33) * 0.13 + my * 0.42;
-  grp.rotation.y = t * 0.26 + mx * 0.55;
-  grp.position.y = Math.sin(t * 0.62) * 0.07;
-  camera.position.x = mx * 0.42;
-  camera.position.y = -my * 0.28;
-  camera.lookAt(0, 0, 0);
-  renderer.render(scene, camera);
-}
-function loop(now){
-  raf = 0;
-  if(!visible || document.hidden) return;
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
-  mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
-  draw();
-  raf = requestAnimationFrame(loop);
-}
-document.addEventListener('visibilitychange', () => {
-  if(!document.hidden){ last = performance.now(); if(!raf) raf = requestAnimationFrame(loop); }
-});
-
-if(reduce){ t = 1.2; draw(); } else { raf = requestAnimationFrame(loop); }
-
-setTimeout(() => { if(!document.documentElement.dataset.gl) document.documentElement.classList.add('no3d'); }, 4000);
-
-}
-let started=false;
-function kick(){ if(started) return; started=true;
-  if("requestIdleCallback" in window) requestIdleCallback(boot,{timeout:1500}); else setTimeout(boot,400);
-}
-if(document.readyState==="complete") kick(); else addEventListener("load",kick,{once:true});
-</script>
 <script>
 (function(){
 var ids=['why','work','process','services','faq','contact'];
@@ -730,17 +611,12 @@ document.querySelectorAll('.mnav a').forEach(function(a){a.classList.toggle('on'
 var w=document.querySelector('.waFix');if(w){var f=document.getElementById('contact'),ft=document.querySelector('footer');var h=false;[f,ft].forEach(function(e){if(e&&e.getBoundingClientRect().top<innerHeight-40)h=true});w.classList.toggle('off',h||scrollY<520)}}
 addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(up)},{passive:true});up();
 if(L)L.addEventListener('click',function(){up()});
-try{var nl=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();
-var want=isAr?nl.indexOf('en')==0:nl.indexOf('ar')==0;
-if(want&&!sessionStorage.getItem('lbarX')){var b=document.createElement('div');b.className='lbar';
-b.innerHTML='<a href="'+base+'" hreflang="'+(isAr?'en':'ar')+'">'+(isAr?'View this page in English':'عرض الصفحة بالعربية')+'</a><button type="button" aria-label="'+(isAr?'Close':'إغلاق')+'">\u00d7</button>';
-document.body.insertBefore(b,document.body.firstChild);document.body.classList.add('hasbar');document.documentElement.classList.add('hasbar');
-b.querySelector('button').onclick=function(){b.remove();document.documentElement.classList.remove('hasbar');document.body.classList.remove('hasbar');sessionStorage.setItem('lbarX','1')};
-b.querySelector('a').addEventListener('click',function(e){this.href=base+(cur()?'#'+cur():'')})}}catch(e){}
+
 var cb=document.getElementById('cpy');if(cb)cb.onclick=function(){var t=document.getElementById('tplT').innerText;
 var ok=function(){cb.textContent=cb.getAttribute('data-ok')};
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});else ok()};
 })();
 </script>
+<script src="/counter.js" data-site="pf-q7m2x9k4" defer></script>
 </body>
 </html>
