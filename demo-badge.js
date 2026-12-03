@@ -10,7 +10,7 @@
   var a=document.createElement('a');a.className='dmb';a.href=base+'pf-q7m2x9k4/';a.setAttribute('aria-label',T.s);a.innerHTML='<i></i>'+T.b+'<span>· '+T.p+'</span>';
   document.body.appendChild(a);
   function lift(){a.style.bottom='12px';var r=a.getBoundingClientRect(),need=0,els=document.querySelectorAll('body *');for(var i=0;i<els.length;i++){var e=els[i];if(e===a||a.contains(e))continue;var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;if(cs.visibility==='hidden'||cs.display==='none')continue;var q=e.getBoundingClientRect();if(q.width<40||q.height<18)continue;if(q.top<window.innerHeight*0.55)continue;if(!(r.right<=q.left||r.left>=q.right||r.bottom<=q.top||r.top>=q.bottom))need=Math.max(need,window.innerHeight-q.top+10);}if(need)a.style.bottom=Math.round(need)+'px';}
-  lift();setTimeout(lift,300);setTimeout(lift,1200);window.addEventListener('resize',lift);
+  lift();setTimeout(lift,300);setTimeout(lift,1200);setTimeout(lift,2500);setTimeout(lift,4000);window.addEventListener('resize',lift);window.addEventListener('scroll',function(){lift()},{passive:true,once:true});
   var f=document.createElement('div');f.className='dmf';f.dir=en?'ltr':'rtl';
   f.innerHTML=T.s+'<br>'+T.f+' <b>Remoon Esam</b><br><a href="'+base+'pf-q7m2x9k4/">'+T.p+'</a><a href="'+base+'cv/">'+T.c+'</a><a href="https://wa.me/201223352462" rel="noopener">'+T.h+'</a>';
   document.body.appendChild(f);
