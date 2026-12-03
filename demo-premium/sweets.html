@@ -142,9 +142,9 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-to
 <body>
 
 <header><div class="wrap hd">
-  <a class="logo" href="#top"><span class="m">🍰</span> حلواني الدار</a>
+  <a class="logo" href="#top"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5.5 20v-6a2 2 0 012-2h9a2 2 0 012 2v6M9 12V9M12 12V8M15 12V9"/></svg></span> حلواني الدار</a>
   <nav class="m"><a href="#menu">المنيو</a><a href="#boxes">بوكسات</a><a href="#how">الطلب</a><a href="#contact">تواصل</a></nav>
-  <button class="cartbtn" id="openCart">🛒 السلة <span class="cnt" id="cnt">0</span></button>
+  <button class="cartbtn" id="openCart"> السلة <span class="cnt" id="cnt">0</span></button>
 </div></header>
 
 <div id="top" class="hero"><div class="wrap hero-in">
@@ -166,9 +166,9 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-to
 
 <div class="wrap">
   <div class="feats">
-    <div class="ft"><i>🚚</i><div><b>توصيل سريع</b>طلبات لحد ٧ بالليل</div></div>
-    <div class="ft"><i>🎂</i><div><b>تورت بالطلب</b>اسم وصورة وشكل</div></div>
-    <div class="ft"><i>💳</i><div><b>دفع عند الاستلام</b>أو فودافون كاش</div></div>
+    <div class="ft"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></i><div><b>توصيل سريع</b>طلبات لحد ٧ بالليل</div></div>
+    <div class="ft"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5.5 20v-6a2 2 0 012-2h9a2 2 0 012 2v6M9 12V9M12 12V8M15 12V9"/></svg></i><div><b>تورت بالطلب</b>اسم وصورة وشكل</div></div>
+    <div class="ft"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></i><div><b>دفع عند الاستلام</b>أو فودافون كاش</div></div>
     <div class="ft"><i>⏰</i><div><b>مفتوح كل يوم</b>٩ ص — ١١ م</div></div>
   </div>
 </div>
@@ -212,7 +212,7 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-to
 <footer id="contact"><div class="wrap">
   <div><h4>حلواني الدار</h4><p style="color:#dcc7b1">حلويات وتورت بالطلب<br>شارع أرض سلطان<br>كل يوم ٩ ص — ١١ م</p></div>
   <div><h4>روابط</h4><a href="#menu">المنيو</a><a href="#boxes">بوكسات</a><a href="#how">طريقة الطلب</a></div>
-  <div><h4>تواصل</h4><a href="tel:+201223352462" dir="ltr">+20 122 335 2462</a><a href="#" id="waFoot">واتساب</a></div>
+  <div><h4>تواصل</h4><a href="tel:+201223352462" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></a><a href="#" id="waFoot">واتساب</a></div>
 </div><div class="wrap cr">© <span id="yr"></span> حلواني الدار</div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
 
 <a class="fab" id="waFab" href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="vertical-align:-.2em;fill:currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg></a>
@@ -278,7 +278,7 @@ function sub(){var s=0;for(var k in cart){var it=P.filter(function(x){return x.i
 function paint(){
   document.getElementById('cnt').textContent=count();
   var box=document.getElementById('ditems');
-  if(!count()){box.innerHTML='<div class="empty">السلة فاضية<br>اختار حاجة من المنيو 🍰</div>';}
+  if(!count()){box.innerHTML='<div class="empty">السلة فاضية<br>اختار حاجة من المنيو </div>';}
   else{
     box.innerHTML='';
     for(var k in cart){

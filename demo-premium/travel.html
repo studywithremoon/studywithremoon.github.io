@@ -195,10 +195,10 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-to
     <span class="kick">ليه معانا</span>
     <h2>رحلة من غير وجع دماغ</h2>
     <div class="why">
-      <div class="w reveal"><i>🚌</i><b>أتوبيس مريح</b><p>أتوبيسات مكيفة ومواعيد تحرك مظبوطة.</p></div>
-      <div class="w reveal"><i>🏨</i><b>فنادق مختارة</b><p>بنوريك اسم الفندق قبل الحجز، مش "فندق ٤ نجوم" وخلاص.</p></div>
-      <div class="w reveal"><i>🧾</i><b>سعر واضح</b><p>السعر شامل اللي مكتوب في البرنامج، وأي إضافة بتتقال قبل الحجز.</p></div>
-      <div class="w reveal"><i>📞</i><b>مسؤول معاك</b><p>رقم مسؤول الرحلة شغال معاك طول الرحلة.</p></div>
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 10h16M7 17v3M17 17v3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg></i><b>أتوبيس مريح</b><p>أتوبيسات مكيفة ومواعيد تحرك مظبوطة.</p></div>
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V6a1 1 0 011-1h12a1 1 0 011 1v15M9 9h2M13 9h2M9 13h2M13 13h2"/></svg></i><b>فنادق مختارة</b><p>بنوريك اسم الفندق قبل الحجز، مش "فندق ٤ نجوم" وخلاص.</p></div>
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><b>سعر واضح</b><p>السعر شامل اللي مكتوب في البرنامج، وأي إضافة بتتقال قبل الحجز.</p></div>
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2 1a12 12 0 006 6l1-2 5 2v3a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z"/></svg></i><b>مسؤول معاك</b><p>رقم مسؤول الرحلة شغال معاك طول الرحلة.</p></div>
     </div>
   </div>
 </section>
@@ -258,7 +258,7 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-to
 <footer><div class="wrap">
   <div><h4>سفريات النيل</h4><p>تنظيم رحلات داخل مصر وخارجها.<br>ترخيص سياحي رقم ٤٢/٢٠١٧</p></div>
   <div><h4>روابط</h4><a href="#trips">الرحلات</a><a href="#book">حجز</a><a href="#how">طريقة الحجز</a><a href="#why">ليه معانا</a></div>
-  <div><h4>تواصل</h4><a href="tel:+201223352462" dir="ltr">+20 122 335 2462</a><a href="#" id="waFoot">واتساب</a><span>كل يوم ١٠ ص — ٨ م</span></div>
+  <div><h4>تواصل</h4><a href="tel:+201223352462" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></a><a href="#" id="waFoot">واتساب</a><span>كل يوم ١٠ ص — ٨ م</span></div>
 </div><div class="wrap cr">© <span id="yr"></span> سفريات النيل. البرامج والأسعار قابلة للتغيير حسب توافر الفنادق.</div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
 
 <div class="mbar"><a class="w" id="waBar" href="#">واتساب</a><a class="b" href="#book">احجز</a></div>
@@ -344,7 +344,7 @@ function draw(){
     var c=document.createElement('div');c.className='card reveal';
     var inc=t.inc.map(function(x){return '<span>'+x+'</span>'}).join('');
     c.innerHTML='<div class="ph"><img src="'+t.img+'" alt="'+t.n+'" loading="lazy">'+(t.lb?'<span class="lb">'+t.lb+'</span>':'')+'</div>'+
-      '<div class="bd"><div class="meta"><span>📍 من عندنا</span><span>🕒 '+t.d+'</span><span>👥 '+t.cat+'</span></div>'+
+      '<div class="bd"><div class="meta"><span> من عندنا</span><span> '+t.d+'</span><span> '+t.cat+'</span></div>'+
       '<h3>'+t.n+'</h3><p class="desc">'+t.d+'</p><div class="inc">'+inc+'</div>'+
       '<div class="foot"><div class="price">'+t.p.toLocaleString('en-US')+' <small>جنيه / للفرد</small></div>'+
       '<div class="acts"><button class="btn more" data-i="'+i+'">البرنامج</button><button class="btn btn-sky pick" data-id="'+t.id+'">احجز</button></div></div></div>'+
